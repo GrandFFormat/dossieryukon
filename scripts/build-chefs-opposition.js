@@ -82,8 +82,8 @@ export function construirePagesChefs() {
     const long = `${c.name}, ${c.bandeau[0].charAt(0).toLowerCase() + c.bandeau[0].slice(1)} — DossierYukon`;
     const titre = long.length <= 65 ? long : `${c.name}, ${c.party} — DossierYukon`;
     // pas de promesses (section retirée, Martin, 7 nov. 2026).
-    let desc = `${c.name} (${c.party}, ${riding}) : ${c.roles[0].charAt(0).toLowerCase() + c.roles[0].slice(1)}. Projets de loi, présence aux votes et biographie.`;
-    if (desc.length > 165) desc = `${c.name} (${c.party}, ${riding}). Projets de loi parrainés, présence aux votes et biographie.`;
+    let desc = `${c.name} (${c.party}, ${riding}) : ${c.roles[0].charAt(0).toLowerCase() + c.roles[0].slice(1)}. Sa circonscription, son parti et son nombre de mandats.`;
+    if (desc.length > 165) desc = `${c.name} (${c.party}, ${riding}). Sa circonscription, son parti et son nombre de mandats.`;
     if (desc.length < 120) desc += ' Assemblée législative du Yukon.';
     if (desc.length < 120) desc += ' Fiche à jour.';
 
@@ -169,8 +169,8 @@ export function construirePagesChefs() {
     // (8 nov. 2026) la page anglaise (scripts/build-en.js). Le texte anglais est déjà dans la fiche.
     const urlEn = `${SITE}/en/${DOSSIER}/${slug}`;
     const longEn = `${c.name}, ${c.bandeau[1]} — DossierYukon`;
-    let descEn = `${c.name} (${sigleEn(c.party)}, ${riding}): ${c.rolesEn[0]}. Bills sponsored, vote attendance and biography.`;
-    if (descEn.length > 165) descEn = `${c.name} (${sigleEn(c.party)}, ${riding}). Bills sponsored, vote attendance and biography.`;
+    let descEn = `${c.name} (${sigleEn(c.party)}, ${riding}): ${c.rolesEn[0]}. Riding, party and number of terms.`;
+    if (descEn.length > 165) descEn = `${c.name} (${sigleEn(c.party)}, ${riding}). Riding, party and number of terms.`;
     if (descEn.length < 120) descEn += ' Legislative Assembly of Yukon.';
     PAGES_EN.set(`${DOSSIER}/${slug}.html`, {
       title: longEn.length <= 65 ? longEn : `${c.name}, ${sigleEn(c.party)} — DossierYukon`,

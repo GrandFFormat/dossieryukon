@@ -432,8 +432,8 @@ function goToFederal(evt){
       <ul class="lp-notes">
         <li data-i18n="lp.debut">Le compte part du premier vote de chacun : une personne élue en cours de mandat n'est pas comptée absente des votes tenus avant son arrivée.</li>
         <li data-i18n="lp.pres"><b>—</b> : la présidence de l'Assemblée*. Par neutralité, elle ne vote que pour départager une égalité : un taux bas ne voudrait pas dire une absence.</li>
-        <li data-i18n="lp.nd"><b>n/d</b> : aucun vote enregistré pour cette personne.</li>
-        <li data-i18n="lp.officiel">Ce n'est pas une mesure officielle : l'Assemblée ne publie pas d'assiduité, et un vote manqué n'en dit pas la raison.</li>
+        <li data-i18n="lp.nd"><b>n/d</b> : donnée non relevée ou aucun vote enregistré pour cette personne.</li>
+        <li data-i18n="lp.officiel">Ce n'est pas une mesure officielle : le site la calcule. Un vote manqué ne dit pas pourquoi la personne était absente.</li>
       </ul>
       <p class="lp-asterisque" data-i18n="lp.aster">* La présidence de l'Assemblée n'est pas la même chose que le ou la première ministre : elle dirige les débats et reste neutre, alors que le ou la première ministre dirige le gouvernement et vote comme les autres élus. <a href="/lexique#role-presidence">Voir la présidence de l'Assemblée dans le Lexique →</a></p>
       <p class="lp-asterisque lp-asterisque-suite" data-i18n="lp.aster2">** Le taux de chacun est recalculé à chaque mise à jour des votes, puis la médiane, les couleurs et les nombres ci-dessus.</p>
@@ -566,7 +566,7 @@ function goToFederal(evt){
         </div>
         <div class="lire-box hl">
           <h3 data-i18n="lire.3.h">Ligne de parti</h3>
-          <p data-i18n="lire.3.p">La plupart des votes suivent la consigne du parti. Les votes libres sont rares — et c'est là que le détail nominatif devient intéressant.</p>
+          <p data-i18n="lire.3.p">Souvent, les député·e·s d'un même parti votent ensemble. Le détail par personne montre quand ce n'est pas le cas.</p>
         </div>
       </div>
     </div>
@@ -616,7 +616,7 @@ function goToFederal(evt){
         </table>
         </details>
 
-        <p class="rtv-note"><span class="fr-txt">Aucune ville du Yukon n'atteint 50 000 habitant·e·s : c'est 50 $ par mois partout. Si les procès-verbaux sont des pages numérisées, il faut les lire à l'image, d'où 25 $ de plus par mois.</span><span class="en-txt">No Yukon city reaches 50,000 people, so the price is $50 a month everywhere. If the minutes are scanned pages, they have to be read as images, hence $25 more a month.</span></p>
+        <p class="rtv-note"><span class="fr-txt">Aucune ville du Yukon n'atteint 50 000 habitant·e·s : c'est 50 $ par mois, ou 75 $ si les procès-verbaux sont des pages numérisées, qu'il faut lire à l'image.</span><span class="en-txt">No Yukon city reaches 50,000 people, so the price is $50 a month, or $75 if the minutes are scanned pages, which have to be read as images.</span></p>
         <p class="rtv-note"><span class="fr-txt">Les conditions d'utilisation de chaque ville sont vérifiées avant de commencer. Si une permission écrite est exigée, on la demande avant de publier.</span><span class="en-txt">Each city's terms of use are checked before starting. If written permission is required, we ask for it before publishing.</span></p>
 
         <details class="rtv-menu"><summary class="rtv-menu-titre"><span class="fr-txt">Conditions</span><span class="en-txt">Terms</span></summary>
@@ -655,8 +655,9 @@ function goToFederal(evt){
         <span data-i18n="nlhero.l1">Ce qui a changé,</span>
         <span class="hero-outline" data-i18n="nlhero.l2">mois par mois.</span>
       </h2>
-      <p class="view-hero-sub" data-i18n="nlhero.sub"><b>Chaque nouvelle loi du Yukon, en quelques phrases.</b> Une loi sanctionnée n’est pas toujours en vigueur : chaque boîte dit ce qui s’applique déjà et ce qui reste à venir.</p>
-    </div>
+<!--SI:lois-->      <p class="view-hero-sub" data-i18n="nlhero.sub"><b>Chaque nouvelle loi du Yukon, en quelques phrases.</b> Une loi sanctionnée n’est pas toujours en vigueur : chaque boîte dit ce qui s’applique déjà et ce qui reste à venir.</p>
+<!--/SI:lois--><!--SANS:lois-->      <p class="view-hero-sub" data-i18n="nlhero.vide"><b>Les nouvelles lois paraîtront ici dès que le site pourra les relever.</b> Une loi sanctionnée n’est pas toujours en vigueur.</p>
+<!--/SANS:lois-->    </div>
     <!--PRERENDU:nouvellesLois-->
   </section>
 
@@ -748,7 +749,7 @@ function goToFederal(evt){
 
     <div class="section-head" id="sec-lobby"><div><h2 data-i18n="h.lobby">Le registre des lobbyistes</h2><div class="sub" data-i18n="lobby.sub">Qui est payé pour influencer les décisions publiques — et comment le consulter</div></div></div>
     <div class="info-box" style="scroll-margin-top:12px;">
-      <p data-i18n="lobby.body" style="margin:0 0 8px;">Au Yukon, l'inscription est obligatoire depuis le 15 octobre 2020, date d'entrée en vigueur de la loi sur le lobbyisme (<i>Lobbyists Registration Act</i>). Toute personne payée pour communiquer avec des <b>titulaires de charge publique</b> (ministres, député·e·s, personnel politique, fonctionnaires) afin d'influencer une décision peut devoir s'inscrire au <b>registre des lobbyistes</b>, tenu par la ou le <b>commissaire aux conflits d'intérêts</b>.</p>
+      <p data-i18n="lobby.body" style="margin:0 0 8px;">Au Yukon, selon le registre officiel, l'inscription est obligatoire depuis l'entrée en vigueur de la loi sur le lobbyisme (<i>Lobbyists Registration Act</i>), le 15 octobre 2020. Toute personne payée pour communiquer avec des <b>titulaires de charge publique</b> (ministres, député·e·s, personnel politique, fonctionnaires) afin d'influencer une décision peut devoir s'inscrire au <b>registre des lobbyistes</b>, tenu par la ou le <b>commissaire aux conflits d'intérêts</b>.</p>
       <p data-i18n="lobby.note" style="margin:0 0 10px; color:var(--slate); font-size:12.5px;">Ce site ne recopie pas le registre. Il mène directement à l'outil de recherche officiel, toujours à jour.</p>
       <div style="font-size:12.5px; display:flex; flex-wrap:wrap; align-items:center; gap:2px 0;">
         <a href="https://yukonlobbyistregistry.ca/fr/search-organization" target="_blank" rel="noopener" style="color:var(--gold); white-space:nowrap;" data-i18n="lobby.link1">Rechercher dans le registre ↗</a><span style="color:var(--line); margin:0 8px;">·</span><a href="https://yukonlobbyistregistry.ca/fr/about-lobbying" target="_blank" rel="noopener" style="color:var(--gold); white-space:nowrap;" data-i18n="lobby.link2">À propos du lobbyisme au Yukon ↗</a>
@@ -764,6 +765,11 @@ function goToFederal(evt){
         <dt data-i18n="lex.1.t">Projet de loi</dt>
         <span class="lex-badge cat-proc" data-i18n="lexcat.proc">Processus</span>
         <dd data-i18n="lex.1.d">Le texte qu'un député ou le gouvernement soumet à l'Assemblée pour qu'il devienne une loi. Il devient une vraie loi seulement une fois adopté puis sanctionné.</dd>
+      </div>
+      <div class="lexique-item">
+        <dt data-i18n="lex.16.t">Première lecture</dt>
+        <span class="lex-badge cat-proc" data-i18n="lexcat.proc">Processus</span>
+        <dd data-i18n="lex.16.d">Le dépôt officiel du projet de loi à l'Assemblée. Le débat sur l'idée générale vient plus tard, en deuxième lecture.</dd>
       </div>
       <div class="lexique-item">
         <dt data-i18n="lex.2.t">Deuxième lecture</dt>
@@ -841,7 +847,7 @@ function goToFederal(evt){
     <!-- Bande jaune « suggérer un terme » (maquette) — le canal de contact
          existant est la page Facebook : pas de courriel inventé. -->
 
-    <div class="section-head" id="sec-apropos"><div><h2 data-i18n="h.apropos">D'où viennent ces données, et comment aller plus loin</h2></div></div>
+    <div class="section-head" id="sec-apropos"><div><h2 data-i18n="h.apropos">D'où viennent ces données et comment aller plus loin</h2></div></div>
 
     <div id="body-apropos">
 
@@ -888,7 +894,7 @@ function goToFederal(evt){
       </li>
       <li class="regle">
         <h2 class="regle-titre"><span class="regle-no">3</span><span data-i18n="regles.3.h">Aucun média</span></h2>
-        <p data-i18n="regles.3.p">Rien n'est tiré directement de la presse québécoise ou canadienne. Les médias ont retiré leur contenu de l'usage par l'intelligence artificielle, et nos demandes d'autorisation sont restées sans réponse.</p>
+        <p data-i18n="regles.3.p">Rien n'est tiré directement des médias du Yukon ou d'ailleurs au Canada. Les médias canadiens ont retiré leur contenu de l'usage par l'intelligence artificielle, et nos demandes d'autorisation sont restées sans réponse.</p>
       </li>
       <li class="regle">
         <h2 class="regle-titre"><span class="regle-no">4</span><span data-i18n="regles.4.h">On respecte les refus des sites</span></h2>
@@ -896,7 +902,7 @@ function goToFederal(evt){
       </li>
       <li class="regle">
         <h2 class="regle-titre"><span class="regle-no">5</span><span data-i18n="regles.6.h">La même règle pour tous les partis</span></h2>
-        <p data-i18n="regles.6.p">Chaque personne élue a la même place et les mêmes informations, quel que soit son parti. Rien n'est trié par importance.</p>
+        <p data-i18n="regles.6.p">Les mêmes règles s'appliquent à chaque personne élue, quel que soit son parti. Les ministres et la cheffe de l'opposition officielle ont en plus une fiche. Rien n'est trié par importance.</p>
       </li>
       <li class="regle">
         <h2 class="regle-titre"><span class="regle-no">6</span><span data-i18n="regles.7.h">Aucun verdict</span></h2>
@@ -1016,7 +1022,7 @@ function goToFederal(evt){
     </div>
 
     <div id="mdCompteurs" class="mdr-compteurs"></div>
-    <p class="mdr-gratuit" data-i18n="mdr.gratuit"><b>Gratuit : 3 suivis en tout.</b></p>
+    <p class="mdr-gratuit" data-i18n="mdr.gratuit"><b>Jusqu'à 3 suivis en tout.</b></p>
 
     <div id="mdDebut" class="md-bloc"></div>
     <div id="mdSuivis" hidden>
@@ -1145,11 +1151,11 @@ const ministers = [
   {name:'Cory Bellmore', role:'Ministre des Services aux collectivités · Ministre responsable de la Commission des loteries du Yukon', party:'YP', roleEn:'Minister of Community Services · Minister responsible for the Yukon Lottery Commission'},
   {name:'Linda Benoit', role:'Ministre de la Voirie et des Travaux publics', party:'YP', roleEn:'Minister of Highways and Public Works'},
   {name:'Brad Cathers', role:'Ministre de la Santé et des Affaires sociales', party:'YP', roleEn:'Minister of Health and Social Services'},
-  {name:'Jen Gehmair', role:'Ministre du Développement économique · Ministre du Tourisme et de la Culture · Ministre de la Commission de la fonction publique · Ministre responsable de la Société des alcools du Yukon', party:'YP', roleEn:'Minister of Economic Development · Minister of Tourism and Culture · Minister of the Public Service Commission · Minister responsible for the Yukon Liquor Corporation'},
+  {name:'Jen Gehmair', role:'Ministre du Développement économique · Ministre du Tourisme et de la Culture · Ministre responsable de la Commission de la fonction publique · Ministre responsable de la Société des alcools du Yukon', party:'YP', roleEn:'Minister of Economic Development · Minister of Tourism and Culture · Minister of the Public Service Commission · Minister responsible for the Yukon Liquor Corporation'},
   {name:'Wade Istchenko', role:'Ministre de l’Environnement', party:'YP', roleEn:'Minister of Environment'},
   {name:'Scott Kent', role:'Ministre de l’Éducation · Ministre responsable de la Société d’habitation du Yukon', party:'YP', roleEn:'Minister of Education · Minister responsible for the Yukon Housing Corporation'},
   {name:'Ted Laking', role:'Ministre de l’Énergie, des Mines et des Ressources · Ministre responsable de la Société de développement du Yukon · Ministre responsable de la Société d’énergie du Yukon', party:'YP', roleEn:'Minister of Energy, Mines and Resources · Minister responsible for the Yukon Development Corporation · Minister responsible for the Yukon Energy Corporation'},
-  {name:'Laura Lang', role:'Ministre de la Justice · Ministre responsable de la Direction des services en français · Ministre responsable de la Direction de la condition féminine et de l’équité des genres · Ministre responsable de la Commission de la santé et de la sécurité au travail', party:'YP', roleEn:'Minister of Justice · Minister responsible for the French Language Services Directorate · Minister responsible for the Women and Gender Equity Directorate · Minister responsible for the Worker\'s Safety and Compensation Board'},
+  {name:'Laura Lang', role:'Ministre de la Justice · Ministre responsable de la Direction des services en français · Ministre responsable de la Direction de la condition féminine et de l’équité des genres · Ministre responsable de la Commission de la sécurité et de l’indemnisation au travail', party:'YP', roleEn:'Minister of Justice · Minister responsible for the French Language Services Directorate · Minister responsible for the Women and Gender Equity Directorate · Minister responsible for the Workers’ Safety and Compensation Board'},
 ];
 /* MINISTERS_DATA_END */
 
@@ -1158,7 +1164,7 @@ const ministers = [
    ce bloc à la main : relancer `node scrapers/build-frontend-data.js` à la place.
    Les résumés ne sont PAS ici : ils vivent dans data/bills-resumes-{fr,en}.json et se chargent
    au premier dépliement de carte ou à la première recherche.
-   Généré le 2026-12-23T20:46:46.506Z */
+   Généré le 2026-12-23T20:53:45.871Z */
 const bills = [];
 /* BILLS_DATA_END */
 
@@ -1177,7 +1183,7 @@ const historiqueLeg = {"courante":36,"presences":{},"pl":{}};
    L'identifiant de DossierYukon (5e valeur) sert à rapprocher chaque député·e du détail nominatif des
    votes (voir scrapers/votes.js) sans dépendre du nom, qui peut être ambigu.
    [Nom complet, Circonscription, Région, Parti, ID de fiche, mandats, Wikipédia, rôle]. Ne pas éditer ce bloc à la main.
-   Généré le 2026-12-23T20:46:46.547Z */
+   Généré le 2026-12-23T20:53:45.912Z */
 const deputesRaw = [
 ["Doris Anderson","Porter Creek North","","YP",1,1,"https://en.wikipedia.org/wiki/Doris_Anderson_(politician)",null],["Cory Bellmore","Mayo-Tatchun","","YP",2,1,"https://en.wikipedia.org/wiki/Cory_Bellmore",null],["Linda Benoit","Whistle Bend South","","YP",3,1,"https://en.wikipedia.org/wiki/Linda_Benoit",null],["Brad Cathers","Lake Laberge","","YP",4,6,"https://en.wikipedia.org/wiki/Brad_Cathers",null],["Yvonne Clarke","Whistle Bend North","","YP",5,2,"https://en.wikipedia.org/wiki/Yvonne_Clarke","speaker"],["Currie Dixon","Copperbelt North","","YP",6,3,"https://en.wikipedia.org/wiki/Currie_Dixon",null],["Jen Gehmair","Marsh Lake-Mount Lorne-Golden Horn","","YP",7,1,"https://en.wikipedia.org/wiki/Jen_Gehmair",null],["Adam Gerle","Porter Creek South","","YP",8,1,"https://en.wikipedia.org/wiki/Adam_Gerle",null],["Carmen Gustafson","Riverdale North","","NPD",9,1,"https://en.wikipedia.org/wiki/Carmen_Gustafson",null],["Wade Istchenko","Kluane","","YP",10,4,"https://en.wikipedia.org/wiki/Wade_Istchenko",null],["Scott Kent","Copperbelt South","","YP",11,5,"https://en.wikipedia.org/wiki/Scott_Kent",null],["Ted Laking","Porter Creek Centre","","YP",12,1,"https://en.wikipedia.org/wiki/Ted_Laking",null],["Laura Lang","Whitehorse West","","YP",13,1,"https://en.wikipedia.org/wiki/Laura_Lang_(politician)",null],["Brent McDonald","Klondike","","NPD",14,1,"https://en.wikipedia.org/wiki/Brent_McDonald",null],["Patti McLeod","Watson Lake-Ross River-Faro","","YP",15,4,"https://en.wikipedia.org/wiki/Patti_McLeod",null],["Linda Moen","Mountainview","","NPD",16,1,"https://en.wikipedia.org/wiki/Linda_Moen",null],["Tyler Porter","Southern Lakes","","YP",17,1,"https://en.wikipedia.org/wiki/Tyler_Porter",null],["Debra-Leigh Reti","Vuntut Gwitchin","","LIB",18,1,"https://en.wikipedia.org/wiki/Debra-Leigh_Reti",null],["Lane Tredger","Whitehorse Centre","","NPD",19,2,"https://en.wikipedia.org/wiki/Lane_Tredger",null],["Kate White","Takhini","","NPD",20,4,"https://en.wikipedia.org/wiki/Kate_White_(politician)",null],["Justin Ziegler","Riverdale South","","NPD",21,1,"https://en.wikipedia.org/wiki/Justin_Ziegler",null]
 ];
@@ -1186,13 +1192,13 @@ const deputesRaw = [
 /* DEPUTE_EMAILS_START — généré automatiquement par scrapers/build-depute-emails-data.js
    à partir de data/deputes-contacts.json (absent pour l'instant :
    le site de l'Assemblée refuse les robots, aucun courriel n'a été relevé), jamais de réseaux sociaux. Ne pas éditer ce bloc à la main.
-   Généré le 2026-12-23T20:46:46.586Z */
+   Généré le 2026-12-23T20:53:45.952Z */
 const deputeEmails = {};
 /* DEPUTE_EMAILS_END */
 
 /* NEWS_DATA_START — généré par scrapers/build-news-data.js à partir de
    data/evenements.json. Ne pas éditer à la main : relancer le build.
-   Généré le 2026-12-23T20:46:46.716Z */
+   Généré le 2026-12-23T20:53:46.081Z */
 const newsItems = [];
 /* NEWS_DATA_END */
 

@@ -167,6 +167,12 @@ function renderArchives(){
   const q = (premier) => isEn ? (premier ? '?lang=en' : '&lang=en') : '';
   if(!archivesDispo.length){
     const l = legEnDirect || 43;
+    if(stats && !stats.projets && !stats.votes){
+      liste.innerHTML = `<li class="regle"><p>${isEn
+        ? 'No archives yet. The Legislative Assembly’s website refuses automated reading, so no bills or votes could be collected.'
+        : 'Aucune archive pour l’instant. Le site de l’Assemblée législative refuse la lecture automatique : ni projets de loi ni votes n’ont pu être relevés.'}</p></li>`;
+      return;
+    }
     liste.innerHTML = `<li class="regle"><p>${isEn
       ? `The ${nomLegislature(l, true)} will be archived here when the ${nomLegislature(l + 1, true)} opens${l === 43 ? ', on 17 November 2026' : ''}. Until then, its bills and votes are on the <a href="/projets-de-loi${q(true)}">Bills</a> and <a href="/votes${q(true)}">Votes</a> pages.`
       : `La ${nomLegislature(l, false)} sera archivée ici à l'ouverture de la ${nomLegislature(l + 1, false)}${l === 43 ? ', le 17 novembre 2026' : ''}. D'ici là, ses projets de loi et ses votes sont sur les pages <a href="/projets-de-loi">Projets de loi</a> et <a href="/votes">Votes</a>.`}</p></li>`;
@@ -211,7 +217,7 @@ const translations = {
     "h.lexique": "Lexique du jargon parlementaire",
     "h.lexique.sub": "Pour comprendre le reste du site sans avoir fait un cours de science politique",
     "h.personnes": "Qui gravite autour de l'Assemblée",
-    "h.apropos": "D'où viennent ces données, et comment aller plus loin",
+    "h.apropos": "D'où viennent ces données et comment aller plus loin",
     "ph.searchMinistres": "Nom, circonscription, parti…",
     "ph.searchBills": "Numéro, titre ou mot-clé…",
     "chexp.p2.dissous": "<b>Un compte (courriel) est requis</b> — une demande par personne, aucune demande anonyme. L'Assemblée est dissoute : ces projets sont morts au feuilleton. Les demandes restent enregistrées et comptées — elles diront, à la rentrée du 17 novembre, ce que les gens voulaient voir expliqué.",
@@ -261,7 +267,7 @@ const translations = {
     "h.lexique": "Parliamentary glossary",
     "h.lexique.sub": "To understand the rest of the site without a political science degree",
     "h.personnes": "Who's involved around the Assembly",
-    "h.apropos": "Where this data comes from, and how to go further",
+    "h.apropos": "Where this data comes from and how to go further",
     "ph.searchMinistres": "Name, riding, party…",
     "ph.searchBills": "Number, title or keyword…",
     "hero.l1": "Who sits,",
@@ -292,7 +298,7 @@ const translations = {
     "lire.2.h": "Passed ≠ law",
     "lire.2.p": "A winning vote moves the bill one stage forward. It only becomes law after assent.",
     "lire.3.h": "Party line",
-    "lire.3.p": "Most votes follow the party's instruction. Free votes are rare — and that's where the nominal detail gets interesting.",
+    "lire.3.p": "Members of the same party often vote together. The person-by-person detail shows when they do not.",
     "suggest.h": "Missing a word?",
     "suggest.p": "If a term tripped you up while reading a bill or a vote, it tripped others too. Suggest it on the Facebook page — it will be added with a plain-language definition.",
     "suggest.cta": "✉ Suggest a term",
@@ -358,7 +364,7 @@ const translations = {
     "pers.info": "These names come from Wikipedia, under the <a href=\"https://creativecommons.org/licenses/by-sa/4.0/\" target=\"_blank\" rel=\"noopener license\">CC BY-SA 4.0</a> licence. The heads of Yukon's independent offices are not named here: we found no official source that can be read automatically to verify them.",
     "h.lobby": "The lobbyist registry",
     "lobby.sub": "Who's paid to influence public decisions — and how to look it up",
-    "lobby.body": "In Yukon, registration has been mandatory since October 15, 2020, when the <i>Lobbyists Registration Act</i> came into force. Anyone paid to communicate with <b>public office holders</b> (ministers, MLAs, political staff, public servants) to influence a decision may have to register in the <b>lobbyist registry</b>, kept by the <b>Conflict of Interest Commissioner</b>.",
+    "lobby.body": "In Yukon, according to the official registry, registration has been mandatory since the <i>Lobbyists Registration Act</i> came into force on October 15, 2020. Anyone paid to communicate with <b>public office holders</b> (ministers, MLAs, political staff, public servants) to influence a decision may have to register in the <b>lobbyist registry</b>, kept by the <b>Conflict of Interest Commissioner</b>.",
     "lobby.note": "This site does not copy the registry. It links directly to the official search tool, which is always up to date.",
     "lobby.link1": "Search the registry ↗",
     "lobby.link2": "About lobbying in Yukon ↗",
@@ -385,7 +391,7 @@ const translations = {
     "fil.mondossier": "My file",
     "mdvilles.h": "Your city projects",
     "mdr.titre": "What you follow, in one place",
-    "mdr.gratuit": "<b>Free: 3 follows in all.</b>",
+    "mdr.gratuit": "<b>Up to 3 follows in all.</b>",
     "mdr.bande": "<b>An idea, an error?</b> Every message is read.",
     "mdr.ecrire": "Write to us",
     "lp.titre": "How to read vote attendance",
@@ -394,9 +400,9 @@ const translations = {
     "lp.debut": "The count starts at each person's first vote: someone elected mid-term is not counted absent from votes held before they arrived.",
     "lp.pres": "<b>—</b>: the Speaker of the Assembly*. To stay neutral, the Speaker only votes to break a tie: a low rate would not mean an absence.",
     "lp.aster2": "** Each person's rate is recalculated whenever the votes are updated, then the median, the colours and the numbers above.",
-    "lp.aster": "* The Assembly's President is not the same as the Premier: the President runs the debates and stays neutral, while the Premier heads the government and votes like the other members. <a href=\"/lexique#role-presidence\">See the Assembly's presidency in the Glossary →</a>",
-    "lp.nd": "<b>n/a</b>: no recorded vote for this person.",
-    "lp.officiel": "This is not an official measure: the Assembly does not publish attendance, and a missed vote does not tell why.",
+    "lp.aster": "* The Speaker is not the same as the Premier: the Speaker runs the debates and stays neutral, while the Premier heads the government and votes like the other members. <a href=\"/lexique#role-presidence\">See the Speaker in the Glossary →</a>",
+    "lp.nd": "<b>n/a</b>: not collected, or no recorded vote for this person.",
+    "lp.officiel": "This is not an official measure: this site calculates it. A missed vote does not tell why the person was absent.",
     "promo.sur": "Free account",
     "promo.h": "Follow the bills that matter to you",
     "promo.p": "No password: a link arrives by email. Up to 3 bills followed in My file.",
@@ -435,11 +441,11 @@ const translations = {
     "regles.2.h": "Every source is named",
     "regles.2.p": "The rule is to quote the institution itself. In Yukon, that is not possible for now: the Legislative Assembly's website refuses automated reading. Names and roles therefore come from <b>Wikipedia</b>, which is not an official source, and every page says so. As soon as an official source can be read, it will replace this one.",
     "regles.3.h": "No news media",
-    "regles.3.p": "Nothing is taken directly from the Québec or Canadian press. News outlets have withdrawn their content from use by artificial intelligence, and our requests for permission went unanswered.",
+    "regles.3.p": "Nothing is taken directly from news media in Yukon or elsewhere in Canada. Canadian news outlets have withdrawn their content from use by artificial intelligence, and our requests for permission went unanswered.",
     "regles.4.h": "We respect a website's refusal",
     "regles.4.p": "If a website refuses automated tools, we do not read it, even when it would be technically possible. We also respect the pace it asks for. We never work around a CAPTCHA or an anti-bot protection: that is why Yukon's bills, votes and MLAs' email addresses do not appear here.",
     "regles.6.h": "The same rule for every party",
-    "regles.6.p": "Every elected member gets the same space and the same information, whatever their party. Nothing is ranked by importance.",
+    "regles.6.p": "The same rules apply to every elected member, whatever their party. Ministers and the Leader of the Official Opposition also have a profile. Nothing is ranked by importance.",
     "regles.7.h": "No verdict",
     "regles.7.p": "The site never says whether a decision is good or bad. It shows what was done, with the source. You are the judge.",
     "regles.8.h": "The official text always prevails",
@@ -512,6 +518,9 @@ const translations = {
     "projhero.vide": "Bills will appear here as soon as the site can collect them. <b>Until then, here are the stages a bill goes through.</b>",
     "votehero.vide": "Votes will appear here as soon as the site can collect them. <b>Until then, here is how to read a vote.</b>",
     "p404.lien5": "Who sits in the Assembly, party by party.",
+    "nlhero.vide": "<b>New laws will appear here as soon as the site can collect them.</b> A law that has received assent is not always in force.",
+    "lex.16.t": "First reading",
+    "lex.16.d": "The official introduction of the bill in the Assembly. The debate on its general idea comes later, at second reading.",
   }
 };
 // La langue du site. Elle ne vit plus seulement en mémoire (Martin, 24 sept. 2026 : « EN et

@@ -268,7 +268,7 @@ const PAGES = [
     fichier: 'mon-dossier.html', vue: 'mondossier', onglet: 'mondossier', url: '/mon-dossier', prive: true,
     donnees: ['bills'],
     title: 'Mon dossier — DossierYukon',
-    desc: "Votre espace à l'Assemblée législative : les projets de loi que vous suivez, les ministres et député·e·s suivis, vos mots-clés et votre alerte du matin.",
+    desc: "Votre espace à l'Assemblée législative : les ministres et député·e·s que vous suivez, réunis au même endroit. Un compte gratuit suffit.",
     fil: 'Mon dossier', cle: 'fil.mondossier', frequence: 'weekly', priorite: '0.1',
   },
   {
@@ -293,7 +293,7 @@ const PAGES = [
     fichier: 'benevoles.html', vue: 'benevoles', onglet: null, url: '/benevoles',
     donnees: [],
     title: 'Bénévoles du site — DossierYukon',
-    desc: "Aidez DossierYukon : relevez les projets de loi du Yukon, écrivez des résumés en langage clair ou signalez une erreur, sur r/DossierCanada.",
+    desc: "Aidez DossierYukon : écrivez un résumé de projet de loi en langage clair, signalez une erreur ou posez une question, sur r/DossierCanada.",
     fil: 'Bénévoles', cle: 'fil.benevoles', frequence: 'monthly', priorite: '0.4',
   },
   // (Martin, 7 nov. 2026) : pas de page /abonnement pour l'instant.
@@ -436,7 +436,7 @@ function prerendus(valeurs, en = false) {
       valeurs.ministers.map((m) => `<b><a href="${prefixe}/ministres/${slugMinistre(m.name)}">${ht(m.name)}</a></b> — ${ht(en ? (m.roleEn || m.role) : m.role)} <span class="pr-meta">(${ht(sigle(m.party, en))})</span>`),
       en
         ? `Yukon’s Executive Council has ${valeurs.ministers.length} members, including ${ht(valeurs.ministers[0].name)}, ${ht(String(valeurs.ministers[0].roleEn || valeurs.ministers[0].role || '').split(' · ')[0])} (as of ${dateEn(new Date().toISOString().slice(0, 10))}). Unofficial source: ${WIKI('Executive_Council_of_Yukon', true)}.`
-        : `Le Conseil exécutif du Yukon compte ${valeurs.ministers.length} membres, dont ${ht(valeurs.ministers[0].name)}, ${ht(String(valeurs.ministers[0].role || '').split(' · ')[0].toLowerCase())} (au ${dateFr(new Date().toISOString().slice(0, 10))}). Source non officielle : ${WIKI('Executive_Council_of_Yukon', false)}. Les titres français sont traduits par DossierYukon.`, !en),
+        : `Le Conseil exécutif du Yukon compte ${valeurs.ministers.length} membres, dont ${ht(valeurs.ministers[0].name)}, ${ht(String(valeurs.ministers[0].role || '').split(' · ')[0].replace(/^./, (c) => c.toLowerCase()))} (au ${dateFr(new Date().toISOString().slice(0, 10))}). Source non officielle : ${WIKI('Executive_Council_of_Yukon', false)}. Les titres français sont traduits par DossierYukon.`, !en),
     deputesList: bloc('deputesRaw', en ? 'The rest of the Assembly' : 'Le reste de l’Assemblée',
       deputes.map((x) => `${ht(x[0])} — ${ht(x[1])} <span class="pr-meta">(${ht(sigle(x[3], en))})</span>`),
       en ? `The other ${deputes.length} MLAs. Unofficial source: ${WIKI('36th_Legislature_of_Yukon', true)}.` : `Les ${deputes.length} autres député·e·s. Source non officielle : ${WIKI('36th_Legislature_of_Yukon', false)}.`, !en),
@@ -885,7 +885,7 @@ const EN = {
   "/nouvelles-lois": ["New laws in Yukon, month by month — DossierYukon", "Every new Yukon law given assent, month by month: what it changes, what is already in force and what is still to come."],
   "/archives": ["Legislative Assembly archives — DossierYukon", "Past legislatures of Yukon’s Legislative Assembly: their bills and recorded divisions, as they stood at the last sitting."],
   "/lexique": ["Legislative Assembly glossary — DossierYukon", "First reading, Committee of the Whole, assent, recorded division: the vocabulary of Yukon’s Legislative Assembly explained simply."],
-  "/benevoles": ["Volunteers — DossierYukon", "Help DossierYukon: collect Yukon bills, write plain-language summaries or report an error, on r/DossierCanada."],
+  "/benevoles": ["Volunteers — DossierYukon", "Help DossierYukon: write a plain-language summary of a bill, report an error or ask a question, on r/DossierCanada."],
   "/regles": ["DossierYukon’s sourcing rules — DossierYukon", "DossierYukon’s eight sourcing rules: never invented data, named sources, no media, websites’ refusals respected, no verdict."],
   "/sources": ["Site updates — DossierYukon", "What changes on DossierYukon, an independent citizen site that makes Yukon’s Legislative Assembly readable, and who is behind it."],
 };

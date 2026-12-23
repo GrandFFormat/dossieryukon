@@ -30,7 +30,7 @@ const PORTEFEUILLES = {
   'Minister of Health and Social Services': 'Ministre de la Santé et des Affaires sociales',
   'Minister of Economic Development': 'Ministre du Développement économique',
   'Minister of Tourism and Culture': 'Ministre du Tourisme et de la Culture',
-  'Minister of the Public Service Commission': 'Ministre de la Commission de la fonction publique',
+  'Minister of the Public Service Commission': 'Ministre responsable de la Commission de la fonction publique',
   'Minister responsible for the Yukon Liquor Corporation': 'Ministre responsable de la Société des alcools du Yukon',
   'Minister of Environment': 'Ministre de l’Environnement',
   'Minister of Education': 'Ministre de l’Éducation',
@@ -41,7 +41,7 @@ const PORTEFEUILLES = {
   'Minister of Justice': 'Ministre de la Justice',
   'Minister responsible for the French Language Services Directorate': 'Ministre responsable de la Direction des services en français',
   'Minister responsible for the Women and Gender Equity Directorate': 'Ministre responsable de la Direction de la condition féminine et de l’équité des genres',
-  "Minister responsible for the Worker's Safety and Compensation Board": 'Ministre responsable de la Commission de la santé et de la sécurité au travail',
+  "Minister responsible for the Worker's Safety and Compensation Board": 'Ministre responsable de la Commission de la sécurité et de l’indemnisation au travail',
 };
 
 async function main() {
@@ -84,7 +84,7 @@ async function main() {
 
   const ministers = membres.map((m) => {
     const d = parNom.get(plierNom(m.name));
-    return { name: d.name, role: m.postes.map((p) => PORTEFEUILLES[p]).join(' · '), roleEn: m.postes.join(' · '), party: d.party, assnatId: d.assnatId };
+    return { name: d.name, role: m.postes.map((p) => PORTEFEUILLES[p]).join(' · '), roleEn: m.postes.join(' · ').replace("Worker's Safety", "Workers’ Safety"), party: d.party, assnatId: d.assnatId };
   });
   writeFileSync(OUT_PATH, JSON.stringify({
     source: HOTE + PAGE, licence: 'CC BY-SA 4.0', officielle: false,

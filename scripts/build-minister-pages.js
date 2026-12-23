@@ -136,8 +136,9 @@ export function construirePagesMinistres() {
     const [, riding, region, , assnatId, mandats] = d ?? [];
     const roles = String(m.role).split('·').map((r) => r.trim()).filter(Boolean);
     const rolesEn = String(m.roleEn || '').split('·').map((r) => r.trim()).filter(Boolean);
-    const rolesTxt = roles.map((r, i) => (i === 0 && /^premier ministre/i.test(r) ? r.toLowerCase() : r.charAt(0).toLowerCase() + r.slice(1)));
+    const rolesTxt = roles.map((r, i) => r.charAt(0).toLowerCase() + r.slice(1));
     const joint = rolesTxt.length > 1 ? `${rolesTxt.slice(0, -1).join(', ')} et ${rolesTxt.at(-1)}` : rolesTxt[0];
+    const rolesEnTxt = rolesEn.length > 1 ? `${rolesEn.slice(0, -1).join(', ')} and ${rolesEn.at(-1)}` : (rolesEn[0] || 'a minister');
     const [partiFr, partiEn] = PARTIS[m.party] ?? [m.party, m.party];
     const w = wiki[slug] ?? {};
 
@@ -168,8 +169,8 @@ export function construirePagesMinistres() {
     const ligne = (lbl, val) => `<div class="m-row"><span class="m-label">${lbl}</span><span class="m-val">${val}</span></div>`;
     const titreCourt = roles[0]?.length && `${m.name}, ${roles[0]}`.length <= 46 ? `${m.name}, ${roles[0]}` : `${m.name}, ministre`;
     const titre = `${titreCourt} — DossierYukon`;
-    let desc = `${m.name} (${m.party}${riding ? `, ${riding}` : ''}) : ${roles[0]}. Ses fonctions, ses projets de loi, sa présence aux votes et sa biographie.`;
-    if (desc.length > 165) desc = `${m.name} : ${roles[0]}`.slice(0, 100).replace(/\s+\S*$/, '') + '. Fonctions, projets de loi, votes, biographie.';
+    let desc = `${m.name} (${m.party}${riding ? `, ${riding}` : ''}) : ${roles[0]}. Ses fonctions, sa circonscription, son parti et son nombre de mandats.`;
+    if (desc.length > 165) desc = `${m.name} (${m.party}) : ${roles[0]}. Ses fonctions, sa circonscription et son parti.`;
     if (desc.length < 120) desc += ' Gouvernement du Yukon.';
     if (desc.length < 120) desc += ' Fiche à jour sur DossierYukon.';
 
@@ -185,7 +186,7 @@ export function construirePagesMinistres() {
       <div class="min-colphoto">${photo}${(reseaux[slug] || []).length ? `<p class="min-reseaux">${reseaux[slug].map((u) => `<a href="${esc(u)}" target="_blank" rel="noopener" title="${nomReseau(u)}" aria-label="${nomReseau(u)}">${ICONES_RESEAUX[nomReseau(u)] || nomReseau(u)}</a>`).join('')}</p>` : ''}</div>
       <div class="min-tete">
         <h1 class="hero-h1 hero-h1-md"><span class="hero-sujet">${chefsGouv[slug] ? deux(esc(chefsGouv[slug].fr), esc(chefsGouv[slug].en)) : deux('Ministre du Yukon', 'Yukon minister')}</span><span>${esc(m.name)}</span></h1>
-        <p class="view-hero-sub">${deux(`${esc(m.name)} est ${esc(joint)} dans le gouvernement Dixon (au ${dateFr(auj)}).`, `${esc(m.name)} is a member of the Dixon government’s Executive Council (as of ${dateEn(auj)}).`)}</p>
+        <p class="view-hero-sub">${deux(`${esc(m.name)} est ${esc(joint)} dans le gouvernement Dixon (au ${dateFr(auj)}).`, `${esc(m.name)} is ${esc(rolesEnTxt)} in the Dixon government (as of ${dateEn(auj)}).`)}</p>
         <button class="follow-btn" onclick="toggleFollow('${esc(m.name.replace(/'/g, "\\'"))}')" data-i18n="btn.follow">Suivre</button>
       </div>
     </div>
@@ -255,8 +256,8 @@ export function construirePagesMinistres() {
     adresses.push(url);
     // (8 nov. 2026) la page anglaise (scripts/build-en.js). Le texte anglais est déjà dans la fiche.
     const roleEn = rolesEn[0] || 'minister';
-    let descEn = `${m.name} (${sigleEn(m.party)}${riding ? `, ${riding}` : ''}): ${roleEn}. Roles, bills sponsored, vote attendance and biography.`;
-    if (descEn.length > 165) descEn = `${m.name}: ${roleEn}`.slice(0, 100).replace(/\s+\S*$/, '') + '. Roles, bills, votes, biography.';
+    let descEn = `${m.name} (${sigleEn(m.party)}${riding ? `, ${riding}` : ''}): ${roleEn}. Roles, riding, party and number of terms.`;
+    if (descEn.length > 165) descEn = `${m.name} (${sigleEn(m.party)}): ${roleEn}. Roles, riding and party.`;
     if (descEn.length < 120) descEn += ' Government of Yukon.';
     const urlEn = `${SITE}/en/${DOSSIER}/${slug}`;
     PAGES_EN.set(`${DOSSIER}/${slug}.html`, {
