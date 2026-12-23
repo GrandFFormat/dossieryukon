@@ -765,7 +765,7 @@ html[data-theme="dark"] #view-apercu .ch-badge.ch-rang{color:var(--gold);}
 #band-actu .nb-motion-source a{color:var(--nb-bleu);}
 
 /* L'avis « site incomplet », tout de suite sous l'affiche. */
-#view-apercu #avisIncomplet{font-size:16px; line-height:1.5; color:var(--ink); border-left:6px solid var(--nb-rouge); margin:20px 0;}
+#view-apercu #avisIncomplet{order:-10; font-size:16px; line-height:1.5; color:var(--ink); border-left:6px solid var(--nb-rouge); margin:20px 0;}
 #lienTousVotes[hidden], .prerendu[hidden], .legende-presence[hidden], .sort-toggle[hidden], .tri-vote:empty{display:none !important;}
 
 /* ===== 5 déc. 2026 : audit de Clara, repris de l'Alberta (lui-même repris des corrections de DQ du 4 déc.) ===== */
@@ -845,7 +845,7 @@ html.etroit .city-flip{padding:0 6px;}
   #view-apercu .hero-h1{order:2;}
   #view-apercu > .stat-band{order:3;}
   #view-apercu .hero-row{order:4;}
-  #view-apercu > #avisIncomplet{order:5;}
+  #view-apercu > #avisIncomplet{order:-10;}
 }
 
 /* Fiche de projet de loi : à l'arrivée, le numéro et le titre ne glissent plus sous l'en-tête collant. */

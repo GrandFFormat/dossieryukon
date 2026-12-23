@@ -227,6 +227,9 @@ function goToFederal(evt){
   <!-- APERÇU -->
   <section class="view active" id="view-apercu">
 
+    <!-- Avis (Martin, 23 déc. 2026) : pourquoi le site est incomplet. À retirer quand l'Assemblée aura donné accès. -->
+    <div class="info-box" id="avisIncomplet" role="note" data-i18n="apercu.incomplet"><b>Site incomplet pour l’instant.</b> L’Assemblée législative du Yukon bloque les robots sur les pages de son site. On ne contourne pas ce blocage. Vous trouverez donc ici les député·e·s et les ministres, tirés de Wikipédia, mais pas encore les projets de loi, leurs résumés ni les votes. On prépare une demande d’accès à l’Assemblée.</div>
+
     <!-- Hero poster brutaliste : la devise du site devient l'affiche.
          (La ligne du header .brand-text p est masquée en échange.) -->
     <div class="hero-poster">
@@ -256,8 +259,6 @@ function goToFederal(evt){
 <!--SI:bills-->      <div class="stat-cell"><b id="statProjets">—</b><span data-i18n="stat.projets">Projets de loi suivis</span></div>
 <!--/SI:bills--><!--SI:votes-->      <div class="stat-cell"><b id="statVotes">—</b><span data-i18n="stat.votes">Votes nominatifs</span></div>
 <!--/SI:votes-->    </div>
-
-    <div class="info-box" id="avisIncomplet" role="note" data-i18n="apercu.incomplet"><b>Site incomplet pour l'instant.</b> Le site de l'Assemblée législative refuse la lecture automatique. Les projets de loi et les votes n'ont pas pu être relevés : ils manquent ici. Les noms et les fonctions viennent de Wikipédia, une source non officielle.</div>
 
 <!--SI:bills-->    <!-- (maquette, Martin, 7 nov. 2026) : l'état de l'Assemblée, sous l'affiche. renderTicker()
          lit .calendar-box .status : la classe reste. -->
