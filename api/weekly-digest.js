@@ -113,7 +113,7 @@ function billNote(r) {
     return `🔥 On a passé le <b>cap des 500</b> — on est rendu à <b>${fr(r.count)}</b> demandes. À ${fr(PETITION_THRESHOLD)}, on lance une pétition.`;
   }
   if (r.crossed === PETITION_THRESHOLD) {
-    return `🔥 <b>Cap des ${fr(PETITION_THRESHOLD)} franchi</b> — ${fr(r.count)} demandes ! On passe à l'action : démarche pour une <b>pétition</b> à l'Assemblée nationale.`;
+    return `🔥 <b>Cap des ${fr(PETITION_THRESHOLD)} franchi</b> — ${fr(r.count)} demandes ! On passe à l'action : démarche pour une <b>pétition</b> à l’Assemblée législative.`;
   }
   if (r.crossed) {
     return `🔥 <b>Cap des ${fr(r.crossed)} franchi</b> — ${fr(r.count)} demandes. La pression monte !`;
@@ -128,7 +128,7 @@ function digestHtml(reports, siteUrl, unsubUrl) {
   ).join('');
   return `
     <div style="font-family:Arial,sans-serif; max-width:560px; color:#16213E; line-height:1.5;">
-      <h2 style="font-size:18px;">DossierQuébec — des nouvelles de vos demandes</h2>
+      <h2 style="font-size:18px;">DossierYukon — des nouvelles de vos demandes</h2>
       <p>Voici où en sont les projets de loi sur lesquels vous avez demandé une explication :</p>
       <ul style="padding-left:18px;">${rows}</ul>
       <p style="font-size:13px; color:#5C6270;">Vous recevez ce courriel parce que vous avez demandé des explications sur ces projets de loi.
@@ -231,7 +231,7 @@ export default async function handler(req, res) {
     // 5. Désabonnées + courriels.
     const optedOut = new Set((await supaFetch('/rest/v1/email_optout?select=user_id')).map((r) => r.user_id));
     const emailById = await getAllUserEmails();
-    const siteUrl = process.env.PUBLIC_SITE_URL || 'https://dossierquebec.ca';
+    const siteUrl = process.env.PUBLIC_SITE_URL || 'https://dossieryukon.ca';
 
     let sent = 0;
     for (const [uid, billIds] of userBills) {
@@ -241,7 +241,7 @@ export default async function handler(req, res) {
       const reports = billIds.map((id) => reportByBill.get(id)).filter(Boolean);
       if (reports.length === 0) continue;
       const unsubUrl = `${siteUrl}/api/unsubscribe?token=${encodeURIComponent(unsubscribeToken(uid))}`;
-      await sendEmail(email, 'DossierQuébec — des nouvelles de vos demandes', digestHtml(reports, siteUrl, unsubUrl));
+      await sendEmail(email, 'DossierYukon — des nouvelles de vos demandes', digestHtml(reports, siteUrl, unsubUrl));
       sent++;
     }
 

@@ -1,6 +1,6 @@
 # DossierYukon
 
-Site citoyen **non officiel** sur l'Assemblée législative du Yukon (dossieryukon.ca). Pas encore en ligne.
+Site citoyen **non officiel** sur l'Assemblée législative du Yukon (dossieryukon.ca).
 
 ## D'où viennent les données
 
@@ -28,9 +28,8 @@ quand les données arrivent : dans `gabarit.html`, `<!--SI:bills-->` et `<!--SAN
 - `npm run build:pages` : reconstruire les pages
 - `npm run test:abonnement` : les essais de l'infolettre
 
-## Éteint, à rallumer à la mise en ligne
+## Éteint, à rallumer quand il y aura des projets de loi ou des votes
 
-- l'horaire du robot (`.github/workflows/refresh.yml`) ;
 - le cron d'envoi de l'infolettre (`vercel.json`) et sa fabrication (workflow).
 
 SQL à exécuter avant l'ouverture des comptes : `scripts/supabase-yukon.sql`, puis

@@ -16,10 +16,9 @@
 name: Rafraîchissement des données (une fois par semaine)
 
 on:
-  # EN PAUSE tant que le site n'est pas en ligne : chaque poussée coûte une construction chez Vercel.
-  # À rallumer le jour de la mise en ligne. Le mercredi à 15:00 UTC, 8 h à Whitehorse (UTC−7 toute l'année).
-  # schedule:
-    # - cron: '0 15 * * 3'
+  # Le mercredi à 15:00 UTC, 8 h à Whitehorse (UTC−7 toute l'année).
+  schedule:
+    - cron: '0 15 * * 3'
   workflow_dispatch: {} # permet aussi de lancer à la main (bouton « Run workflow »)
 
 # Nécessaire pour que le job puisse committer et pousser les données mises à jour.

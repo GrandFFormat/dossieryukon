@@ -7,7 +7,10 @@
 # 10 Go du forfait gratuit). Comparé au dernier déploiement réussi ; si git ne le trouve pas
 # (clone partiel), git échoue et on déploie par prudence.
 
-git diff --quiet "${VERCEL_GIT_PREVIOUS_SHA:-HEAD^}" HEAD -- . \
+# Aucun déploiement réussi encore : on déploie (sinon le tout premier peut être sauté).
+[ -z "$VERCEL_GIT_PREVIOUS_SHA" ] && exit 1
+
+git diff --quiet "$VERCEL_GIT_PREVIOUS_SHA" HEAD -- . \
   ':(exclude,glob)**/*.md' \
   ':(exclude,glob)**/scripts/**' \
   ':(exclude,glob)**/scrapers/**' \
