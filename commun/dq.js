@@ -511,7 +511,7 @@ const translations = {
     "mission.site.1": "Organizes everything by person: one profile per minister",
     "mission.site.2": "Translates the jargon into plain language (see the Glossary)",
     "mission.site.3": "Lets you follow what affects you, with no judgment or verdict",
-    "apercu.incomplet": "<b>This site is incomplete for now.</b> The Yukon Legislative Assembly blocks robots on the pages of its website. We do not work around that block. Here you will find the MLAs and ministers, taken from Wikipedia, but not yet the bills, their summaries or the votes. We are preparing a request to the Assembly for access.",
+    "apercu.incomplet": "<b>This site is incomplete for now.</b> The Yukon Legislative Assembly blocks robots on the pages of its website. We do not work around that block. Here you will find the MLAs and ministers, taken from Wikipedia, but not yet the bills, their summaries or the votes. We have asked the Assembly for access and are waiting for a reply.",
     "hero.cta3": "The glossary →",
     "stat.deputes": "Members of the Assembly",
     "min.legendevide": "Vote attendance and bills sponsored: “n/a”, because nothing could be collected.",
