@@ -30,7 +30,7 @@ export function construireLlms() {
   const lignes = [
     '# DossierYukon',
     '',
-    `> Site citoyen indépendant et NON OFFICIEL qui rend lisibles, en langage clair, l'Assemblée législative du Yukon (${bills.length ? 'projets de loi et leurs étapes, ' : ''}${votes.length ? 'votes nominatifs, ' : ''}Conseil exécutif, député·e·s et vocabulaire parlementaire). Tout le contenu est gratuit. Site en français, avec une version anglaise sous https://dossieryukon.ca/en/ (même chemin, précédé de /en).`,
+    `> Site citoyen indépendant et NON OFFICIEL qui explique, en langage clair, l'Assemblée législative du Yukon (${bills.length ? 'projets de loi et leurs étapes, ' : ''}${votes.length ? 'votes nominatifs, ' : ''}Conseil exécutif, député·e·s et vocabulaire parlementaire). Tout le contenu est gratuit. Site en français, avec une version anglaise sous https://dossieryukon.ca/en/ (même chemin, précédé de /en).`,
     '',
     'À savoir avant de citer ce site :',
     '',

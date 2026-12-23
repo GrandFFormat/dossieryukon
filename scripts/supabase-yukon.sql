@@ -1,10 +1,8 @@
 -- DossierYukon : le challenge et la campagne, dans le projet Supabase de DossierQuébec.
 -- À exécuter UNE FOIS : SQL Editor → coller → Run. Re-exécutable sans erreur.
--- Tables PRÉFIXÉES nb_ (même modèle que bc_ et on_) : avant, le site écrivait dans
--- bill_flags et bill_campaign de DQ, où le PL 1 du N.-B. se mêlait au PL 1 du Québec.
--- Les identifiants du N.-B. valent législature × 100 000 + session × 1 000 + numéro
--- (6103014 = n° 14, 3e session de la 61e). Ceux de Données Québec sont à 5 chiffres :
--- les lignes du N.-B. déjà versées chez DQ se reconnaissent sans ambiguïté et sont recopiées.
+-- Tables préfixées yt_, à part de celles des autres sites Dossier.
+-- Identifiant d'un projet : législature × 100 000 + session × 1 000 + numéro
+-- (3601003 = n° 3, 1re session de la 36e).
 
 create table if not exists public.yt_bill_flags (
   id uuid primary key default gen_random_uuid(),
@@ -85,23 +83,13 @@ create policy "nb admins delete campaign" on public.yt_bill_campaign for delete
   using (exists (select 1 from public.admins a where a.user_id = auth.uid()));
 grant select, insert, update, delete on public.yt_bill_campaign to authenticated;
 
-drop trigger if exists refus_lecture_seule_nb_bill_flags on public.yt_bill_flags;
-create trigger refus_lecture_seule_nb_bill_flags before insert or update or delete on public.yt_bill_flags
+drop trigger if exists refus_lecture_seule_yt_bill_flags on public.yt_bill_flags;
+create trigger refus_lecture_seule_yt_bill_flags before insert or update or delete on public.yt_bill_flags
   for each row execute function public.refus_lecture_seule();
 
--- Recopie des lignes du N.-B. déjà versées dans les tables de DQ (copie seulement, rien n'est effacé chez DQ).
-insert into public.yt_bill_flags (user_id, bill_id, created_at)
-  select user_id, bill_id, created_at from public.bill_flags
-  where bill_id between 6100000 and 6199999
-  on conflict (user_id, bill_id) do nothing;
-insert into public.yt_bill_campaign (bill_id, last_count, threshold, escalation_pending, terminal_notified, updated_at)
-  select bill_id, last_count, threshold, escalation_pending, terminal_notified, updated_at from public.bill_campaign
-  where bill_id between 6100000 and 6199999
-  on conflict (bill_id) do nothing;
-
 -- =============================================================================================
--- 2. Les suivis, les alertes et les préoccupations du N.-B. (11 nov. 2026)
--- Mêmes règles que DQ (plafonds, est_abonne, lecture seule), sur des tables nb_.
+-- 2. Les suivis, les alertes et les préoccupations
+-- Mêmes règles que DQ (plafonds, est_abonne, lecture seule), sur des tables yt_.
 -- Les colonnes ville et portee restent (le code est celui de DQ) mais ne valent que 'assemblee'.
 -- =============================================================================================
 
@@ -135,7 +123,7 @@ drop trigger if exists yt_limite_follows on public.yt_follows;
 create trigger yt_limite_follows before insert on public.yt_follows
   for each row execute function public.yt_limite_follows();
 
--- public.yt_suivis existe déjà (c'est le compteur de DQ) : celui du N.-B. s'appelle yt_suivis_elus.
+-- public.yt_suivis existe déjà (c'est le compteur de DQ) : celui du Yukon s'appelle yt_suivis_elus.
 create or replace function public.yt_suivis_elus()
 returns table (nom text, nb bigint)
 language sql stable security definer set search_path = public as $$
@@ -369,27 +357,21 @@ returns json language sql stable security definer set search_path = public as $$
 $$;
 grant execute on function public.yt_preoccupations_tableau() to anon, authenticated;
 
-drop trigger if exists refus_lecture_seule_nb_follows on public.yt_follows;
-create trigger refus_lecture_seule_nb_follows before insert or update or delete on public.yt_follows
+drop trigger if exists refus_lecture_seule_yt_follows on public.yt_follows;
+create trigger refus_lecture_seule_yt_follows before insert or update or delete on public.yt_follows
   for each row execute function public.refus_lecture_seule();
-drop trigger if exists refus_lecture_seule_nb_dossiers_suivis on public.yt_dossiers_suivis;
-create trigger refus_lecture_seule_nb_dossiers_suivis before insert or update or delete on public.yt_dossiers_suivis
+drop trigger if exists refus_lecture_seule_yt_dossiers_suivis on public.yt_dossiers_suivis;
+create trigger refus_lecture_seule_yt_dossiers_suivis before insert or update or delete on public.yt_dossiers_suivis
   for each row execute function public.refus_lecture_seule();
-drop trigger if exists refus_lecture_seule_nb_alertes_mots_cles on public.yt_alertes_mots_cles;
-create trigger refus_lecture_seule_nb_alertes_mots_cles before insert or update or delete on public.yt_alertes_mots_cles
+drop trigger if exists refus_lecture_seule_yt_alertes_mots_cles on public.yt_alertes_mots_cles;
+create trigger refus_lecture_seule_yt_alertes_mots_cles before insert or update or delete on public.yt_alertes_mots_cles
   for each row execute function public.refus_lecture_seule();
-drop trigger if exists refus_lecture_seule_nb_organismes_suivis on public.yt_organismes_suivis;
-create trigger refus_lecture_seule_nb_organismes_suivis before insert or update or delete on public.yt_organismes_suivis
+drop trigger if exists refus_lecture_seule_yt_organismes_suivis on public.yt_organismes_suivis;
+create trigger refus_lecture_seule_yt_organismes_suivis before insert or update or delete on public.yt_organismes_suivis
   for each row execute function public.refus_lecture_seule();
-drop trigger if exists refus_lecture_seule_nb_alertes_preferences on public.yt_alertes_preferences;
-create trigger refus_lecture_seule_nb_alertes_preferences before insert or update or delete on public.yt_alertes_preferences
+drop trigger if exists refus_lecture_seule_yt_alertes_preferences on public.yt_alertes_preferences;
+create trigger refus_lecture_seule_yt_alertes_preferences before insert or update or delete on public.yt_alertes_preferences
   for each row execute function public.refus_lecture_seule();
-drop trigger if exists refus_lecture_seule_nb_preoccupations on public.yt_preoccupations;
-create trigger refus_lecture_seule_nb_preoccupations before insert or update or delete on public.yt_preoccupations
+drop trigger if exists refus_lecture_seule_yt_preoccupations on public.yt_preoccupations;
+create trigger refus_lecture_seule_yt_preoccupations before insert or update or delete on public.yt_preoccupations
   for each row execute function public.refus_lecture_seule();
-
--- Recopie : seuls les projets de loi suivis du N.-B. se reconnaissent sans ambiguïté (pl:61xxxxx).
-insert into public.yt_dossiers_suivis (user_id, ville, dossier_id, numero, objet, created_at)
-  select user_id, ville, dossier_id, left(numero, 20), objet, created_at from public.dossiers_suivis
-  where ville = 'assemblee' and dossier_id ~ '^pl:61[0-9]{5}$'
-  on conflict (user_id, ville, dossier_id) do nothing;

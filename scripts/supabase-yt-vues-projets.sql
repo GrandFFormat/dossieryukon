@@ -11,13 +11,13 @@ alter table public.yt_vues_projets enable row level security;
 revoke all on public.yt_vues_projets from anon, authenticated;
 grant select, insert, update, delete on public.yt_vues_projets to service_role;
 
--- +1 vue. Seuls les identifiants de projet du N.-B. passent (législature × 100 000
+-- +1 vue. Seuls les identifiants de projet du Yukon passent (législature × 100 000
 -- + session × 1 000 + numéro) et un projet plafonne à 5 000 vues par jour.
 create or replace function public.yt_compter_vue(p_bill bigint)
 returns void
 language plpgsql security definer set search_path = public as $$
 begin
-  if p_bill is null or p_bill < 6000000 or p_bill > 9999999
+  if p_bill is null or p_bill < 3600000 or p_bill > 9999999
      or (p_bill / 1000) % 100 not between 1 and 9 or p_bill % 1000 = 0 then
     return;
   end if;

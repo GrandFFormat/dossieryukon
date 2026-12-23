@@ -244,7 +244,7 @@ const PAGES = [
     fil: "Nouvelles lois", cle: 'fil.nouvelleslois', frequence: 'weekly', priorite: '0.8',
   },
   {
-    // Les législatures terminées (N.-B., 9 nov. 2026, comme chez DQ) : leurs projets de loi et leurs
+    // Les législatures terminées : leurs projets de loi et leurs
     // votes. La liste se dessine depuis data/archives/index.json ; vide jusqu'à la 62e législature.
     fichier: 'archives.html', siVide: 'archives', vue: 'archives', onglet: 'archives', url: '/archives',
     donnees: [],
