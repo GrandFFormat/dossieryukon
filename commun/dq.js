@@ -814,7 +814,11 @@ function applyAssemblyState(){
 /* LA BASCULE DE LANGUE : le mot de l'AUTRE langue, en toutes lettres. Aucun drapeau. */
 function poserBasculeLangue(b){
   const fr = currentLang !== 'en';
-  b.textContent = fr ? 'English' : 'Français';
+  // Le français porte le drapeau franco-yukonnais (Martin, 23 déc. 2026). L'anglais reste en texte :
+  // le drapeau du Yukon contient des armoiries, on ne les reprend pas.
+  b.classList.toggle('lang-drapeau', !fr);
+  if(fr) b.textContent = 'English';
+  else b.innerHTML = '<img src="/commun/drapeau-franco-yukonnais.svg" alt="" width="28" height="14"><b>FR</b>';
   b.setAttribute('lang', fr ? 'en' : 'fr');
   b.setAttribute('aria-label', fr ? 'English version' : 'Version française');
   b.setAttribute('title', fr ? 'English version' : 'Version française');

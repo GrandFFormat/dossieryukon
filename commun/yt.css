@@ -964,3 +964,53 @@ html[data-theme="dark"] .th-commerce{--th:#aeadf5;}
   max-width:58%; text-align:right; line-height:1.3;}
 .nl-etude-note2{margin-top:-6px;}
 @media (max-width:600px){ .nl-etude-liste{grid-template-columns:1fr;} }
+
+/* ---------- LE FRANÇAIS : LE DRAPEAU FRANCO-YUKONNAIS (Martin, 23 déc. 2026) ----------
+   L'affiche en français prend le bleu et les diagonales du drapeau ; l'anglais garde le vert et les
+   montagnes. Même principe que DossierNBrunswick avec le drapeau acadien. */
+html:not([lang="en"]) #view-apercu .hero-h1,
+html:not([lang="en"]) #view-apercu .hero-session{background:#0394c0;}
+html:not([lang="en"]) #view-apercu .hero-session{color:#04222e;}   /* petit texte : le blanc est trop pâle sur ce bleu */
+html:not([lang="en"]) #view-apercu .hero-h1::after{
+  left:0; right:0; bottom:0; width:auto; height:auto; aspect-ratio:424 / 332; clip-path:none; opacity:1;
+  background:url(/commun/affiche-franco-yukonnaise.svg) center bottom / 100% 100% no-repeat;
+}
+/* Ordinateur : un seul grand drapeau au lieu de trois colonnes, comme DossierNovaScotia. Le titre tient dans
+   le triangle bleu du haut, les chiffres dans celui du bas ; la phrase et les boutons passent dessous.
+   Les tailles suivent la largeur pour que le texte ne touche jamais les bandes blanches. */
+@media (min-width:901px){
+  html:not([lang="en"]) #view-apercu > #avisIncomplet{grid-row:1;}
+  html:not([lang="en"]) #view-apercu > .hero-poster{display:contents;}
+  html:not([lang="en"]) #view-apercu .hero-h1,
+  html:not([lang="en"]) #view-apercu .hero-session[hidden] + .hero-h1{
+    grid-column:1 / -1; grid-row:2; aspect-ratio:2 / 1; margin:0; padding:clamp(28px, 3.6vw, 48px) clamp(28px, 3.4vw, 44px);
+    font-size:clamp(38px, 4.9vw, 63px);
+    background:#0394c0 url(/commun/drapeau-franco-yukonnais.svg) center / 100% 100% no-repeat;
+  }
+  html:not([lang="en"]) #view-apercu .hero-h1 .hero-sujet{max-width:5.4em; margin-bottom:clamp(8px, 1.2vw, 16px);}
+  html:not([lang="en"]) #view-apercu .hero-h1 span:not(.hero-sujet){font-size:clamp(16px, 1.72vw, 22px);}
+  html:not([lang="en"]) #view-apercu .hero-h1::after{content:none;}
+  html:not([lang="en"]) #view-apercu .hero-session{grid-column:1 / -1; grid-row:2; align-self:start; z-index:1; padding:14px clamp(28px, 3.4vw, 44px) 0; background:none;}
+  html:not([lang="en"]) #view-apercu > .stat-band{
+    grid-column:1 / -1; grid-row:2; align-self:end; justify-self:end; z-index:1; width:auto; margin:0;
+    display:flex; gap:clamp(20px, 3vw, 40px); padding:0 clamp(28px, 3.4vw, 44px) clamp(24px, 3.2vw, 40px) 0; background:none; border:0;
+  }
+  html:not([lang="en"]) #view-apercu .stat-cell{padding:0;}
+  html:not([lang="en"]) #view-apercu .stat-cell + .stat-cell{border-top:0; border-left:1px solid rgba(255,255,255,.6); padding-left:clamp(20px, 3vw, 40px);}
+  html:not([lang="en"]) #view-apercu .stat-cell b{font-size:clamp(46px, 5.6vw, 72px);}
+  html:not([lang="en"]) #view-apercu .stat-cell span{color:#04222e; font-weight:600; font-size:clamp(11px, 1vw, 13px);}
+  html:not([lang="en"]) #view-apercu .hero-row{
+    grid-column:1 / -1; grid-row:3; flex-direction:row; align-items:center; gap:12px; padding:28px 0 8px; background:none;
+  }
+  html:not([lang="en"]) #view-apercu .hero-manifesto{flex:1; max-width:760px; margin:0 auto 0 0;}
+  /* Plus de deux chiffres (projets de loi, votes) : ils ne tiennent plus dans le triangle, ils passent sous le drapeau. */
+  html:not([lang="en"]) #view-apercu > .stat-band:has(.stat-cell:nth-of-type(3)){grid-row:3; justify-self:stretch; padding:24px clamp(28px, 3.4vw, 44px); background:#0394c0;}
+  html:not([lang="en"]) #view-apercu .stat-band:has(.stat-cell:nth-of-type(3)) ~ *{grid-row:auto;}
+  html:not([lang="en"]) #view-apercu > .hero-poster:has(~ .stat-band .stat-cell:nth-of-type(3)) .hero-row{grid-row:4;}
+}
+@media (max-width:900px){
+  html:not([lang="en"]) #view-apercu .hero-h1{padding-bottom:calc(50vw + 24px);}
+}
+.lang-toggle.lang-drapeau{display:inline-flex; align-items:center; gap:6px; padding:4px 8px; border:1px solid var(--nb-filet);}
+.lang-drapeau img{display:block; width:28px; height:14px; box-shadow:0 0 0 1px rgba(0,0,0,.15);}
+.lang-drapeau b{font-weight:600; font-size:13px;}
