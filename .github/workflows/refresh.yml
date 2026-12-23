@@ -15,10 +15,11 @@
 name: Rafraîchissement des données (une fois par jour)
 
 on:
-  # Réactivé à la demande de Martin (22 nov. 2026).
-  schedule:
+  # DossierYukon : EN PAUSE. Ces scrapers sont ceux du Nouveau-Brunswick (legnb.ca). Remettre
+  # l'horaire seulement quand ceux du Yukon existent (voir README.md).
+  # schedule:
     # Le Nouveau-Brunswick est à UTC−4 (UTC−3 l'été). 12:00 UTC = 8 h ou 9 h à Fredericton.
-    - cron: '0 12 * * *'
+    # - cron: '0 12 * * *'
   workflow_dispatch: {} # permet aussi de lancer à la main (bouton « Run workflow »)
 
 # Nécessaire pour que le job puisse committer et pousser les données mises à jour.

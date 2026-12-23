@@ -25,6 +25,17 @@
 import { spawnSync, execFileSync } from 'node:child_process';
 import { existsSync, readFileSync, appendFileSync } from 'node:fs';
 
+// ======================================================================================
+// DossierYukon : ce script REFUSE de tourner. Les scrapers copiés lisent legnb.ca : les lancer
+// publierait les données du Nouveau-Brunswick sous le nom du Yukon.
+// Pour lever le garde-fou : écrire les scrapers du Yukon, puis mettre SCRAPERS_PRETS à true.
+// ======================================================================================
+const SCRAPERS_PRETS = false;
+if (!SCRAPERS_PRETS) {
+  console.error('ARRÊT : les scrapers de DossierYukon ne sont pas écrits (voir scripts/refresh.js et README.md).');
+  process.exit(1);
+}
+
 // Lance un script node. Lève une erreur si le code de sortie n'est pas 0.
 function runOrThrow(label, nodeArgs) {
   console.log(`\n=== ${label} ===`);
