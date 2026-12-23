@@ -404,12 +404,6 @@ nav.tabs a, .nav-villes{padding:6px 5px;}
   padding:0 44px 56px; font-size:clamp(38px, 5vw, 64px); line-height:.98; letter-spacing:.01em;
 }
 #view-apercu .hero-session[hidden] + .hero-h1{grid-row:1 / 3; padding-top:56px;}
-/* Une ligne de montagnes, en bas à droite du bloc vert : décor seulement. */
-#view-apercu .hero-h1::after{
-  content:''; position:absolute; left:0; right:0; bottom:0; height:min(27%, 170px);
-  background:var(--nb-jaune); opacity:.92; pointer-events:none;
-  clip-path:polygon(0% 100%, 0% 72%, 17% 46%, 27% 60%, 52% 8%, 70% 48%, 79% 36%, 100% 74%, 100% 100%);
-}
 #view-apercu .hero-h1 > span{position:relative; z-index:1;}
 #view-apercu .hero-h1 .hero-sujet{
   width:auto; font-family:var(--nb-titre); font-weight:600; font-size:1em; line-height:.98; letter-spacing:.01em;
@@ -458,7 +452,6 @@ html[data-theme="dark"] #view-apercu .hero-cta:hover{color:#fff;}
   #view-apercu .stat-band{grid-template-rows:none; grid-template-columns:repeat(3, 1fr); gap:16px; padding-block:32px;}
   #view-apercu .stat-cell + .stat-cell{border-top:0; border-left:1px solid rgba(255,255,255,.35); padding-left:16px;}
   #view-apercu .stat-cell b{font-size:44px;}
-  #view-apercu .hero-h1::after{width:170px; height:170px; right:-40px; bottom:-40px;}
 }
 
 /* Les bandes : plus de trait noir entre elles. */
@@ -834,9 +827,7 @@ html.etroit .city-flip{padding:0 6px;}
 /* Accueil, téléphone : les chiffres clés montent juste sous le grand titre. L'affiche se « dissout »
    (display:contents) pour que ses blocs et la bande de chiffres s'ordonnent ensemble ; chacun reprend
    la pleine largeur que l'affiche lui donnait. Le hero sur ordinateur ne change pas. */
-/* Au téléphone, le bloc est bas : la ligne se tasse à droite, à côté du sous-titre. */
 @media (max-width:900px){
-  #view-apercu .hero-h1::after{left:auto; width:38%; height:34%;}
   #view-apercu{display:flex; flex-direction:column;}
   #view-apercu > *{order:10;}
   #view-apercu > .hero-poster{display:contents;}
@@ -965,51 +956,58 @@ html[data-theme="dark"] .th-commerce{--th:#aeadf5;}
 .nl-etude-note2{margin-top:-6px;}
 @media (max-width:600px){ .nl-etude-liste{grid-template-columns:1fr;} }
 
-/* ---------- LE FRANÇAIS : LE DRAPEAU FRANCO-YUKONNAIS (Martin, 23 déc. 2026) ----------
-   L'affiche en français prend le bleu et les diagonales du drapeau ; l'anglais garde le vert et les
-   montagnes. Même principe que DossierNBrunswick avec le drapeau acadien. */
-html:not([lang="en"]) #view-apercu .hero-h1,
-html:not([lang="en"]) #view-apercu .hero-session{background:#0394c0;}
+/* ---------- L'AFFICHE EST UN DRAPEAU (Martin, 23 déc. 2026) ----------
+   Un seul grand bloc par langue, comme DossierNovaScotia : le drapeau franco-yukonnais en français, le
+   drapeau du Yukon en anglais. Les textes restent sur le bleu ou le vert, jamais sur le blanc ; leurs
+   tailles suivent la largeur pour ne pas en sortir. */
+html{--aff-fond:#0394c0; --aff-drapeau:url(/commun/drapeau-franco-yukonnais.svg);}
+html[lang="en"]{--aff-fond:#187b01; --aff-drapeau:url(/commun/drapeau-yukon.svg);}
+#view-apercu .hero-h1, #view-apercu .hero-session{background:var(--aff-fond);}
 html:not([lang="en"]) #view-apercu .hero-session{color:#04222e;}   /* petit texte : le blanc est trop pâle sur ce bleu */
-html:not([lang="en"]) #view-apercu .hero-h1::after{
-  left:0; right:0; bottom:0; width:auto; height:auto; aspect-ratio:424 / 332; clip-path:none; opacity:1;
-  background:url(/commun/affiche-franco-yukonnaise.svg) center bottom / 100% 100% no-repeat;
-}
-/* Ordinateur : un seul grand drapeau au lieu de trois colonnes, comme DossierNovaScotia. Le titre tient dans
-   le triangle bleu du haut, les chiffres dans celui du bas ; la phrase et les boutons passent dessous.
-   Les tailles suivent la largeur pour que le texte ne touche jamais les bandes blanches. */
 @media (min-width:901px){
-  html:not([lang="en"]) #view-apercu > #avisIncomplet{grid-row:1;}
-  html:not([lang="en"]) #view-apercu > .hero-poster{display:contents;}
-  html:not([lang="en"]) #view-apercu .hero-h1,
-  html:not([lang="en"]) #view-apercu .hero-session[hidden] + .hero-h1{
+  #view-apercu > #avisIncomplet{grid-row:1;}
+  #view-apercu > .hero-poster{display:contents;}
+  #view-apercu .hero-h1,
+  #view-apercu .hero-session[hidden] + .hero-h1{
     grid-column:1 / -1; grid-row:2; aspect-ratio:2 / 1; margin:0; padding:clamp(28px, 3.6vw, 48px) clamp(28px, 3.4vw, 44px);
-    font-size:clamp(38px, 4.9vw, 63px);
-    background:#0394c0 url(/commun/drapeau-franco-yukonnais.svg) center / 100% 100% no-repeat;
+    background:var(--aff-fond) var(--aff-drapeau) center / 100% 100% no-repeat;
   }
-  html:not([lang="en"]) #view-apercu .hero-h1 .hero-sujet{max-width:5.4em; margin-bottom:clamp(8px, 1.2vw, 16px);}
-  html:not([lang="en"]) #view-apercu .hero-h1 span:not(.hero-sujet){font-size:clamp(16px, 1.72vw, 22px);}
-  html:not([lang="en"]) #view-apercu .hero-h1::after{content:none;}
-  html:not([lang="en"]) #view-apercu .hero-session{grid-column:1 / -1; grid-row:2; align-self:start; z-index:1; padding:14px clamp(28px, 3.4vw, 44px) 0; background:none;}
-  html:not([lang="en"]) #view-apercu > .stat-band{
-    grid-column:1 / -1; grid-row:2; align-self:end; justify-self:end; z-index:1; width:auto; margin:0;
-    display:flex; gap:clamp(20px, 3vw, 40px); padding:0 clamp(28px, 3.4vw, 44px) clamp(24px, 3.2vw, 40px) 0; background:none; border:0;
-  }
-  html:not([lang="en"]) #view-apercu .stat-cell{padding:0;}
-  html:not([lang="en"]) #view-apercu .stat-cell + .stat-cell{border-top:0; border-left:1px solid rgba(255,255,255,.6); padding-left:clamp(20px, 3vw, 40px);}
-  html:not([lang="en"]) #view-apercu .stat-cell b{font-size:clamp(46px, 5.6vw, 72px);}
-  html:not([lang="en"]) #view-apercu .stat-cell span{color:#04222e; font-weight:600; font-size:clamp(11px, 1vw, 13px);}
-  html:not([lang="en"]) #view-apercu .hero-row{
+  #view-apercu .hero-h1 .hero-sujet{margin-bottom:clamp(8px, 1.2vw, 16px);}
+  #view-apercu .hero-h1 span:not(.hero-sujet){font-size:clamp(16px, 1.72vw, 22px);}
+  #view-apercu .hero-session{grid-column:1 / -1; grid-row:2; align-self:start; z-index:1; padding:14px clamp(28px, 3.4vw, 44px) 0; background:none;}
+  #view-apercu > .stat-band{grid-column:1 / -1; grid-row:2; justify-self:end; z-index:1; margin:0; display:flex; background:none; border:0;}
+  #view-apercu .stat-cell b{font-size:clamp(46px, 5.6vw, 72px);}
+  #view-apercu .hero-row{
     grid-column:1 / -1; grid-row:3; flex-direction:row; align-items:center; gap:12px; padding:28px 0 8px; background:none;
   }
-  html:not([lang="en"]) #view-apercu .hero-manifesto{flex:1; max-width:760px; margin:0 auto 0 0;}
+  #view-apercu .hero-manifesto{flex:1; max-width:760px; margin:0 auto 0 0;}
+
+  /* Français : le titre dans le triangle bleu du haut, les chiffres dans celui du bas. */
+  html:not([lang="en"]) #view-apercu .hero-h1, html:not([lang="en"]) #view-apercu .hero-session[hidden] + .hero-h1{font-size:clamp(38px, 4.9vw, 63px);}
+  html:not([lang="en"]) #view-apercu .hero-h1 .hero-sujet{max-width:5.4em;}
+  html:not([lang="en"]) #view-apercu > .stat-band{align-self:end; width:auto; gap:clamp(20px, 3vw, 40px); padding:0 clamp(28px, 3.4vw, 44px) clamp(24px, 3.2vw, 40px) 0;}
+  html:not([lang="en"]) #view-apercu .stat-cell{padding:0;}
+  html:not([lang="en"]) #view-apercu .stat-cell + .stat-cell{border-top:0; border-left:1px solid rgba(255,255,255,.6); padding-left:clamp(20px, 3vw, 40px);}
+  html:not([lang="en"]) #view-apercu .stat-cell span{color:#04222e; font-weight:600; font-size:clamp(11px, 1vw, 13px);}
   /* Plus de deux chiffres (projets de loi, votes) : ils ne tiennent plus dans le triangle, ils passent sous le drapeau. */
-  html:not([lang="en"]) #view-apercu > .stat-band:has(.stat-cell:nth-of-type(3)){grid-row:3; justify-self:stretch; padding:24px clamp(28px, 3.4vw, 44px); background:#0394c0;}
-  html:not([lang="en"]) #view-apercu .stat-band:has(.stat-cell:nth-of-type(3)) ~ *{grid-row:auto;}
+  html:not([lang="en"]) #view-apercu > .stat-band:has(.stat-cell:nth-of-type(3)){grid-row:3; justify-self:stretch; padding:24px clamp(28px, 3.4vw, 44px); background:var(--aff-fond);}
   html:not([lang="en"]) #view-apercu > .hero-poster:has(~ .stat-band .stat-cell:nth-of-type(3)) .hero-row{grid-row:4;}
+
+  /* Anglais : le titre dans la bande verte, les chiffres dans la bleue (2/7 de la largeur chacune). */
+  html[lang="en"] #view-apercu .hero-h1, html[lang="en"] #view-apercu .hero-session[hidden] + .hero-h1{padding-inline:clamp(20px, 2.8vw, 36px); font-size:4.7cqw;}
+  html[lang="en"] #view-apercu .hero-h1 .hero-sujet{max-width:calc(100cqw * 2 / 7 - 2 * clamp(20px, 2.8vw, 36px) + 12px);}
+  html[lang="en"] #view-apercu > .stat-band{align-self:stretch; width:calc(100cqw * 2 / 7); flex-direction:column; justify-content:center; padding:0 clamp(20px, 2.8vw, 36px);}
+  html[lang="en"] #view-apercu .stat-cell{flex:none; padding:clamp(10px, 1.6vw, 20px) 0;}
 }
 @media (max-width:900px){
-  html:not([lang="en"]) #view-apercu .hero-h1{padding-bottom:calc(50vw + 24px);}
+  /* Le drapeau entier tient sous le titre, sur toute la largeur. */
+  #view-apercu .hero-h1{padding-bottom:calc(50vw + 24px);}
+  html:not([lang="en"]) #view-apercu .hero-h1::after{
+    content:''; position:absolute; left:0; right:0; bottom:0; aspect-ratio:424 / 332; pointer-events:none;
+    background:url(/commun/affiche-franco-yukonnaise.svg) center / 100% 100% no-repeat;
+  }
+  html[lang="en"] #view-apercu .hero-h1{background:var(--aff-fond) var(--aff-drapeau) center bottom / 100% auto no-repeat;}
+  html[lang="en"] #view-apercu > .stat-band{background:#0738ac;}
 }
 .lang-toggle.lang-drapeau{display:inline-flex; align-items:center; gap:6px; padding:4px 8px; border:1px solid var(--nb-filet);}
 .lang-drapeau img{display:block; width:28px; height:14px; box-shadow:0 0 0 1px rgba(0,0,0,.15);}
