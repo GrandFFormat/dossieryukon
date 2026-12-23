@@ -9,7 +9,7 @@
 // chaque build.
 import { readFileSync } from 'node:fs';
 
-const CONFIG = {"fuseau":"America/Moncton","source":{"fr":"l’Assemblée législative du Nouveau-Brunswick (legnb.ca)","en":"the Legislative Assembly of New Brunswick (legnb.ca)"}};
+const CONFIG = {"fuseau":"America/Whitehorse","source":{"fr":"l’Assemblée législative du Yukon (yukonassembly.ca)","en":"the Legislative Assembly of Yukon (yukonassembly.ca)"}};
 
 const MOIS = { fr: ['janvier', 'février', 'mars', 'avril', 'mai', 'juin', 'juillet', 'août', 'septembre', 'octobre', 'novembre', 'décembre'],
   en: ['January', 'February', 'March', 'April', 'May', 'June', 'July', 'August', 'September', 'October', 'November', 'December'] };
@@ -54,7 +54,7 @@ function carte(l, b, jour) {
         <p>${deux(h(l.fr.texte), h(l.en.texte))}</p>
         <ul class="nl-quand">${l.etapes.map((e) => quand(e, jour)).join('')}</ul>
         <p class="nl-liens">${slug ? `<a class="nl-fiche" href="/projets-de-loi/${slug}">${deux(`Projet de loi ${h(l.num)} →`, `Bill ${h(l.num)} →`)}</a>` : ''}${l.source ? lien(l.source, 'Le texte officiel', 'The official text') : ''}${(l.sources || []).map((x) => lien(x.url, x.fr, x.en)).join('')}</p>
-        <p class="nl-sanction">${deux(`Sanctionnée le ${date(l.sanction, 'fr')}${fr ? ` · ${h(fr)}` : ''}`, `Royal Assent on ${date(l.sanction, 'en')}${en ? ` · ${h(en)}` : ''}`)}</p>
+        <p class="nl-sanction">${deux(`Sanctionnée le ${date(l.sanction, 'fr')}${fr ? ` · ${h(fr)}` : ''}`, `Assent on ${date(l.sanction, 'en')}${en ? ` · ${h(en)}` : ''}`)}</p>
       </article>`;
 }
 
@@ -65,9 +65,6 @@ function carte(l, b, jour) {
 // la page dit que celui-ci vient de nous. Un numéro absent des listes sort sans sujet et
 // garde le gris : on n'invente pas un groupe pour le remplir.
 const SUJETS = {
-  argent: { nums: [18, 21], fr: "Argent public et démocratie", en: "Public money and democracy" },
-  justice: { nums: [17], fr: "Justice et sécurité", en: "Justice and safety" },
-  famille: { nums: [12], fr: "Famille et enfance", en: "Family and children" },
 };
 function sujet(num) {
   const n = Number(num);
@@ -105,7 +102,7 @@ function aLEtude(bills) {
       <summary class="nl-etude-h">${deux(`${n} projets sur la table — rien n'a encore changé`, `${n} bills on the table — nothing has changed yet`)}</summary>
       <p class="nl-etude-note">${deux(
         "Déposés à l'Assemblée, pas encore adoptés. Les lois qui suivent, elles, sont sanctionnées.",
-        'Introduced in the Assembly, not yet passed. The laws below have received Royal Assent.')}</p>
+        'Introduced in the Assembly, not yet passed. The laws below have received assent.')}</p>
       <p class="nl-etude-note nl-etude-note2">${deux(
         'Les couleurs regroupent les projets par sujet, selon la loi que chacun crée ou modifie. Ce classement est le nôtre, pas celui de l’Assemblée.',
         'The colours group the bills by subject, based on the act each one creates or amends. This grouping is ours, not the Assembly’s.')}</p>
@@ -122,7 +119,7 @@ ${liste.map((b) => {
               // boîte, comme sur la carte du projet. Le titre officiel est au-dessus, en petit (23 déc. 2026).
               // Un projet sans phrase, faute de résumé, garde son titre seul : on n'invente rien
               // à partir d'un titre.
-              // Au Nouveau-Brunswick les DEUX titres sont officiels : chaque langue montre le sien.
+              // Au Yukon les DEUX titres sont officiels : chaque langue montre le sien.
               const fr = b.enBref && b.enBref.fr, en = b.enBref && b.enBref.en;
               if (!fr && !en) return `<span class="nl-etude-nom">${deux(h(b.title), h(b.titleEn || b.title))}</span>`;
               return `<span class="nl-etude-titre-off">${deux(
@@ -145,6 +142,8 @@ ${liste.map((b) => {
 // Rend le HTML posé par le repère <!--PRERENDU:nouvellesLois--> de gabarit.html.
 export function nouvellesLois(bills) {
   const { lois, verifieLe } = JSON.parse(readFileSync('data/nouvelles-lois.json', 'utf8'));
+  // Rien de saisi : on dit pourquoi, au lieu d'une page blanche.
+  if (!lois.length) return `<p class="no-results">${deux('Aucune loi ici pour l’instant. Le site de l’Assemblée législative et celui des lois du Yukon refusent la lecture automatique : rien n’a pu être relevé.', 'No laws here yet. The Legislative Assembly’s website and Yukon’s laws website refuse automated reading, so nothing could be collected.')}</p>`;
   const jour = aujourdhui();
   const triees = [...lois].sort((a, b) => (a.sanction < b.sanction ? 1 : a.sanction > b.sanction ? -1 : String(b.num).localeCompare(String(a.num), 'en', { numeric: true })));
   // Le projet de loi de chaque loi : même numéro ET même année de sanction. Un numéro revient d'une

@@ -1,20 +1,5 @@
 <!DOCTYPE html><html lang="en"><head>
-<!-- Consentement (Loi 25) : par défaut, Google Analytics n'a PAS le droit de déposer de témoins.
-     La bannière (commun/consentement.js) passe analytics_storage à « granted » après « Accepter ». -->
-<script>
-  window.dataLayer = window.dataLayer || [];
-  function gtag(){dataLayer.push(arguments);}
-  gtag('consent', 'default', { analytics_storage: (function(){ try { return localStorage.getItem('dq:temoins') === 'oui' ? 'granted' : 'denied'; } catch (e) { return 'denied'; } })(), ad_storage: 'denied', ad_user_data: 'denied', ad_personalization: 'denied' });
-</script>
-<!-- Google tag (gtag.js) -->
-<script async="" src="https://www.googletagmanager.com/gtag/js?id=G-6CZX26581K"></script>
-<script>
-  window.dataLayer = window.dataLayer || [];
-  function gtag(){dataLayer.push(arguments);}
-  gtag('js', new Date());
-  gtag('config', 'G-6CZX26581K', { content_group: 'Assemblée' });
-</script>
-<script src="/commun/consentement.js" defer=""></script>
+<!-- Aucun outil de mesure tiers : le site ne dépose aucun témoin publicitaire ni statistique. -->
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <script>
@@ -42,44 +27,44 @@
   }catch(e){}
 })();
 </script>
-<title>Recorded divisions in New Brunswick — DossierNBrunswick</title>
-<meta name="description" content="Recorded divisions of New Brunswick’s Legislative Assembly, read from its Journals: who voted for or against, MLA by MLA, without interpretation.">
-<link rel="canonical" href="https://dossiernbrunswick.ca/en/votes">
-<link rel="alternate" hreflang="fr-CA" href="https://dossiernbrunswick.ca/votes">
-<link rel="alternate" hreflang="en-CA" href="https://dossiernbrunswick.ca/en/votes">
-<link rel="alternate" hreflang="x-default" href="https://dossiernbrunswick.ca/votes">
+<title>Recorded divisions in Yukon — DossierYukon</title>
+<meta name="description" content="Recorded divisions of Yukon’s Legislative Assembly, as recorded: who voted for or against, MLA by MLA, without interpretation.">
+<link rel="canonical" href="https://dossieryukon.ca/en/votes">
+<link rel="alternate" hreflang="fr-CA" href="https://dossieryukon.ca/votes">
+<link rel="alternate" hreflang="en-CA" href="https://dossieryukon.ca/en/votes">
+<link rel="alternate" hreflang="x-default" href="https://dossieryukon.ca/votes">
 
 
 
 <!-- Plus de <link rel="alternate"> vers /feed.xml : le flux RSS est réservé aux abonné·e·s depuis le
      21 oct. 2026 (api/feed.js), chacun avec son adresse personnelle dans Mon dossier. -->
-<meta name="robots" content="index, follow">
-<meta name="theme-color" content="#0E4FC1">
+<meta name="robots" content="noindex, follow">
+<meta name="theme-color" content="#00693E">
 
 <!-- Open Graph (aperçu au partage : Facebook, LinkedIn, iMessage…) -->
 <meta property="og:type" content="website">
-<meta property="og:site_name" content="DossierNBrunswick">
+<meta property="og:site_name" content="DossierYukon">
 <meta property="og:locale" content="en_CA">
 <meta property="og:locale:alternate" content="fr_CA">
-<meta property="og:title" content="Recorded divisions in New Brunswick — DossierNBrunswick">
-<meta property="og:description" content="Recorded divisions of New Brunswick’s Legislative Assembly, read from its Journals: who voted for or against, MLA by MLA, without interpretation.">
-<meta property="og:url" content="https://dossiernbrunswick.ca/en/votes">
-<meta property="og:image" content="https://dossiernbrunswick.ca/dossiernbrunswick-partage.png">
+<meta property="og:title" content="Recorded divisions in Yukon — DossierYukon">
+<meta property="og:description" content="Recorded divisions of Yukon’s Legislative Assembly, as recorded: who voted for or against, MLA by MLA, without interpretation.">
+<meta property="og:url" content="https://dossieryukon.ca/en/votes">
+<meta property="og:image" content="https://dossieryukon.ca/dossieryukon-partage.png">
 <meta property="og:image:width" content="1200">
 <meta property="og:image:height" content="630">
-<meta property="og:image:alt" content="DossierNBrunswick — veille citoyenne de l'Assemblée législative du Nouveau-Brunswick">
+<meta property="og:image:alt" content="DossierYukon — veille citoyenne de l'Assemblée législative du Yukon">
 
 <!-- Twitter Card -->
 <meta name="twitter:card" content="summary_large_image">
-<meta name="twitter:title" content="Recorded divisions in New Brunswick — DossierNBrunswick">
-<meta name="twitter:description" content="Recorded divisions of New Brunswick’s Legislative Assembly, read from its Journals: who voted for or against, MLA by MLA, without interpretation.">
-<meta name="twitter:image" content="https://dossiernbrunswick.ca/dossiernbrunswick-partage.png">
+<meta name="twitter:title" content="Recorded divisions in Yukon — DossierYukon">
+<meta name="twitter:description" content="Recorded divisions of Yukon’s Legislative Assembly, as recorded: who voted for or against, MLA by MLA, without interpretation.">
+<meta name="twitter:image" content="https://dossieryukon.ca/dossieryukon-partage.png">
 
-<link rel="icon" type="image/svg+xml" href="/commun/nb.svg">
+<link rel="icon" type="image/svg+xml" href="/commun/yt.svg">
 <link rel="icon" href="/favicon.ico" sizes="48x48">
-<link rel="icon" type="image/png" sizes="48x48" href="/commun/nb-48.png">
-<link rel="icon" type="image/png" sizes="512x512" href="/commun/nb-512.png">
-<link rel="apple-touch-icon" href="/commun/nb-512.png">
+<link rel="icon" type="image/png" sizes="48x48" href="/commun/yt-48.png">
+<link rel="icon" type="image/png" sizes="512x512" href="/commun/yt-512.png">
+<link rel="apple-touch-icon" href="/commun/yt-512.png">
 
 <!-- Données structurées (aide Google à comprendre le site) -->
 <script type="application/ld+json">
@@ -91,21 +76,21 @@
       "@type": "ListItem",
       "position": 1,
       "name": "Home",
-      "item": "https://dossiernbrunswick.ca/en/"
+      "item": "https://dossieryukon.ca/en/"
     },
     {
       "@type": "ListItem",
       "position": 2,
       "name": "Votes",
-      "item": "https://dossiernbrunswick.ca/en/votes"
+      "item": "https://dossieryukon.ca/en/votes"
     }
   ]
 }
 </script>
 <link rel="stylesheet" href="/commun/dq.css">
-<!-- Le design du Nouveau-Brunswick, posé par-dessus dq.css. Il apporte ses polices (Barlow,
+<!-- Le design du Yukon, posé par-dessus dq.css. Il apporte ses polices (Barlow,
      servies par le site, commun/polices/) : plus rien n'est chargé chez Google Fonts. -->
-<link rel="stylesheet" href="/commun/nb.css">
+<link rel="stylesheet" href="/commun/yt.css">
 </head>
 <body data-page="votes" data-donnees="votes,deputesRaw,billsTitres,stats" class="lang-en">
 <a class="saut-contenu" href="#contenu" data-i18n="saut.contenu">Skip to content</a>
@@ -114,8 +99,8 @@
      données par renderTicker() (appelé une fois les datasets chargés). -->
 <div class="ticker" aria-hidden="true">
   <div class="ticker-track">
-    <span class="ticker-text" id="tickerA">● DossierNBrunswick — site citoyen indépendant · vraies données publiques&nbsp;&nbsp;&nbsp;</span>
-    <span class="ticker-text" id="tickerB">● DossierNBrunswick — site citoyen indépendant · vraies données publiques&nbsp;&nbsp;&nbsp;</span>
+    <span class="ticker-text" id="tickerA">● DossierYukon — site citoyen indépendant · non officiel&nbsp;&nbsp;&nbsp;</span>
+    <span class="ticker-text" id="tickerB">● DossierYukon — site citoyen indépendant · non officiel&nbsp;&nbsp;&nbsp;</span>
   </div>
 </div>
 
@@ -130,7 +115,7 @@
            (Pas de balise écrite en toutes lettres dans ce commentaire : elle
            fausserait les outils qui comptent les titres à l'expression
            régulière.) -->
-      <div class="brand-title">Dossier<span class="brand-blue">NBrunswick</span></div>
+      <div class="brand-title">Dossier<span class="brand-blue">Yukon</span></div>
       <p>Qui siège, qui légifère, qui vote quoi</p>
     </div>
     <!-- Feuille d'érable : passerelle vers le site fédéral DossierCanada.
@@ -150,8 +135,7 @@
         <span data-i18n="nav.villes">Cities</span>
       </summary>
       <ul>
-        <!-- Les volets de ville (N.-B.) : Fredericton depuis le 19 nov. 2026. Barre oblique finale obligatoire. -->
-        <li><a href="/fredericton/?lang=en">Fredericton</a></li>
+        <!-- Aucun volet de ville au Yukon pour l'instant. -->
         <li class="villes-rtv"><a id="lienRtv" href="/en/represente-ta-ville">+ <span data-i18n="nav.rtv">Represent your city</span></a></li>
       </ul>
     </details>
@@ -175,11 +159,8 @@
     <a href="/en/projets-de-loi" data-view="projets"><span class="n">03</span><span data-i18n="nav.projets">Bills</span></a>
     <!-- Votes a quitté la barre le 30 oct. 2026 : les votes vivent dans les cartes des projets de
          loi, et /votes reste lié du pied de page et de la page des projets. -->
-    <!-- N.-B. : l'onglet Archives, comme chez DQ (Martin, 9 nov. 2026), même avant la première
-         législature terminée. Toujours pas de page Promesses : aucune promesse du N.-B. -->
-    <a href="/en/nouvelles-lois" data-view="nouvelles-lois"><span class="n">04</span><span data-i18n="nav.nouvelleslois">Law +</span></a>
-    <a href="/en/archives" data-view="archives"><span class="n">05</span><span data-i18n="nav.archives">Archives</span></a>
-    <a href="/en/lexique" data-view="lexique"><span class="n">06</span><span data-i18n="nav.lexique">Glossary</span></a>
+    <!-- Loi + et Archives n'apparaissent que s'il y a quelque chose dedans (SI, scripts/build-section-pages.js). -->
+    <a href="/en/lexique" data-view="lexique"><span class="n">04</span><span data-i18n="nav.lexique">Glossary</span></a>
     <a href="/mon-dossier?lang=en" data-view="mondossier" class="nav-mondossier"><span class="n">★</span><span data-i18n="nav.mondossier">My file</span></a>
     <!-- Le menu des villes a quitté la barre d'onglets le 9 novembre 2026 : il est redevenu la
          pastille à côté du nom du site, comme chez DossierQuébec. Voir .brand plus haut. -->
@@ -257,72 +238,24 @@ function goToFederal(evt){
         <span data-i18n="votehero.l1">Who voted</span>
         <span class="hero-outline" data-i18n="votehero.l2">for, against, absent.</span>
       </h1>
-      <p class="view-hero-sub" data-i18n="votehero.sub">The recorded-division registry, as is. We don't interpret — we show. An absence can be an official mission, an illness, a scheduling conflict.</p>
-    </div>
-
-    <div class="section-head">
-      <div>
-        <h2 data-i18n="h.votes" class="visually-hidden-title">Vote registry</h2>
-        <div class="sub" data-i18n="votes.sub">The current legislature — counts and names read in the official Journals</div>
-      </div>
-      <div class="toolbar">
-        <input type="text" id="searchVotes" data-i18n-placeholder="ph.searchVotes" placeholder="Keyword: subject, bill number…">
-        <!-- Tous / Divisés / Projets de loi / Motions — rempli par renderVotesQuickFilters(). -->
-        <div class="quick-filters" id="votesQuickFilters"></div>
-      </div>
+      <p class="view-hero-sub" data-i18n="votehero.vide">Votes will appear here as soon as the site can collect them. <b>Until then, here is how to read a vote.</b></p>
     </div>
 
     <div id="votesList"></div>
     <div class="prerendu" data-prerendu="votes">
-      <ul aria-label="Recent recorded divisions">
-        <li><span class="pr-meta">December 10, 2026 —</span> s III, 2026-2027 December 10 Debate resumed on the sub-amendment to Motion 3, moved by Mr. Cullins, seconded by Mr. Ames, on November 5, 2026. And after some time, Madam Speaker resumed the chair. And the debate being ended, and the question being put, the sub-amendment was defeated on the following recorded division: <span class="pr-meta">· yeas 16, nays 22, abstentions </span></li>
-        <li><span class="pr-meta">December 10, 2026 —</span> <a href="/en/projets-de-loi/20-61-3">Bill 20</a> — An Act to Amend the Gasoline and Motive Fuel Tax Act <span class="pr-meta">· yeas 15, nays 26, abstentions </span></li>
-        <li><span class="pr-meta">December 4, 2026 —</span> ill 15, An Act to Amend the Electricity Act, as it is not in the best interest of New Brunswickers.” Madam Speaker put the question on the proposed amendment and a debate ensued. And the debate being ended, and the question being put on the amendment, it was resolved in the negative on the following recorded division: <span class="pr-meta">· yeas 16, nays 23, abstentions </span></li>
-        <li><span class="pr-meta">December 4, 2026 —</span> at the bill be read a third time this day six months hence.” Madam Speaker put the question on the proposed amendment and a debate ensued. And the debate being ended on the amendment, and the question being put, it was resolved in the negative on the following recorded division: 6 5-6 Charles III, 2026-2027 December 4 <span class="pr-meta">· yeas 17, nays 23, abstentions </span></li>
-        <li><span class="pr-meta">December 1, 2026 —</span> <a href="/en/projets-de-loi/15-61-3">Bill 15</a> — An Act to Amend the Electricity Act <span class="pr-meta">· yeas 27, nays 2, abstentions </span></li>
-        <li><span class="pr-meta">November 19, 2026 —</span> ative Assembly urge the government to continue the implementation of the Stronger Care for Seniors plan. And the question being put, Motion 7 as amended was resolved in the affirmative on the following recorded division after leave was granted to dispense with the ten-minute time allotted for the ringing of the bells: <span class="pr-meta">· yeas 24, nays 16, abstentions </span></li>
-        <li><span class="pr-meta">November 19, 2026 —</span> . At 4.03 p.m. the House resumed. And after some time, Madam Speaker resumed the chair. And the debate being ended, and the question being put, the sub-amendment was defeated. Madam Speaker put the question on the amendment and it was adopted on the following recorded division: 4 5-6 Charles III, 2026-2027 November 19 <span class="pr-meta">· yeas 24, nays 16, abstentions </span></li>
-        <li><span class="pr-meta">October 29, 2026 —</span> on of such a program in collaboration with Atlantic governments. And the question being put, Motion 4 as amended was resolved in the affirmative on the following recorded division after leave was granted to dispense with the ten-minute time allotted for the ringing of the bells: 6 5-6 Charles III, 2026-2027 October 29 <span class="pr-meta">· yeas 23, nays 16, abstentions </span></li>
-        <li><span class="pr-meta">October 29, 2026 —</span> . Johnson Hon. Mr. Kennedy Ms. Sodhi Hon. Mr. LePage Hon. Mr. Hickey Mr. Robichaud Hon. Mr. D’Amours Ms. Wilcott Mr. Deputy Speaker put the question on the amendment and it was adopted on the following recorded division after leave was granted to dispense with the ten-minute time allotted for the ringing of the bells: <span class="pr-meta">· yeas 23, nays 16, abstentions </span></li>
-        <li><span class="pr-meta">October 29, 2026 —</span> sub-amendment was out of order. Mr. Savoie spoke on the point of order. At 4.04 p.m. the House recessed. At 4.18 p.m. the House resumed. Mr. Deputy Speaker ruled the sub-amendment to be in order. And the debate being ended, and the question being put, the sub-amendment was defeated on the following recorded division: <span class="pr-meta">· yeas 16, nays 23, abstentions </span></li>
-        <li><span class="pr-meta">June 11, 2026 —</span> erits of adding the shingles vaccine to the publicly funded immunization program, taking into consideration other immunizations, healthcare priorities, and cost pressures. June 11 Journal of Assembly 19 And the question being put, Motion 39 as amended was resolved in the affirmative on the following recorded division: <span class="pr-meta">· yeas 23, nays 15, abstentions </span></li>
-        <li><span class="pr-meta">June 10, 2026 —</span> amentary language when he used the phrase “cannot spell Liberal without L-I-E”. Madam Speaker ruled the point well taken and requested that Mr. Austin withdraw the remark, which he did. And the debate being ended, and the question being put, Motion 45 was resolved in the affirmative on the following recorded division: <span class="pr-meta">· yeas 26, nays 17, abstentions </span></li>
-        <li><span class="pr-meta">June 5, 2026 —</span> he Bill referred to the Standing Committee on Law Amendments.” 2 4- 5 Charles III, 2025- 2026 June 5 Madam Speaker put the question on the proposed amendment and a debate ensued. And the debate being ended, and the question being put on the amendment, it was resolved in the negative on the following recorded division: <span class="pr-meta">· yeas 13, nays 21, abstentions </span></li>
-        <li><span class="pr-meta">June 4, 2026 —</span> t out of order as the subject matter proposed exceeded the scope of the original motion. Debated resumed. And after some time, Madam Speaker resumed the chair. June 4 Journal of Assembly 5 And the debate being ended, and the question being put, Motion 43 was resolved in the negative on the following recorded division: <span class="pr-meta">· yeas 14, nays 23, abstentions </span></li>
-        <li><span class="pr-meta">June 4, 2026 —</span> f electricity, harm communities, or harm the environment. 2 4- 5 Charles III, 2025- 2026 June 4 Debate resumed on Motion 37, moved by Ms. M. Wilson, seconded by Mr. Hogan, on May 14, 2026. And the debate being ended, and the question being put, Motion 37 was resolved in the negative on the following recorded division: <span class="pr-meta">· yeas 17, nays 25, abstentions </span></li>
-        <li><span class="pr-meta">May 28, 2026 —</span> ndependent members”. Madam Speaker put the question on the proposed sub-amendment and a debate ensued. May 28 Journal of Assembly 3 At 3.46 p.m. the House recessed. At 3.56 p.m. the House resumed. And the debate being ended, and the question being put, the sub- amendment was adopted on the following recorded division: <span class="pr-meta">· yeas 43, nays 0, abstentions </span></li>
-        <li><span class="pr-meta">May 26, 2026 —</span> tted that Ms. Conroy was reading from an electronic device during her speech. Mr. Deputy Speaker ruled the point well taken. And after some time, Madam Speaker resumed the chair. And the debate being ended, and the question being put on the amendment, it was resolved in the negative on the following recorded division: <span class="pr-meta">· yeas 13, nays 26, abstentions </span></li>
-        <li><span class="pr-meta">May 15, 2026 —</span> <a href="/en/projets-de-loi/39-61-2">Bill 39</a> — An Act Respecting the New Brunswick Income Tax Act and the Small Business Investor Tax Credit Act <span class="pr-meta">· yeas 27, nays 10, abstentions </span></li>
-        <li><span class="pr-meta">May 14, 2026 —</span> ually acceptable cost-recovery model for veterinary and veterinary laboratory fees and secure these critical public services for the long term. And the question being put, a debate ensued. And the debate being ended, and the question being put, Motion 35 was resolved in the negative on the following recorded division: <span class="pr-meta">· yeas 16, nays 24, abstentions </span></li>
-        <li><span class="pr-meta">May 14, 2026 —</span> ay 15, 2026, Bill 45 would be called for second reading. Debate resumed on Motion 13, moved by Ms. M. Wilson, seconded by Ms. S. Wilson, on May 7, 2026. And the debate being ended, and the question being put, Motion 13 was resolved in the negative on the following recorded division: 2 4-5 Charles III, 2025-2026 May 14 <span class="pr-meta">· yeas 13, nays 25, abstentions </span></li>
-        <li><span class="pr-meta">March 27, 2026 —</span> eral the budgetary policy of the government, having been read, The debate was resumed. And the debate being ended, and the question being put, Motion 24 was resolved in the affirmative on the following recorded division after leave was granted to dispense with the ten-minute time allotted for the ringing of the bells: <span class="pr-meta">· yeas 30, nays 17, abstentions </span></li>
-        <li><span class="pr-meta">March 26, 2026 —</span> <a href="/en/projets-de-loi/23-61-2">Bill 23</a> — An Act Respecting the Right to a Healthy Environment <span class="pr-meta">· yeas 2, nays 46, abstentions </span></li>
-        <li><span class="pr-meta">March 26, 2026 —</span> ew Brunswick midwifery students to return to the province upon completion of their training. Debate resumed on Motion 10, moved by Mr. Austin, seconded by Mr. Savoie, on December 11, 2025. And the debate being ended, and the question being put, Motion 10 was resolved in the negative on the following recorded division: <span class="pr-meta">· yeas 16, nays 31, abstentions </span></li>
-        <li><span class="pr-meta">December 11, 2025 —</span> he Government of New Brunswick to establish a framework for complex care housing with wraparound services including mental health support, addiction treatment, employment assistance, and case management. And the question being put, Motion 9 as amended was resolved in the affirmative on the following recorded division: <span class="pr-meta">· yeas 29, nays 15, abstentions </span></li>
-        <li><span class="pr-meta">December 11, 2025 —</span> ion. And after some time, Mr. Savoie rose on a point of order and submitted that Mr. Bourque questioned the ability of the Official Opposition to communicate in French. Mr. Bourque withdrew the remark. And the debate being ended, and the question being put, the amendment was adopted on the following recorded division: <span class="pr-meta">· yeas 29, nays 15, abstentions </span></li>
-        <li><span class="pr-meta">December 4, 2025 —</span> them to work toward a healthy future, free from substance-use disorder during and after their sentence. And the question being put, Motion 1 as amended was resolved in the affirmative on the following recorded division after leave was granted to dispense with the ten-minute time allotted for the ringing of the bells: <span class="pr-meta">· yeas 41, nays 0, abstentions </span></li>
-        <li><span class="pr-meta">December 4, 2025 —</span> ter “addiction can”. Mr. Deputy Speaker put the question on the proposed amendment and a debate ensued. At 2.49 p.m. the House recessed. At 2.53 p.m. the House resumed. December 4 Journal of Assembly 3 And the debate being ended, and the question being put, the amendment was adopted on the following recorded division: <span class="pr-meta">· yeas 41, nays 0, abstentions </span></li>
-        <li><span class="pr-meta">November 20, 2025 —</span> SOLVED that the Legislative Assembly urge the government to continue to provide access to training for police, EMS, ER staff, and social workers in mental health crisis response and trauma-informed care. And the question being put, Motion 3 as amended was resolved in the affirmative on the following recorded division: <span class="pr-meta">· yeas 23, nays 17, abstentions </span></li>
-        <li><span class="pr-meta">November 18, 2025 —</span> <a href="/en/projets-de-loi/15-61-2">Bill 15</a> — An Act Respecting Pension Benefits <span class="pr-meta">· yeas 27, nays 16, abstentions </span></li>
-        <li><span class="pr-meta">November 18, 2025 —</span> <a href="/en/projets-de-loi/2-61-2">Bill 2</a> — An Act to Amend the Public Health Act <span class="pr-meta">· yeas 25, nays 18, abstentions </span></li>
-      </ul>
-      <p class="pr-note">The 30 most recent divisions, out of 39. Official source: the Journals of the Assembly, <a href="https://www.legnb.ca/" rel="noopener">legnb.ca</a>.</p>
+      <p class="no-results">No votes here yet. The Legislative Assembly’s website refuses automated reading, so nothing could be collected. The official records can be read on <a href="https://yukonassembly.ca/" rel="noopener">yukonassembly.ca</a>.</p>
     </div>
-    <div class="info-box">
-      <b data-i18n="votes.info.b">On the “who voted what” detail</b> <span data-i18n="votes.info.text">— the Legislative Assembly keeps no register of votes: each MLA's name is only written in its daily Journals, during a recorded division. The by-member breakdown above comes from those Journals, not an estimate. A vote where even one name can't be matched to the list of MLAs is not published. The party shown is each MLA's current party.</span>
-    </div>
-
     <!-- « Comment lire un vote » : bande bleue pédagogique (maquette) -->
     <div class="band band-blue bleed" id="band-lire-vote">
       <h2 data-i18n="lire.h">How to read a vote</h2>
       <div class="lire-grid">
         <div class="lire-box">
           <h3 data-i18n="lire.1.h">Recorded division</h3>
-          <p data-i18n="lire.1.p">Each MLA stands and their choice is recorded in the Journals of the Legislative Assembly. It's the only kind of vote that can be attributed to a person.</p>
+          <p data-i18n="lire.1.p">Each MLA's choice is recorded, name by name. It's the only kind of vote that can be attributed to a person.</p>
         </div>
         <div class="lire-box">
           <h3 data-i18n="lire.2.h">Passed ≠ law</h3>
-          <p data-i18n="lire.2.p">A winning vote moves the bill one stage forward. It only becomes law after assent by the Lieutenant-Governor.</p>
+          <p data-i18n="lire.2.p">A winning vote moves the bill one stage forward. It only becomes law after assent.</p>
         </div>
         <div class="lire-box hl">
           <h3 data-i18n="lire.3.h">Party line</h3>
@@ -345,12 +278,11 @@ function goToFederal(evt){
        le suivi restent gratuits ; l'abonnement vend des outils en plus, aucun municipal. Chaque outil
        porte son état : « Disponible » seulement s'il est réellement livré. La zone #abEtat (s'abonner,
        gérer, annuler) est remplie par renderAbonnement (commun/dq.js) depuis /api/abonnement. -->
-  <!-- N.-B. (Martin, 7 nov. 2026) : vue de l'abonnement retirée pour l'instant (à reprendre de DossierQuébec). -->
+  <!-- (Martin, 7 nov. 2026) : vue de l'abonnement retirée pour l'instant (à reprendre de DossierQuébec). -->
 
   <!-- REPRÉSENTEZ VOTRE VILLE (Martin, 9 novembre 2026). Jusqu'ici la pastille « Villes »
        envoyait vers le formulaire de DossierQuébec, avec une liste de villes québécoises :
-       quelqu'un de Bathurst n'y trouvait rien. DossierNBrunswick a maintenant la sienne, avec les
-       quinze villes de la province et l'état de chacune, relevé le 8 novembre 2026.
+       DossierYukon a maintenant la sienne. Aucune ville du Yukon n'a encore été relevée.
        Les textes vivent en double (.fr-txt / .en-txt) : c'est une page à part, qui ne sert
        qu'ici, et scripts/build-en.js en tire la version anglaise. Le formulaire poste sur
        /api/represente, qui envoie le tout par courriel. -->
@@ -380,7 +312,7 @@ function goToFederal(evt){
        tout ce que les encadrés de méthode disent page par page, réuni. Lien dans le pied de page. -->
   
 
-  <!-- N.-B. (Martin, 23 nov. 2026) : la page des bénévoles, ouverte par l'icône V de l'en-tête. -->
+  <!-- (Martin, 23 nov. 2026) : la page des bénévoles, ouverte par l'icône V de l'en-tête. -->
   
 
   <!-- LA PAGE 404 (Martin, 6 oct. 2026 : « faut une page drôle 404 », puis : avec le jaune et tout
@@ -410,9 +342,6 @@ function goToFederal(evt){
     <a href="/en/" data-i18n="nav.apercu">Overview</a>
     <a href="/en/ministres" data-i18n="nav.ministres">Ministers</a>
     <a href="/en/projets-de-loi" data-i18n="nav.projets">Bills</a>
-    <a href="/en/votes" data-i18n="nav.votes">Votes</a>
-    <a href="/en/archives" data-i18n="nav.archives">Archives</a>
-    <a href="/en/nouvelles-lois" data-i18n="fil.nouvelleslois">New laws</a>
     <a href="/en/lexique" data-i18n="nav.lexique">Glossary</a>
     <a href="/en/sources" data-i18n="fil.bd">Site updates</a>
     <a href="/mon-dossier?lang=en" data-i18n="nav.mondossier">My file</a>
@@ -421,11 +350,11 @@ function goToFederal(evt){
     </span>
   </nav>
   <div class="footer-inner">
-  <span class="footer-left-line"><span id="footerLeft">Unofficial site — public data from New Brunswick's Legislative Assembly ·</span> <span id="footerRight">A project by</span> <a class="footer-etmoi" id="footerDafr" href="https://www.dafrsolution.com/en" target="_blank" rel="noopener">DAFR Solution</a></span>
+  <span class="footer-left-line"><span id="footerLeft">Independent, unofficial citizen site ·</span> <span id="footerRight">A project by</span> <a class="footer-etmoi" id="footerDafr" href="https://www.dafrsolution.com/en" target="_blank" rel="noopener">DAFR Solution</a></span>
   <span class="footer-right-group">
     <a class="footer-gh" href="/en/regles" data-i18n="footer.regles">The rules</a>
-    <!-- N.-B. (Martin, 7 nov. 2026) : abonnement, café, flux RSS des abonné·e·s et crédit Flaticon retirés pour l'instant. -->
-    <a class="footer-gh" href="https://github.com/GrandFFormat/dossiernbrunswick" target="_blank" rel="noopener" data-i18n="footer.source">Source code</a>
+    <!-- (Martin, 7 nov. 2026) : abonnement, café, flux RSS des abonné·e·s et crédit Flaticon retirés pour l'instant. -->
+    <a class="footer-gh" href="https://github.com/GrandFFormat/dossieryukon" target="_blank" rel="noopener" data-i18n="footer.source">Source code</a>
   </span>
   </div>
 </footer>

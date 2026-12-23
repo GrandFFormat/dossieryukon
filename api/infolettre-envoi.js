@@ -38,8 +38,8 @@ import { envoyerVeille } from './_veille-theme.js';
 // nationale ». Les thèmes de la veille sont les ministères du Québec (laïcité, relations
 // canadiennes…). Avant ce cron, aucune tâche planifiée n'existait sur ce site, alors rien n'était
 // jamais parti. L'allumer tel quel aurait envoyé des courriels signés DossierQuébec, parlant de
-// l'Assemblée nationale, à des abonné·e·s de dossiernbrunswick.ca. L'infolettre, elle, est adaptée.
-// À remettre à true quand _alertes-assemblee.js et _veille-theme.js parleront de l'Nouveau-Brunswick.
+// l'Assemblée nationale, à des abonné·e·s de dossieryukon.ca. L'infolettre, elle, est adaptée.
+// À remettre à true quand _alertes-assemblee.js et _veille-theme.js parleront de l'Yukon.
 const ALERTES_ET_VEILLE = false;
 
 export default async function handler(req, res) {

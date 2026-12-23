@@ -107,7 +107,7 @@ export default async function handler(req, res) {
       if (!lignes.length) return res.status(404).send(page('Inscription introuvable', `<p>Cette inscription n'existe plus. <a href="${site()}/">Revenir au site</a></p>`));
       const noms = (ls) => ls.map((l) => `« ${nomComplet(l)} »`).join(', ');
       // « Revenir au site » : le volet de l'inscription, pas toujours Québec (ville vérifiée par la table) ;
-      // l'accueil de DossierNBrunswick pour l'infolettre de l'Assemblée.
+      // l'accueil de DossierYukon pour l'infolettre de l'Assemblée.
       const retour = pageDe(lignes[0].ville);
 
       if (action === 'confirmer') {

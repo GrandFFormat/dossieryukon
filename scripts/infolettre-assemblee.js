@@ -1,4 +1,4 @@
-// L'infolettre mensuelle de DossierNBrunswick sur l'Assemblée législative du Nouveau-Brunswick
+// L'infolettre mensuelle de DossierYukon sur l'Assemblée législative du Yukon
 // (18 déc. 2026). Portée depuis dossierquebec/scripts/infolettre-assemblee.js, deuxième province
 // après l'Alberta : mêmes données, mêmes gabarits, seuls le site et les libellés changent. Voir
 // MODELE-ABONNEMENT.md du dépôt de DossierQuébec, section 7, pour la liste des ingrédients.
@@ -27,12 +27,12 @@ import { calculerSection, enrober } from '../api/_section-abonnes.js';
 import { CODE_SITE } from '../api/_infolettre.js';
 
 const RACINE = fileURLToPath(new URL('..', import.meta.url));
-const SITE = 'https://dossiernbrunswick.ca';
+const SITE = 'https://dossieryukon.ca';
 const VILLE = 'assemblee';
 // Le code du site vient de api/_infolettre.js, il n'est JAMAIS recopié ici : les deux tables
 // d'infolettre sont partagées par les 8 sites Dossier sur un seul projet Supabase
 // (scripts/supabase-schema-infolettre-site.sql), alors un 'qc' oublié dans une copie écrirait le
-// numéro du Nouveau-Brunswick dans la file de DossierQuébec.
+// numéro du Yukon dans la file de DossierQuébec.
 const POLICE = "font-family:-apple-system,'Segoe UI',Roboto,Helvetica,Arial,sans-serif";
 const ENCRE = '#131313';
 const DOUX = '#5B6470';
@@ -80,7 +80,7 @@ export function chiffresDuMois(mois, { bills, votes, consultations }) {
     if (vus.has(cle)) continue;
     vus.add(cle);
     // Une lecture ou une adoption peut être BATTUE : 16 deuxièmes lectures rejetées en Alberta,
-    // une au Nouveau-Brunswick. Sous un titre « étapes franchies », un projet battu se lisait comme
+    // une au Yukon. Sous un titre « étapes franchies », un projet battu se lisait comme
     // un projet qui avance. L'étape reste dans le numéro, c'est une nouvelle, mais elle dit son
     // résultat. Deux gardes, parce que les dépôts ne portent pas les mêmes champs : le « resultat »
     // quand il existe (l'Alberta), le décompte partout ailleurs. Le résultat fait foi quand il est
@@ -114,7 +114,7 @@ export function fabriquerNumero(mois, donnees, { existe = pageExiste } = {}) {
   const periode = c.debut
     ? `La nouvelle législature a commencé à siéger le ${dateLongue(c.debut)} : ce numéro couvre du ${dateLongue(c.debut)} à la fin du mois.`
     : `Ce numéro couvre tout le mois ${/^[aeiou]/.test(nomMois(mois)) ? "d'" : 'de '}${nomMois(mois)}.`;
-  H.push(`<tr><td style="padding:22px 4px 4px">${p(`Ce qui a bougé à l'Assemblée législative : les projets de loi présentés, les étapes passées au vote, les lois sanctionnées et les votes nominaux. ${periode}`)}${p(`<span style="color:${DOUX}">Source : Assemblée législative du Nouveau-Brunswick. Chaque lien mène à la fiche du projet de loi ou au journal officiel.</span>`, 14)}</td></tr>`);
+  H.push(`<tr><td style="padding:22px 4px 4px">${p(`Ce qui a bougé à l'Assemblée législative : les projets de loi présentés, les étapes passées au vote, les lois sanctionnées et les votes nominaux. ${periode}`)}${p(`<span style="color:${DOUX}">Source : Assemblée législative du Yukon. Chaque lien mène à la fiche du projet de loi ou au journal officiel.</span>`, 14)}</td></tr>`);
 
   // Le mois en chiffres : quatre tuiles, deux par rangée.
   const tuile = (n, libelle) => `<td width="50%" valign="top" style="padding:6px"><div style="background:#ffffff;border-radius:10px;padding:14px 14px 12px;border-top:4px solid ${BLEU}"><div style="${POLICE};font-size:26px;font-weight:800;color:${BLEU};line-height:1.1">${nombre(n)}</div><div style="${POLICE};font-size:13px;color:${ENCRE};margin-top:4px;line-height:1.35">${e(libelle)}</div></div></td>`;
@@ -148,11 +148,11 @@ export function fabriquerNumero(mois, donnees, { existe = pageExiste } = {}) {
   if (section) H.push(`<tr><td style="padding:10px 0 0">${section}</td></tr>`);
 
   H.push(`<tr><td style="${POLICE};padding:22px 4px 0;font-size:12px;line-height:1.55;color:${DOUX}">
-    Source : Assemblée législative du Nouveau-Brunswick ; ses documents font foi. <a href="${SITE}/" style="color:${DOUX}">DossierNBrunswick</a> · site indépendant, aucun caractère officiel.<!--DESINSCRIPTION-->
+    Source : Assemblée législative du Yukon ; ses documents font foi. <a href="${SITE}/" style="color:${DOUX}">DossierYukon</a> · site indépendant, aucun caractère officiel.<!--DESINSCRIPTION-->
   </td></tr>`);
 
   const bandeau = `<tr><td style="background:${BLEU};border-radius:12px 12px 0 0;padding:26px 24px 22px">
-      <div style="${POLICE};font-size:12px;font-weight:700;letter-spacing:.08em;text-transform:uppercase;color:${BLEU_PALE}">DossierNBrunswick · L'infolettre de l'Assemblée législative</div>
+      <div style="${POLICE};font-size:12px;font-weight:700;letter-spacing:.08em;text-transform:uppercase;color:${BLEU_PALE}">DossierYukon · L'infolettre de l'Assemblée législative</div>
       <h1 style="${POLICE};margin:8px 0 0;font-size:27px;line-height:1.2;color:#ffffff">${e(titre)}</h1>
     </td></tr>
     <tr><td style="height:6px;line-height:6px;font-size:0;background:${OR}">&nbsp;</td></tr>`;

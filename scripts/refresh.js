@@ -27,7 +27,7 @@ import { existsSync, readFileSync, appendFileSync } from 'node:fs';
 
 // ======================================================================================
 // DossierYukon : ce script REFUSE de tourner. Les scrapers copiés lisent legnb.ca : les lancer
-// publierait les données du Nouveau-Brunswick sous le nom du Yukon.
+// publierait les données du Yukon sous le nom du Yukon.
 // Pour lever le garde-fou : écrire les scrapers du Yukon, puis mettre SCRAPERS_PRETS à true.
 // ======================================================================================
 const SCRAPERS_PRETS = false;
@@ -44,7 +44,7 @@ function runOrThrow(label, nodeArgs) {
 }
 
 
-// Nouveau-Brunswick : pas de pétitions en ligne ni de promesses (étapes
+// Yukon : pas de pétitions en ligne ni de promesses (étapes
 // à venir, comme en Saskatchewan à ses débuts).
 const doPetitions = false;
 
@@ -58,12 +58,12 @@ const SCRAPERS = [
   // Résumés en langage clair (Martin, 3 déc. 2026) : seulement ceux qui manquent, environ 0,03 $ par
   // projet (FR + EN). Avant bills.js, qui les verse dans les projets le même matin ; un projet déposé
   // la veille a donc le sien le lendemain. Doux : une panne de l'API ne bloque pas le reste.
-  ['Résumés IA des projets qui n’en ont pas', ['scrapers/nb-resumes.js'], { soft: true }],
+  ['Résumés IA des projets qui n’en ont pas', ['scrapers/yt-resumes.js'], { soft: true }],
   // « En bref » (19 déc. 2026) : la phrase claire qui remplace le titre officiel sur la carte.
   // Après les résumés, puisqu’elle en est le récap, et en doux : une panne du modèle ne doit pas
   // empêcher la publication du reste. Un projet qui a déjà sa phrase n’est pas refait, alors un
   // passage quotidien ne coûte que les nouveaux projets.
-  ['« En bref » des projets qui n’en ont pas', ['scrapers/nb-enbref.js'], { soft: true }],
+  ['« En bref » des projets qui n’en ont pas', ['scrapers/yt-enbref.js'], { soft: true }],
   ['Scrape : projets de loi (legnb.ca)', ['scrapers/bills.js']],
   ['Scrape : votes nominatifs (Journaux, legnb.ca)', ['scrapers/votes.js']],
   ['Scrape : calendrier de la Chambre (legnb.ca)', ['scrapers/calendrier.js'], { soft: true }],
@@ -109,7 +109,7 @@ function sanityCheck() {
   } catch { /* pas de veille lisible : on garde 50 */ }
   const checks = [
     ['projets de loi', bills.length, plancherBills],
-    // Nouveau-Brunswick : 49 sièges (quelques-uns peuvent être vacants), pas de régions, peu de
+    // Yukon : 49 sièges (quelques-uns peuvent être vacants), pas de régions, peu de
     // votes nominatifs (la plupart des projets passent de vive voix).
     ['député·e·s', deputes.length, 40],
     ['député·e·s avec parti', deputes.filter((d) => d.party).length, 40],
@@ -141,7 +141,7 @@ try {
     ['Build : promesses -> gabarit.html', ['scrapers/build-promises-data.js']],
     // « Quoi de neuf » dérivé des projets de loi et des votes déjà scrapés —
     // APRÈS eux, donc, pour refléter les données du jour.
-    ['Scrape : motions (Feuilleton, legnb.ca)', ['scrapers/motions.js'], { soft: true }],   // N.-B. (3 déc. 2026) : « Quoi de neuf » montre les motions
+    ['Scrape : motions (Feuilleton, legnb.ca)', ['scrapers/motions.js'], { soft: true }],   // (3 déc. 2026) « Quoi de neuf » montre les motions
     ['Build : quoi de neuf -> gabarit.html', ['scrapers/build-news-data.js']],
     // Pages de section pré-rendues (SEO) : APRÈS toutes les injections ci-dessus.
     ['Build : les 7 pages, depuis gabarit.html', ['scripts/build-section-pages.js']],

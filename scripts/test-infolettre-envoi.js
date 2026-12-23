@@ -1,6 +1,6 @@
 // Essai hors ligne de L'ENVOI de l'infolettre (18 déc. 2026), porté de DossierQuébec.
 //
-// ATTENTION, le Nouveau-Brunswick n'a PAS le paywall de DossierQuébec : son api/_infolettre.js
+// ATTENTION, le Yukon n'a PAS le paywall de DossierQuébec : son api/_infolettre.js
 // n'a ni exigeAbonnement() ni ayantsDroit(), alors le numéro part à TOUT LE MONDE et l'abonnement
 // ne décide que de la version reçue. C'est voulu : aucune province ne peut encaisser, un paywall y
 // ferait zéro destinataire. Cet essai vérifie donc que personne n'est sauté.
@@ -102,7 +102,7 @@ courriels = [];
 
 let r = await envoyerNumerosEnAttente();
 assert.equal(r.numeros, 1, 'un seul numéro ramassé');
-assert.equal(r.envoyes, 4, 'TOUT LE MONDE reçoit : pas de paywall au Nouveau-Brunswick');
+assert.equal(r.envoyes, 4, 'TOUT LE MONDE reçoit : pas de paywall au Yukon');
 assert.equal(r.sautes, undefined, 'le rapport d’ici n’a pas de compteur de sautés : rien à sauter');
 assert.equal(r.termines, 1);
 assert.deepEqual(courriels.map((c) => c.to).flat().sort(),
@@ -152,7 +152,7 @@ assert.equal(courriels.length, 0);
 
 // ─── 6. Le cloisonnement par site ────────────────────────────────────────────────────────────
 // Le piège du portage : les deux tables sont partagées par les 8 sites sur un seul projet Supabase.
-// Un CODE_SITE recopié au lieu d'être importé ferait poster le numéro du Nouveau-Brunswick dans
+// Un CODE_SITE recopié au lieu d'être importé ferait poster le numéro du Yukon dans
 // la file de DossierQuébec, ou l'inverse.
 numeros = [{ site: 'qc', ville: 'assemblee', type: 'mensuel', arrondissement: '', mois: '2026-12', langue: 'fr', titre: 'Québec', html: htmlAssemblee, publie_le: '2026-12-18T00:00:00Z', envoye_le: null, envoyes: 0 }];
 for (const i of inscriptions) i.dernier_mois = null;
@@ -173,7 +173,7 @@ courriels = [];
 
 r = await envoyerNumerosEnAttente();
 assert.equal(r.envoyes, 2, 'le compte rendu de ville part à tout le monde');
-assert.equal(r.sautes, undefined, 'aucun paywall nulle part au Nouveau-Brunswick');
+assert.equal(r.sautes, undefined, 'aucun paywall nulle part au Yukon');
 for (const c of courriels) assert.ok(!c.html.includes('ABONNES'), 'une infolettre de ville n’a pas de section abonné·e·s');
 
 console.log(`envoi de l'infolettre : tous les essais passent (envoi gratuit, deux versions, plafond, cloisonnement par site).`);

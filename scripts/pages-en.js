@@ -1,4 +1,4 @@
-// N.-B. (8 nov. 2026) : ce que chaque script de pages laisse à scripts/build-en.js pour fabriquer
+// (8 nov. 2026) ce que chaque script de pages laisse à scripts/build-en.js pour fabriquer
 // la version anglaise de SA page (titre, description, contenu écrit dans le HTML). Clé : le fichier
 // français (« projets-de-loi/14-61-3.html »). Une page absente de ce registre est traduite avec ce
 // que build-en.js sait faire seul (les data-i18n, les .fr-txt / .en-txt).

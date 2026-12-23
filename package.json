@@ -1,13 +1,13 @@
 {
-  "name": "dossiernbrunswick",
+  "name": "dossieryukon",
   "version": "0.1.0",
   "private": true,
-  "description": "Scrapers et pages de DossierNBrunswick, la veille citoyenne de l'Assemblée législative du Nouveau-Brunswick",
+  "description": "Scrapers et pages de DossierYukon, la veille citoyenne de l'Assemblée législative du Yukon",
   "type": "module",
   "scripts": {
     "refresh": "node scripts/refresh.js",
     "scrape:bills": "node scrapers/bills.js",
-    "scrape:resumes": "node --env-file-if-exists=api.env scrapers/nb-resumes.js",
+    "scrape:resumes": "node --env-file-if-exists=api.env scrapers/yt-resumes.js",
     "scrape:deputes": "node scrapers/deputes.js",
     "scrape:depute-emails": "node scrapers/depute-emails.js",
     "scrape:ministers": "node scrapers/ministers.js",

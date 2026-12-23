@@ -49,7 +49,7 @@ const END_MARKER = '/* VOTES_DATA_END */';
 
 // Les partis pris en compte pour juger qu'un vote « divise ». Même liste que
 // celle qui vivait dans commun/dq.js.
-const PARTIS = ['LIB', 'PC', 'VERT'];   // N.-B. : les partis de l'Assemblée législative
+const PARTIS = ['YP', 'NPD', 'LIB'];   // les partis de l'Assemblée législative
 
 // Un vote divise quand les partis ne penchent pas tous du même côté. Le camp
 // d'un parti est celui où il a le plus de voix ; à égalité, c'est l'ordre
@@ -68,11 +68,9 @@ function voteDivise(nominal) {
   return camps.size > 1;
 }
 
-// N.-B. : député·e·s arrivé·e·s en cours de législature, par élection partielle (numéro de fiche
-// legnb → jour de l'élection). Leur présence se compte à partir de là.
-//   209 Kevin Russell, Miramichi-Ouest : partielle du 6 oct. 2025 (rapport du directeur général
-//   des élections, déposé le 11 févr. 2026 : legnb.ca/content/house_business/61/2/tabled_documents/).
-const ELU_LE = { 209: '2025-10-06' };
+// Les député·e·s arrivé·e·s en cours de législature, par élection partielle : identifiant →
+// jour de l'élection. Leur présence se compte à partir de là. Personne pour l'instant.
+const ELU_LE = {};
 
 // Taux de participation par député. L'Assemblée ne publie pas d'assiduité :
 // le meilleur indicateur public est la présence aux votes nominaux, comptée
@@ -93,10 +91,10 @@ function calculerPresences(out) {
     if (apparus.size === 0) continue;
     const siens = parDate.filter((v) => apparus.has(v.id));
     if (siens.length === 0) continue;
-    // N.-B. (7 nov. 2026) : le compte part du premier vote de la législature pour tout le monde.
-    // Partir du premier vote de la personne (calcul de DQ) effaçait ses absences du début : six
-    // député·e·s élu·e·s en 2024 passaient à 79-84 % au lieu de leur vrai taux. Seule exception :
-    // une élection partielle, dont la date vient d'Élections N.-B. (ELU_LE plus haut).
+    // (7 nov. 2026) le compte part du premier vote de la législature pour tout le monde.
+    // Partir du premier vote de la personne (calcul de DQ) effaçait ses absences du début : des
+    // élu·e·s passaient pour plus présent·e·s que leur vrai taux. Seule exception :
+    // une élection partielle, dont la date se note dans ELU_LE, plus haut.
     const depuis = ELU_LE[id] || parDate[0].date;
     const eligibles = parDate.filter((v) => v.date >= depuis);
     const participes = eligibles.filter((v) => apparus.has(v.id)).length;

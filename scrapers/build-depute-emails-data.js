@@ -2,7 +2,7 @@
 // DEPUTE_EMAILS_START / DEPUTE_EMAILS_END, sous forme d'une table de correspondance
 // nom-normalisé -> courriel (utilisée par findDeputeEmail() dans la page).
 
-import { readFileSync, writeFileSync } from 'node:fs';
+import { existsSync, readFileSync, writeFileSync } from 'node:fs';
 
 const IN_PATH = 'data/deputes-contacts.json';
 const HTML_PATH = 'gabarit.html';   // le MODÈLE, jamais servi : les pages en sont tirées
@@ -22,7 +22,8 @@ function norm(s) {
 }
 
 function main() {
-  const data = JSON.parse(readFileSync(IN_PATH, 'utf-8'));
+  // Pas encore de courriels au Yukon : le site de l'Assemblée refuse les robots. Fichier absent = table vide.
+  const data = existsSync(IN_PATH) ? JSON.parse(readFileSync(IN_PATH, 'utf-8')) : { contacts: [] };
 
   const emailByNorm = {};
   for (const c of data.contacts) {
@@ -36,7 +37,7 @@ function main() {
     throw new Error(`Marqueurs DEPUTE_EMAILS_START/END introuvables dans ${HTML_PATH}`);
   }
 
-  const block = `${START_MARKER} — généré automatiquement par scrapers/build-depute-emails-data.js\n   à partir de data/deputes-contacts.json (voir scrapers/depute-emails.js). Courriel\n   officiel publié par legnb.ca seulement (masqué pour l'instant), jamais de réseaux sociaux. Ne pas éditer ce bloc à la main.\n   Généré le ${new Date().toISOString()} */\nconst deputeEmails = ${JSON.stringify(emailByNorm, null, 2)};\n`;
+  const block = `${START_MARKER} — généré automatiquement par scrapers/build-depute-emails-data.js\n   à partir de data/deputes-contacts.json (absent pour l'instant :\n   le site de l'Assemblée refuse les robots, aucun courriel n'a été relevé), jamais de réseaux sociaux. Ne pas éditer ce bloc à la main.\n   Généré le ${new Date().toISOString()} */\nconst deputeEmails = ${JSON.stringify(emailByNorm, null, 2)};\n`;
 
   const updated = html.slice(0, startIdx) + block + html.slice(endIdx);
   writeFileSync(HTML_PATH, updated);

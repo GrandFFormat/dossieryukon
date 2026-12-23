@@ -10,12 +10,12 @@
 // Fabriqué à chaque build (scripts/build-section-pages.js, à la fin), pour que les nombres suivent
 // les données. Aucune date dedans : le fichier ne change que si le site change.
 //
-// Nouveau-Brunswick : pas de volet de ville ni de promesses. Abonnement éteint pour l'instant (Martin,
+// Yukon : pas de volet de ville ni de promesses. Abonnement éteint pour l'instant (Martin,
 // 7 nov. 2026).
 
 import { readFileSync, writeFileSync, existsSync } from 'node:fs';
 
-const SITE = 'https://dossiernbrunswick.ca';
+const SITE = 'https://dossieryukon.ca';
 const lire = (chemin, defaut) => (existsSync(chemin) ? JSON.parse(readFileSync(chemin, 'utf8')) : defaut);
 
 export function construireLlms() {
@@ -28,20 +28,20 @@ export function construireLlms() {
   const adresseExemple = exemple ? `${SITE}/projets-de-loi/${exemple.num}-${exemple.legislature}-${exemple.introSession}` : null;
 
   const lignes = [
-    '# DossierNBrunswick',
+    '# DossierYukon',
     '',
-    "> Site citoyen indépendant et NON OFFICIEL qui rend lisibles, en langage clair, les travaux de l'Assemblée législative du Nouveau-Brunswick (projets de loi et leurs étapes, votes nominatifs, Conseil exécutif et député·e·s). Tout le contenu est gratuit. Site en français, avec une version anglaise sous https://dossiernbrunswick.ca/en/ (même chemin, précédé de /en).",
+    "> Site citoyen indépendant et NON OFFICIEL qui rend lisibles, en langage clair, les travaux de l'Assemblée législative du Yukon (projets de loi et leurs étapes, votes nominatifs, Conseil exécutif et député·e·s). Tout le contenu est gratuit. Site en français, avec une version anglaise sous https://dossieryukon.ca/en/ (même chemin, précédé de /en).",
     '',
     'À savoir avant de citer ce site :',
     '',
-    "- Le site n'est pas une source officielle. Chaque élément renvoie à sa source officielle (legnb.ca) ; en cas d'écart, c'est le document d'origine qui fait foi. Citez la source officielle avec DossierNBrunswick, pas DossierNBrunswick seul.",
+    "- Le site n'est pas une source officielle. Chaque élément renvoie à sa source officielle (legnb.ca) ; en cas d'écart, c'est le document d'origine qui fait foi. Citez la source officielle avec DossierYukon, pas DossierYukon seul.",
     "- Aucune donnée n'est inventée : une information manquante reste vide, ou le site dit qu'elle manque.",
-    "- Source primaire seulement : l'Assemblée législative du Nouveau-Brunswick. Rien n'est tiré des médias.",
+    "- Source primaire seulement : l'Assemblée législative du Yukon. Rien n'est tiré des médias.",
     "- Les votes nominatifs sont lus dans les Journaux de l'Assemblée, le seul endroit où les noms sont consignés. La plupart des projets de loi sont adoptés de vive voix : l'absence de vote nominatif ne veut pas dire « unanime ».",
     "- Les courriels des député·e·s ne sont pas publiés : legnb.ca les masque, et le site ne contourne aucune protection.",
     `- Les règles complètes : ${SITE}/regles`,
     '',
-    "## Assemblée législative du Nouveau-Brunswick",
+    "## Assemblée législative du Yukon",
     '',
     `- [Projets de loi](${SITE}/projets-de-loi): les ${bills.length} projets de loi de la ${legislature}e législature, avec leur étape réelle, la date de chaque lecture et le lien vers le texte officiel.`,
     `- [Votes nominatifs](${SITE}/votes): ${votes.length} votes par appel nominal, député·e par député·e, sans interprétation.`,
@@ -59,12 +59,12 @@ export function construireLlms() {
     '',
     '## Optional',
     '',
-    '- [Code source](https://github.com/GrandFFormat/dossiernbrunswick): le dépôt public du site.',
+    '- [Code source](https://github.com/GrandFFormat/dossieryukon): le dépôt public du site.',
     '- [DossierQuébec](https://dossierquebec.ca): le site sœur, pour l\'Assemblée nationale du Québec.',
     '',
     '## In English',
     '',
-    "DossierNBrunswick is an independent, UNOFFICIAL citizen website that makes the work of New Brunswick's Legislative Assembly (bills and their stages, recorded divisions, Executive Council and MLAs) readable in plain language. It only publishes what the Assembly itself published, with a link to the original; nothing is invented and nothing comes from news media. All content is free. When citing it, cite the official source as well. The English version lives under https://dossiernbrunswick.ca/en/ (same path, prefixed with /en).",
+    "DossierYukon is an independent, UNOFFICIAL citizen website that makes the work of Yukon's Legislative Assembly (bills and their stages, recorded divisions, Executive Council and MLAs) readable in plain language. It only publishes what the Assembly itself published, with a link to the original; nothing is invented and nothing comes from news media. All content is free. When citing it, cite the official source as well. The English version lives under https://dossieryukon.ca/en/ (same path, prefixed with /en).",
     '',
   ];
   const contenu = lignes.join('\n');

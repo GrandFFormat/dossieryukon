@@ -10,11 +10,10 @@
 import { readFileSync, writeFileSync, mkdirSync, rmSync, existsSync, readdirSync } from 'node:fs';
 import { slugProjet } from './build-bill-pages.js';
 import { PAGES_EN } from './pages-en.js';
-import { slugMinistre, esc, norm, lire, dateFr, dateEn, ICONES_RESEAUX, nomReseau, citeSource, deux, PARTIS, classeurPresence, LEG, LEG_EN } from './build-minister-pages.js';
+import { slugMinistre, esc, norm, lire, dateFr, dateEn, ICONES_RESEAUX, nomReseau, citeSource, deux, PARTIS, classeurPresence, LEG, LEG_EN, sigleEn, SANS_COORDONNEES, sourceWiki } from './build-minister-pages.js';
 
-const SITE = 'https://dossiernbrunswick.ca';
+const SITE = 'https://dossieryukon.ca';
 const DOSSIER = 'deputes';
-const NOMS_PARTIS = { PC: 'Parti progressiste-conservateur', VERT: 'Parti vert' };
 
 // Promesses les plus parlantes : une par thème, à tour de rôle, 8 au plus.
 function choisirPromesses(liste, max = 8) {
@@ -80,20 +79,20 @@ export function construirePagesChefs() {
     bioEn.push(`MLA for ${riding} (${partiEn})${mandats ? `, ${mandats === 1 ? 'first term' : `term no. ${mandats}`}` : ''}.`);
 
     const ligne = (lbl, val) => `<div class="m-row"><span class="m-label">${lbl}</span><span class="m-val">${val}</span></div>`;
-    const long = `${c.name}, ${c.bandeau[0].charAt(0).toLowerCase() + c.bandeau[0].slice(1)} — DossierNBrunswick`;
-    const titre = long.length <= 65 ? long : `${c.name}, ${c.party} — DossierNBrunswick`;
-    // N.-B. : pas de promesses (section retirée, Martin, 7 nov. 2026).
+    const long = `${c.name}, ${c.bandeau[0].charAt(0).toLowerCase() + c.bandeau[0].slice(1)} — DossierYukon`;
+    const titre = long.length <= 65 ? long : `${c.name}, ${c.party} — DossierYukon`;
+    // pas de promesses (section retirée, Martin, 7 nov. 2026).
     let desc = `${c.name} (${c.party}, ${riding}) : ${c.roles[0].charAt(0).toLowerCase() + c.roles[0].slice(1)}. Projets de loi, présence aux votes et biographie.`;
     if (desc.length > 165) desc = `${c.name} (${c.party}, ${riding}). Projets de loi parrainés, présence aux votes et biographie.`;
-    if (desc.length < 120) desc += ' Assemblée législative du Nouveau-Brunswick.';
+    if (desc.length < 120) desc += ' Assemblée législative du Yukon.';
     if (desc.length < 120) desc += ' Fiche à jour.';
 
     const base = `/${DOSSIER}/photos/${slug}`;
     const photo = existsSync(`${DOSSIER}/photos/${slug}.webp`)
-      ? `<figure class="min-photo"><img src="${base}.webp" srcset="${base}.webp 1x, ${base}@2x.webp 2x" width="200" height="200" alt="${esc(c.name)}"><figcaption>${deux('Photo :', 'Photo:')} <a href="https://www.legnb.ca/" rel="noopener">${deux('Assemblée législative du Nouveau-Brunswick', 'Legislative Assembly of New Brunswick')}</a></figcaption></figure>` : '';
+      ? `<figure class="min-photo"><img src="${base}.webp" srcset="${base}.webp 1x, ${base}@2x.webp 2x" width="200" height="200" alt="${esc(c.name)}"><figcaption>${deux('Photo :', 'Photo:')} ${deux("Assemblée législative du Yukon", "Legislative Assembly of Yukon")}</figcaption></figure>` : '';
     const reseaux = c.reseaux ?? [];
 
-    const fiche = `<section class="view active" id="view-ministre" data-titre-en="${esc(`${c.name}, ${c.bandeau[1]} — DossierNBrunswick`.length <= 65 ? `${c.name}, ${c.bandeau[1]} — DossierNBrunswick` : `${c.name}, ${c.party} — DossierNBrunswick`)}">
+    const fiche = `<section class="view active" id="view-ministre" data-titre-en="${esc(`${c.name}, ${c.bandeau[1]} — DossierYukon`.length <= 65 ? `${c.name}, ${c.bandeau[1]} — DossierYukon` : `${c.name}, ${c.party} — DossierYukon`)}">
     <nav class="fil-ariane" aria-label="Fil d'Ariane"><a href="/" data-i18n="fil.accueil">Accueil</a><span class="sep" aria-hidden="true">›</span><a href="/ministres" data-i18n="fil.ministres">Ministres et député·e·s</a><span class="sep" aria-hidden="true">›</span><span aria-current="page">${esc(c.name)}</span></nav>
     <div class="view-hero min-hero">
       <div class="min-colphoto">${photo}${reseaux.length ? `<p class="min-reseaux">${reseaux.map((u) => `<a href="${esc(u)}" target="_blank" rel="noopener" title="${nomReseau(u)}" aria-label="${nomReseau(u)}">${ICONES_RESEAUX[nomReseau(u)] || nomReseau(u)}</a>`).join('')}</p>` : ''}</div>
@@ -107,7 +106,7 @@ export function construirePagesChefs() {
       <h2>${deux('Fonctions', 'Roles')}</h2>
       <ul class="min-liste">${c.roles.map((r, i) => `<li>${deux(esc(r), esc(c.rolesEn[i] ?? r))}</li>`).join('')}</ul>
       <div class="min-faits">
-        ${ligne(deux('Parti', 'Party'), deux(esc(`${partiFr} (${c.party})`), esc(`${partiEn} (${c.party === 'VERT' ? 'GRN' : c.party})`)))}
+        ${ligne(deux('Parti', 'Party'), deux(esc(`${partiFr} (${c.party})`), esc(`${partiEn} (${sigleEn(c.party)})`)))}
         ${ligne(deux('Circonscription', 'Riding'), esc(riding + (region ? ` — ${region}` : '')))}
         ${mandats ? ligne(deux('Mandat', 'Term'), deux(mandats === 1 ? '1er' : `${mandats}e`, mandats === 1 ? '1st' : `no. ${mandats}`)) : ''}
       </div>
@@ -125,9 +124,9 @@ export function construirePagesChefs() {
 
       ${bioFr.length ? `<h2>${deux('Biographie', 'Biography')}</h2><p>${deux(esc(bioFr.join(' ')), esc(bioEn.join(' ')))}</p>` : ''}
 
-      <h2>${deux('Coordonnées officielles', 'Official contact')}</h2>
-      <p>${courriel ? `<a class="m-mail" href="mailto:${esc(courriel)}">✉ ${esc(courriel)}</a>` : `${deux('<a href="https://www.legnb.ca/fr/parlementaires/actuel" rel="noopener">Coordonnées sur legnb.ca</a>', '<a href="https://www.legnb.ca/en/members/current" rel="noopener">Contact details on legnb.ca</a>')}`}</p>
-      ${w.url ? `<p class="min-source">${deux('Source :', 'Source:')} <a href="${esc(w.url)}" rel="noopener">Wikipédia</a></p>` : ''}
+      <h2>${deux('Coordonnées', 'Contact')}</h2>
+      <p>${courriel ? `<a class="m-mail" href="mailto:${esc(courriel)}">✉ ${esc(courriel)}</a>` : deux(...SANS_COORDONNEES)}</p>
+      ${sourceWiki(d?.[6])}
     </div></div>
   </section>`;
 
@@ -167,14 +166,14 @@ export function construirePagesChefs() {
     if ((h.match(/<h1[\s>]/g) || []).length !== 1) throw new Error(`build-chefs-opposition : ${c.name} n'a pas exactement un <h1>`);
     writeFileSync(`${DOSSIER}/${slug}.html`, h, 'utf8');
     adresses.push(url);
-    // N.-B. (8 nov. 2026) : la page anglaise (scripts/build-en.js). Le texte anglais est déjà dans la fiche.
+    // (8 nov. 2026) la page anglaise (scripts/build-en.js). Le texte anglais est déjà dans la fiche.
     const urlEn = `${SITE}/en/${DOSSIER}/${slug}`;
-    const longEn = `${c.name}, ${c.bandeau[1]} — DossierNBrunswick`;
-    let descEn = `${c.name} (${c.party === 'VERT' ? 'GRN' : c.party}, ${riding}): ${c.rolesEn[0]}. Bills sponsored, vote attendance and biography.`;
-    if (descEn.length > 165) descEn = `${c.name} (${c.party === 'VERT' ? 'GRN' : c.party}, ${riding}). Bills sponsored, vote attendance and biography.`;
-    if (descEn.length < 120) descEn += ' Legislative Assembly of New Brunswick.';
+    const longEn = `${c.name}, ${c.bandeau[1]} — DossierYukon`;
+    let descEn = `${c.name} (${sigleEn(c.party)}, ${riding}): ${c.rolesEn[0]}. Bills sponsored, vote attendance and biography.`;
+    if (descEn.length > 165) descEn = `${c.name} (${sigleEn(c.party)}, ${riding}). Bills sponsored, vote attendance and biography.`;
+    if (descEn.length < 120) descEn += ' Legislative Assembly of Yukon.';
     PAGES_EN.set(`${DOSSIER}/${slug}.html`, {
-      title: longEn.length <= 65 ? longEn : `${c.name}, ${c.party === 'VERT' ? 'GRN' : c.party} — DossierNBrunswick`,
+      title: longEn.length <= 65 ? longEn : `${c.name}, ${sigleEn(c.party)} — DossierYukon`,
       desc: descEn,
       ld: JSON.stringify({ '@context': 'https://schema.org', '@graph': [
         { '@type': 'BreadcrumbList', itemListElement: [

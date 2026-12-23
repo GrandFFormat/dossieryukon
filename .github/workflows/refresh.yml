@@ -1,4 +1,4 @@
-# Rafraîchissement automatique des données de DossierNBrunswick.
+# Rafraîchissement automatique des données de DossierYukon.
 #
 # Une fois par jour au plus, en un seul lot : relance tous les scrapers + builds (npm run refresh), puis, s'il
 # y a un changement, committe et pousse. Le push sur `master` déclenche le
@@ -15,10 +15,10 @@
 name: Rafraîchissement des données (une fois par jour)
 
 on:
-  # DossierYukon : EN PAUSE. Ces scrapers sont ceux du Nouveau-Brunswick (legnb.ca). Remettre
+  # DossierYukon : EN PAUSE. Ces scrapers sont ceux du Yukon (legnb.ca). Remettre
   # l'horaire seulement quand ceux du Yukon existent (voir README.md).
   # schedule:
-    # Le Nouveau-Brunswick est à UTC−4 (UTC−3 l'été). 12:00 UTC = 8 h ou 9 h à Fredericton.
+    # Le Yukon est à UTC−4 (UTC−3 l'été). 12:00 UTC = 8 h ou 9 h à Fredericton.
     # - cron: '0 12 * * *'
   workflow_dispatch: {} # permet aussi de lancer à la main (bouton « Run workflow »)
 
@@ -69,7 +69,7 @@ jobs:
       - name: Committer et pousser s'il y a des changements
         id: publication
         run: |
-          git config user.name "dossier-nbrunswick-bot"
+          git config user.name "dossier-yukon-bot"
           git config user.email "github-actions[bot]@users.noreply.github.com"
           git add -A
           if git diff --cached --quiet; then

@@ -1,13 +1,13 @@
-// Fabrique l'icône et l'image de partage de DossierNBrunswick, avec Chromium (Playwright).
+// Fabrique l'icône et l'image de partage de DossierYukon, avec Chromium (Playwright).
 //
-//   commun/nb.svg                        l'icône vectorielle (onglet du navigateur)
-//   commun/nb-48.png, nb-180.png, nb-512.png
+//   commun/yt.svg                        l'icône vectorielle (onglet du navigateur)
+//   commun/yt-48.png, yt-180.png, yt-512.png
 //   favicon.ico                          un .ico qui contient le PNG de 48 px
-//   dossiernbrunswick-partage.png        l'image de partage, 1200 × 630 (format exact de Facebook, Reddit, X ;
-//                                        l'ancienne dossiernbrunswick-cover.png de 1702 px reste en place)
+//   dossieryukon-partage.png        l'image de partage, 1200 × 630 (format exact de Facebook, Reddit, X ;
+//                                        l'ancienne dossieryukon-cover.png de 1702 px reste en place)
 //
 // Même mise en page que l'image de partage de DossierQuébec ; l'étoile jaune du drapeau
-// remplace la feuille d'érable, comme dans l'en-tête (commun/nb.css).
+// remplace la feuille d'érable, comme dans l'en-tête (commun/yt.css).
 //
 // Usage : node scripts/fabriquer-images.mjs
 
@@ -19,7 +19,7 @@ const BLEU = '#0033a0', ROUGE = '#e4002b', JAUNE = '#ffd100', ENCRE = '#131313',
 const ETOILE = '50,0 61,35 98,35 68,57 79,91 50,70 21,91 32,57 2,35 39,35';
 
 // L'icône : l'étoile jaune sur la tuile bleue, coins carrés comme le monogramme de DQ.
-const ICONE = `<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64" role="img" aria-label="DossierNBrunswick">
+const ICONE = `<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64" role="img" aria-label="DossierYukon">
   <rect width="64" height="64" fill="${BLEU}"/>
   <rect y="52" width="64" height="12" fill="${ROUGE}"/>
   <polygon transform="translate(10 4) scale(.44)" points="${ETOILE}" fill="${JAUNE}"/>
@@ -49,7 +49,7 @@ const COUVERTURE = `<!doctype html><html><head><meta charset="utf-8"><style>
   <div class="filet"></div>
   <h2>Qui siège, <span>qui légifère,</span> qui vote quoi.</h2>
   <p class="bas">Site citoyen indépendant<br>Vraies données publiques</p>
-  <p class="adresse">DOSSIERNBRUNSWICK.CA</p>
+  <p class="adresse">DOSSIERYUKON.CA</p>
 </div></body></html>`;
 
 // Un .ico n'est qu'un petit en-tête devant une image PNG.
@@ -64,21 +64,21 @@ function ico(png, taille) {
 
 const navigateur = await chromium.launch();
 try {
-  writeFileSync('commun/nb.svg', ICONE);
+  writeFileSync('commun/yt.svg', ICONE);
   const page = await navigateur.newPage();
   for (const taille of [48, 180, 512]) {
     await page.setViewportSize({ width: taille, height: taille });
     await page.setContent(`<html><body style="margin:0">${ICONE.replace('<svg ', `<svg width="${taille}" height="${taille}" `)}</body></html>`);
     await page.screenshot({ path: `commun/nb-${taille}.png` });
   }
-  writeFileSync('favicon.ico', ico(readFileSync('commun/nb-48.png'), 48));
+  writeFileSync('favicon.ico', ico(readFileSync('commun/yt-48.png'), 48));
 
   await page.setViewportSize({ width: 1200, height: 630 });
   await page.goto(pathToFileURL('scripts/').href);   // les polices locales se chargent depuis file://
   await page.setContent(COUVERTURE, { waitUntil: 'load' });
   await page.evaluate(() => document.fonts.ready);
-  await page.screenshot({ path: 'dossiernbrunswick-partage.png' });
-  console.log('images faites : commun/nb.svg, nb-48/180/512.png, favicon.ico, dossiernbrunswick-partage.png');
+  await page.screenshot({ path: 'dossieryukon-partage.png' });
+  console.log('images faites : commun/yt.svg, nb-48/180/512.png, favicon.ico, dossieryukon-partage.png');
 } finally {
   await navigateur.close();
 }

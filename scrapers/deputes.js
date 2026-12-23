@@ -1,123 +1,119 @@
-// Scraper — les 49 député·e·s de l'Assemblée législative du Nouveau-Brunswick, au format de
-// DossierQuébec (name, riding, region, party, partyFull, assnatId).
+// Scraper — les 21 député·e·s de l'Assemblée législative du Yukon, au format de DossierQuébec
+// (name, riding, region, party, partyFull, assnatId).
 //
-// Source : legnb.ca, « Parlementaires actuels », en anglais ET en français (un appel chacune).
-// Chaque carte donne le nom officiel (« Holt, Susan »), le parti, la circonscription et le lien
-// vers la fiche, qui porte un numéro stable (/en/members/current/182/holt-susan) : c'est lui qui
-// tient lieu d'identifiant (assnatId), comme le numéro d'assnat.qc.ca sur DossierQuébec.
+// Source : Wikipédia en anglais, « 36th Legislature of Yukon », tableau « List of members »
+// (CC BY-SA 4.0). Ce n'est PAS une source officielle : l'Assemblée bloque les robots (yt-commun.js).
+// Les pages du site le disent.
 //
-// Vérifications, sinon rien n'est écrit (les données de la veille restent) :
-//   - le total par parti de l'encadré « Party Standings » = ce qu'on a compté ;
-//   - chaque parti est connu (nb-commun.js, PARTIS) : on n'étiquette personne au hasard ;
-//   - les pages anglaise et française nomment les mêmes personnes (même numéro de fiche).
+// Ne pas prendre la page française « Assemblée législative du Yukon » : le 23 déc. 2026, elle
+// inversait Porter Creek Nord et Porter Creek Sud. La page de l'élection de 2025 et celle de la
+// circonscription donnent raison à la page anglaise.
 //
-// La présidence : la page des présidents de l'Assemblée nomme la personne en poste (« 2024 -
-// present »). Elle ne vote pas, sauf pour départager : on la marque role: 'speaker'.
+// Dans le tableau : le gras marque un·e chef·fe de parti, l'italique un·e membre du Conseil exécutif.
 //
-// Les courriels : legnb.ca les masque (protection de Cloudflare). On ne les décode pas : voir
-// depute-emails.js.
+// L'identifiant (assnatId) : Wikipédia n'en donne pas. Chaque personne garde celui qu'elle a déjà
+// dans data/deputes.json ; une nouvelle personne prend le suivant. Il ne se réutilise jamais.
 //
-// La région : l'Assemblée n'en donne pas. Le champ reste vide (null) plutôt que deviné.
+// Vérifications, sinon rien n'est écrit (les données d'avant restent) :
+//   - 21 sièges, sans dépasser, et 19 au moins (deux sièges vacants à la fois, c'est le maximum toléré) ;
+//   - chaque parti est connu, aucun nom ni circonscription en double ;
+//   - la présidence, lue dans l'encadré de la page, se retrouve dans la liste.
+//
+// Écrit aussi data/mandats.json (colonne « No. of terms ») et data/wikipedia.json (l'article de chacun).
 
-import { writeFileSync } from 'node:fs';
-import { lirePage, texte, absolue, nomCourant, plierNom, PARTIS, HOTE } from './nb-commun.js';
+import { existsSync, readFileSync, writeFileSync } from 'node:fs';
+import { lirePage, texte, nomOfficiel, plierNom, PARTIS, HOTE } from './yt-commun.js';
 
-const PAGE_EN = '/en/members/current';
-const PAGE_FR = '/fr/parlementaires/actuel';
+export const LEGISLATURE = 36;
+const PAGE = '/wiki/36th_Legislature_of_Yukon';
+const PRESIDENCE = '/wiki/Yukon_Legislative_Assembly';
 const OUT_PATH = 'data/deputes.json';
-
-const numeroFiche = (href) => Number((String(href || '').match(/\/(\d+)\/[^/]*$/) || [])[1]) || null;
-
-function lireCartes($) {
-  return $('.member-card').map((_, el) => {
-    const $c = $(el);
-    const $parti = $c.find('.member-card-description-party').clone();
-    $parti.find('div').remove();
-    const lien = $c.find('.member-card-description-name a').attr('href');
-    return {
-      officiel: texte($c.find('.member-card-description-name').html()),
-      parti: texte($parti.html()),
-      riding: texte($c.find('.member-card-description-riding span').html()),
-      fiche: absolue(lien),
-      id: numeroFiche(lien),
-      photo: absolue($c.find('img').attr('src')),
-    };
-  }).get().filter((c) => c.officiel && c.id);
-}
-
-function lireComposition($, motif) {
-  const t = texte($('body').html());
-  const bloc = (t.match(motif) || [])[1] || '';
-  const total = {};
-  for (const m of bloc.matchAll(/(\d+)\s+([A-ZÀ-Ý][^\d]*?)(?=\s+\d+\s|$)/g)) total[m[2].trim()] = Number(m[1]);
-  return total;
-}
+const SIEGES = 21;
 
 async function main() {
-  const $en = await lirePage(PAGE_EN);
-  const $fr = await lirePage(PAGE_FR);
-  const $pres = await lirePage('/en/members/speakers');
-
-  const en = lireCartes($en);
-  const fr = new Map(lireCartes($fr).map((c) => [c.id, c]));
-
+  const $ = await lirePage(PAGE);
+  const $p = await lirePage(PRESIDENCE);
   const erreurs = [];
-  if (!en.length) erreurs.push('aucune carte lue sur la page anglaise');
-  const inconnus = [...new Set(en.map((c) => c.parti).filter((p) => !PARTIS[p]))];
-  if (inconnus.length) erreurs.push(`parti inconnu : ${inconnus.join(', ')} (à ajouter dans nb-commun.js)`);
-  const absentsFr = en.filter((c) => !fr.has(c.id));
-  if (absentsFr.length || fr.size !== en.length) erreurs.push(`pages anglaise et française différentes (${en.length} / ${fr.size})`);
 
-  const annonce = lireComposition($en, /Party Standings\s+(.*?)\s+Executive Council/);
-  const compte = {};
-  for (const c of en) compte[c.parti] = (compte[c.parti] || 0) + 1;
-  for (const [parti, n] of Object.entries(annonce)) if (compte[parti] !== n) erreurs.push(`${parti} : la page annonce ${n}, j'en compte ${compte[parti] ?? 0}`);
-  for (const parti of Object.keys(compte)) if (!(parti in annonce)) erreurs.push(`${parti} : absent de l'encadré « Party Standings »`);
+  const table = $('table.wikitable').filter((_, t) => /Name.*Party.*Riding/.test(texte($(t).find('tr').first().html()))).first();
+  const lignes = table.find('tr').map((_, tr) => {
+    const c = $(tr).children('td');
+    if (c.length < 6) return null;
+    const lien = c.eq(1).find('a').first();
+    const href = lien.attr('href') || '';
+    return {
+      name: texte(lien.html() || c.eq(1).html()),
+      chef: c.eq(1).find('b').length > 0,
+      conseil: c.eq(1).find('i').length > 0,
+      parti: texte(c.eq(2).html()),
+      riding: texte(c.eq(3).html()),
+      mandats: Number((texte(c.eq(5).html()).match(/^(\d+)/) || [])[1]) || null,
+      wiki: /\/wiki\/[^:?]+$/.test(href) && !/redlink/.test(href) ? new URL(href, HOTE + '/wiki/').href : null,
+    };
+  }).get().filter(Boolean);
 
-  // La présidence en poste : la première personne de la liste dont le mandat finit par « present ».
-  const presidents = texte($pres('main').html() || $pres('body').html());
-  const nomPresident = (presidents.match(/Post-Confederation\s+(.+?)\s+Years served\s*:\s*\d{4}\s*-\s*present/i) || [])[1] || null;
-  const president = en.find((c) => plierNom(nomCourant(c.officiel)) === plierNom(nomPresident));
-  if (!president) erreurs.push(`présidence de l'Assemblée introuvable dans la liste (« ${nomPresident ?? 'aucun nom lu'} »)`);
+  if (lignes.length > SIEGES || lignes.length < SIEGES - 2) erreurs.push(`${lignes.length} lignes lues, ${SIEGES} sièges attendus`);
+  for (const cle of ['name', 'riding']) {
+    if (lignes.some((l) => !l[cle])) erreurs.push(`une ligne sans « ${cle} »`);
+    if (new Set(lignes.map((l) => l[cle])).size !== lignes.length) erreurs.push(`« ${cle} » en double`);
+  }
+  const inconnus = [...new Set(lignes.map((l) => l.parti).filter((p) => !PARTIS[p]))];
+  if (inconnus.length) erreurs.push(`parti inconnu : ${inconnus.join(', ')} (à ajouter dans yt-commun.js)`);
+
+  // La présidence : la rangée « Speaker » de l'encadré de la page de l'Assemblée.
+  const rang = $p('table.infobox tr').filter((_, tr) => /^\s*Speaker\s*$/.test($p(tr).find('th').first().text())).first();
+  const nomPresidence = texte(rang.find('td a').first().html());
+  const presidence = lignes.find((l) => plierNom(l.name) === plierNom(nomPresidence));
+  if (!presidence) erreurs.push(`présidence introuvable dans la liste (« ${nomPresidence || 'aucun nom lu'} »)`);
 
   if (erreurs.length) {
-    console.error(`deputes.js : rien n'est écrit —`);
+    console.error('deputes.js : rien n\'est écrit —');
     for (const e of erreurs) console.error(`  ✗ ${e}`);
     process.exitCode = 1;
     return;
   }
 
-  const deputes = en.map((c) => {
-    const p = PARTIS[c.parti];
-    const f = fr.get(c.id);
-    return {
-      name: nomCourant(c.officiel),
-      officiel: c.officiel,
-      riding: f.riding || c.riding,
-      ridingEn: c.riding,
-      region: null,
-      party: p.code,
-      partyFull: p.fr,
-      partyFullEn: p.en,
-      assnatId: c.id,
-      ...(c === president ? { role: 'speaker' } : {}),
-      fiche: c.fiche,
-      ficheFr: f.fiche,
-      photo: c.photo,
-    };
-  }).sort((a, b) => a.officiel.localeCompare(b.officiel, 'fr'));
+  const avant = existsSync(OUT_PATH) ? JSON.parse(readFileSync(OUT_PATH, 'utf-8')) : {};
+  const ids = avant.identifiants || {};
+  let prochain = Math.max(0, ...Object.values(ids)) + 1;
+  const deputes = lignes
+    .map((l) => ({ ...l, officiel: nomOfficiel(l.name) }))
+    .sort((a, b) => a.officiel.localeCompare(b.officiel, 'fr'))
+    .map((l) => {
+      const p = PARTIS[l.parti];
+      const cle = plierNom(l.name);
+      ids[cle] ??= prochain++;
+      return {
+        name: l.name,
+        officiel: l.officiel,
+        riding: l.riding,
+        region: null,
+        party: p.code,
+        partyFull: p.fr,
+        partyFullEn: p.en,
+        assnatId: ids[cle],
+        ...(l === presidence || l.name === presidence.name ? { role: 'speaker' } : {}),
+        chef: l.chef,
+        conseil: l.conseil,
+        fiche: l.wiki,
+      };
+    });
 
+  const lu = new Date().toISOString();
+  const source = HOTE + PAGE;
   writeFileSync(OUT_PATH, JSON.stringify({
-    source: HOTE + PAGE_EN,
-    sourceFr: HOTE + PAGE_FR,
-    scrapedAt: new Date().toISOString(),
-    sieges: en.length,
-    count: deputes.length,
-    deputes,
+    source, licence: 'CC BY-SA 4.0', officielle: false, scrapedAt: lu,
+    legislature: LEGISLATURE, sieges: SIEGES, count: deputes.length, deputes, identifiants: ids,
   }, null, 2) + '\n');
+  const parNom = new Map(lignes.map((l) => [l.name, l]));
+  const table2 = (f) => Object.fromEntries(deputes.map((d) => [d.assnatId, f(parNom.get(d.name))]).filter(([, v]) => v));
+  writeFileSync('data/mandats.json', JSON.stringify({ source, lu, mandats: table2((l) => l.mandats) }, null, 1) + '\n');
+  writeFileSync('data/wikipedia.json', JSON.stringify({ source, lu, liens: table2((l) => l.wiki) }, null, 1) + '\n');
 
-  console.log(`${deputes.length} député·e·s écrit·e·s dans ${OUT_PATH} — ${Object.entries(compte).map(([p, n]) => `${n} ${p}`).join(', ')} (conforme à la page)`);
-  console.log(`  présidence : ${nomCourant(president.officiel)} (${president.riding})`);
+  const compte = {};
+  for (const d of deputes) compte[d.party] = (compte[d.party] || 0) + 1;
+  console.log(`${deputes.length} député·e·s écrit·e·s dans ${OUT_PATH} — ${Object.entries(compte).map(([p, n]) => `${n} ${p}`).join(', ')}`);
+  console.log(`  présidence : ${presidence.name} (${presidence.riding})`);
 }
 
 main().catch((err) => {

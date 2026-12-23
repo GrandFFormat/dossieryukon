@@ -22,7 +22,7 @@
 // sanctionné / à l'étude / sur la glace.
 
 import { existsSync, readFileSync, writeFileSync } from 'node:fs';
-// N.-B. : pas de mémoires de commission (outil des abonné·e·s de DossierQuébec, api/ retiré).
+// pas de mémoires de commission (outil des abonné·e·s de DossierQuébec, api/ retiré).
 
 const IN_PATH = 'data/bills.json';
 const HTML_PATH = 'gabarit.html';   // le MODÈLE, jamais servi : les pages en sont tirées
@@ -80,13 +80,13 @@ function omnibusToHtml(text, en) {
 
 function summaryToHtml(bill) {
   if (bill.omnibus && bill.summary) return omnibusToHtml(bill.summary, false);
-  return bulletsToHtml(bill.summary, '<p><em>Pas encore de résumé en langage clair pour ce projet : le texte officiel, sur legnb.ca, fait foi.</em></p>');   // N.-B.
+  return bulletsToHtml(bill.summary, '<p><em>Pas encore de résumé en langage clair pour ce projet : le texte officiel fait foi.</em></p>');
 }
 
 function main() {
   const data = JSON.parse(readFileSync(IN_PATH, 'utf-8'));
 
-  // « En bref » (19 déc. 2026) : la phrase claire écrite par scrapers/nb-enbref.js. La liste de
+  // « En bref » (19 déc. 2026) : la phrase claire écrite par scrapers/yt-enbref.js. La liste de
   // champs ci-dessous est explicite, donc un champ ajouté à bills.json n’atteindrait jamais la page.
   const enBref = existsSync('data/bills-enbref.json') ? JSON.parse(readFileSync('data/bills-enbref.json', 'utf-8')) : {};
 
@@ -105,7 +105,7 @@ function main() {
     urlEn: b.urlEn || null,
     titleEn: b.titleEn || null,
     noteEn: b.noteEn || null,
-    summaryEn: b.summaryEn ? (b.omnibus ? omnibusToHtml(b.summaryEn, true) : bulletsToHtml(b.summaryEn, null)) : '<p><em>No plain-language summary for this bill yet: the official text, on legnb.ca, is the reference.</em></p>',   // N.-B. : le message existe aussi en anglais
+    summaryEn: b.summaryEn ? (b.omnibus ? omnibusToHtml(b.summaryEn, true) : bulletsToHtml(b.summaryEn, null)) : '<p><em>No plain-language summary for this bill yet: the official text is the reference.</em></p>',   // le message existe aussi en anglais
     lastActivity: b.lastActivity,
     presentedOn: b.presentedOn || null,
     // La législature et la session de dépôt : l'adresse de la page du projet (/projets-de-loi/3-43-3,
@@ -170,14 +170,14 @@ function main() {
     .sort((x, y) => (x.date || '').localeCompare(y.date || '') || (Number(x.num) || 0) - (Number(y.num) || 0));
   const caseVotes = (b, en) => {
     const liste = votesDuProjet(b);
-    // N.-B. : les Journaux ne consignent que « pour » et « contre », jamais d'abstention.
+    // les Journaux ne consignent que « pour » et « contre », jamais d'abstention.
     const titre = en ? 'Who voted for or against' : 'Qui a voté pour ou contre';
     // Sans vote nominal, on explique comment la loi a été adoptée (Martin, 18 oct. 2026 : « que les
     // gens comprennent »). Le mode exact (unanimité ou majorité) est sur la fiche de l'Assemblée.
     // Un projet non sanctionné sans vote nominal n'a pas de case : il n'y a rien à expliquer.
     if (!liste.length) return b.status !== 'sanctionne' ? '' : `<details class="bill-votes"><summary>${titre}</summary><p class="bill-votes-note">${en
-      ? '<b>No list of names exists for this law.</b> It was passed by voice: members answer from their seats, and only the outcome is written in the Assembly’s Journal. No one is counted.'
-      : '<b>Il n’existe pas de liste de noms pour cette loi.</b> Elle a été adoptée de vive voix : les député·e·s répondent de leur place, et seule l’issue est consignée au Journal de l’Assemblée. Personne n’est compté.'}</p><p class="bill-votes-note">${en
+      ? '<b>This site has no list of names for this law.</b> The Assembly’s website refuses automated reading, so the votes could not be collected.'
+      : '<b>Ce site n’a pas de liste de noms pour cette loi.</b> Le site de l’Assemblée refuse la lecture automatique : les votes n’ont pas pu être relevés.'}</p><p class="bill-votes-note">${en
       ? 'A list of names exists only for a <b>recorded division</b>: each member is then counted for or against, and their name is written in the Journal.'
       : 'Une liste nom par nom existe seulement lors d’un <b>vote par appel nominal</b> : chaque député·e est alors compté·e pour ou contre, et son nom est inscrit au Journal.'} <a href="${echapper(en ? (b.urlEn || b.url) : b.url)}" target="_blank" rel="noopener">${en ? 'The bill on the Assembly’s website' : 'Le projet sur le site de l’Assemblée'}</a>.</p></details>`;
     const objet = encodeURIComponent((en ? 'Bill ' : 'Projet de loi n° ') + b.num + ' — ' + (en ? (b.titleEn || b.title) : b.title));
@@ -191,12 +191,12 @@ function main() {
       const seg = (g) => (total ? (t[g] / total * 100).toFixed(1) : 0);
       const adopte = t.pour > t.contre;
       const etape = v.stage || (en ? 'Recorded division' : 'Vote nominal');
-      return `<div class="vote-card bill-vote-card"><div class="vc-head"><span class="result-badge ${adopte ? 'adopte' : 'rejete'}">${adopte ? (en ? 'Passed' : 'Adopté') : (en ? 'Rejected' : 'Rejeté')}</span><div class="vc-head-main"><h3>${echapper(etape)}</h3><div class="vc-meta">${echapper(v.date)} · ${en ? 'Recorded division' : 'Vote nominal'}</div></div><div class="vc-counts"><span class="vcc pour"><b>${t.pour}</b> ${en ? 'yea' : 'pour'}</span><span class="vcc contre"><b>${t.contre}</b> ${en ? 'nay' : 'contre'}</span></div></div><div class="bar"><div class="seg pour" style="width:${seg('pour')}%"></div><div class="seg contre" style="width:${seg('contre')}%"></div><div class="seg abst" style="width:${seg('abstentions')}%"></div></div><div class="vc-detail open" data-vote="${v.session}-${v.num}" data-leg="${v.legislature}"><div class="vc-pgrid"></div><div class="vc-ncols"></div><div class="vc-foot"><span class="vc-foot-note">${en ? 'Not on the list is not a « no » vote — mission, illness, scheduling.' : 'Ne pas figurer sur la liste n’est pas un vote « non » — mission, maladie, horaire.'}</span><a class="bill-more" href="${echapper(v.url)}" target="_blank" rel="noopener">${en ? 'The Journal → legnb.ca' : 'Le Journal → legnb.ca'}</a></div></div></div>`;
+      return `<div class="vote-card bill-vote-card"><div class="vc-head"><span class="result-badge ${adopte ? 'adopte' : 'rejete'}">${adopte ? (en ? 'Passed' : 'Adopté') : (en ? 'Rejected' : 'Rejeté')}</span><div class="vc-head-main"><h3>${echapper(etape)}</h3><div class="vc-meta">${echapper(v.date)} · ${en ? 'Recorded division' : 'Vote nominal'}</div></div><div class="vc-counts"><span class="vcc pour"><b>${t.pour}</b> ${en ? 'yea' : 'pour'}</span><span class="vcc contre"><b>${t.contre}</b> ${en ? 'nay' : 'contre'}</span></div></div><div class="bar"><div class="seg pour" style="width:${seg('pour')}%"></div><div class="seg contre" style="width:${seg('contre')}%"></div><div class="seg abst" style="width:${seg('abstentions')}%"></div></div><div class="vc-detail open" data-vote="${v.session}-${v.num}" data-leg="${v.legislature}"><div class="vc-pgrid"></div><div class="vc-ncols"></div><div class="vc-foot"><span class="vc-foot-note">${en ? 'Not on the list is not a « no » vote — mission, illness, scheduling.' : 'Ne pas figurer sur la liste n’est pas un vote « non » — mission, maladie, horaire.'}</span><a class="bill-more" href="${echapper(v.url)}" target="_blank" rel="noopener">${en ? 'Official source →' : 'Source officielle →'}</a></div></div></div>`;
     };
     const n = liste.length;
     // Le décompte du dernier vote dans le titre de la case, « pour / contre / abst. » dans l'ordre du titre (Martin, 30 oct. 2026 : « les gens sont pas
     // obligés de cliquer pour rien »). Avec plusieurs votes, l'étape du dernier suit entre parenthèses.
-    const decompte = (v) => `${v.pour.length} / ${v.contre.length}`;   // N.-B. : pas d'abstention consignée
+    const decompte = (v) => `${v.pour.length} / ${v.contre.length}`;   // pas d'abstention consignée
     return `<details class="bill-votes" data-objet="${objet}"><summary>${titre}${en ? ': ' : ' : '}${decompte(liste[n - 1])}${n > 1 ? ` (${liste[n - 1].stage ? liste[n - 1].stage + ' · ' : ''}${n} ${en ? 'recorded votes' : 'votes nominaux'})` : ''}</summary><p class="bill-votes-note">${en
       ? 'Every recorded division on this bill, oldest first, as written in the Assembly’s Journal. A name in grey: this person no longer sits in the Assembly.'
       : 'Chaque vote nom par nom sur ce projet, du plus ancien au plus récent, tel que consigné au Journal de l’Assemblée. Un nom en gris : cette personne ne siège plus à l’Assemblée.'}</p>${liste.map(carte).join('')}</details>`;
@@ -231,7 +231,7 @@ function main() {
       const verbe = x.resultat === 'adopte' ? (en ? 'studied this bill and agreed to it' : 'a étudié ce projet et l’a accepté')
         : x.resultat === 'amende' ? (en ? 'studied this bill and agreed to it with amendments' : 'a étudié ce projet et l’a accepté avec des amendements')
         : (en ? 'studied this bill' : 'a étudié ce projet');
-      return `<p class="bill-comite"><b>${en ? 'In committee' : 'En comité'}</b> : ${en ? 'the' : 'le'} ${nom} ${verbe}${quand}. <a href="${echapper(url.startsWith('http') ? url : 'https://www.legnb.ca' + encodeURI(url))}" target="_blank" rel="noopener">${en ? 'The committee’s report (PDF, legnb.ca)' : 'Le rapport du comité (PDF, legnb.ca)'}</a></p>`;
+      return `<p class="bill-comite"><b>${en ? 'In committee' : 'En comité'}</b> : ${en ? 'the' : 'le'} ${nom} ${verbe}${quand}. <a href="${echapper(url)}" target="_blank" rel="noopener">${en ? 'The committee’s report (PDF)' : 'Le rapport du comité (PDF)'}</a></p>`;
     }).join('');
   };
   for (const b of bills) {
@@ -256,7 +256,7 @@ function main() {
     throw new Error(`Marqueurs BILLS_DATA_START/END introuvables dans ${HTML_PATH}`);
   }
 
-  const block = `${START_MARKER} — généré automatiquement par scrapers/build-frontend-data.js à partir de\n   data/bills.json (voir scrapers/bills.js et scrapers/nb-resumes.js). Ne pas éditer\n   ce bloc à la main : relancer \`node scrapers/build-frontend-data.js\` à la place.\n   Les résumés ne sont PAS ici : ils vivent dans data/bills-resumes-{fr,en}.json et se chargent\n   au premier dépliement de carte ou à la première recherche.\n   Généré le ${new Date().toISOString()} */\nconst bills = ${JSON.stringify(allege, null, 2)};\n`;
+  const block = `${START_MARKER} — généré automatiquement par scrapers/build-frontend-data.js à partir de\n   data/bills.json (voir scrapers/bills.js et scrapers/yt-resumes.js). Ne pas éditer\n   ce bloc à la main : relancer \`node scrapers/build-frontend-data.js\` à la place.\n   Les résumés ne sont PAS ici : ils vivent dans data/bills-resumes-{fr,en}.json et se chargent\n   au premier dépliement de carte ou à la première recherche.\n   Généré le ${new Date().toISOString()} */\nconst bills = ${JSON.stringify(allege, null, 2)};\n`;
 
   const updated = html.slice(0, startIdx) + block + html.slice(endIdx);
   writeFileSync(HTML_PATH, updated);

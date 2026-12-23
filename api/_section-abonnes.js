@@ -1,5 +1,5 @@
 // LA SECTION « POUR LES ABONNÉ·E·S » de l'infolettre mensuelle sur l'Assemblée législative du
-// Nouveau-Brunswick (21 oct. 2026 à DossierQuébec, portée ici le 18 déc. 2026).
+// Yukon (21 oct. 2026 à DossierQuébec, portée ici le 18 déc. 2026).
 // Le « _ » : Vercel n'en fait pas une route. Aucune nouvelle fonction, aucune tâche planifiée.
 //
 // Trois blocs, calculés pour le mois couvert par le numéro, tous tirés des données officielles déjà
@@ -23,7 +23,7 @@ const MOIS = ['janvier', 'février', 'mars', 'avril', 'mai', 'juin', 'juillet', 
 const nomMois = (aaaamm) => { const [a, m] = aaaamm.split('-').map(Number); return `${MOIS[m - 1]} ${a}`; };
 const e = (s) => String(s ?? '').replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;').replace(/"/g, '&quot;');
 
-const SITE = 'https://dossiernbrunswick.ca';
+const SITE = 'https://dossieryukon.ca';
 // L'abonnement ne se vend que sur DossierQuébec : un seul compte, un seul prix, reconnu sur les 8
 // sites. Ici /abonnement est redirigé vers l'accueil, alors le bouton de l'aperçu doit sortir du
 // site, sinon il mène nulle part.
@@ -33,7 +33,7 @@ const ENCRE = '#16191D';
 const GRIS = '#5B6470';
 const OR = '#F5B301';
 
-// Les étapes qui valent une adoption, de la plus forte à la plus faible. Au Nouveau-Brunswick,
+// Les étapes qui valent une adoption, de la plus forte à la plus faible. Au Yukon,
 // la troisième lecture adopte le projet de loi et la deuxième adopte son principe : les mots
 // « Adoption » et « Adoption du principe » de DossierQuébec ne paraissent jamais dans
 // data/votes.json d'ici, alors la liste du Québec ne trouvait aucun vote et le bloc le plus riche
@@ -107,12 +107,12 @@ export function calculerSection(mois, { consultations, votes }) {
   // Brunswick : le scraper range alors un bout de la phrase anglaise du journal, souvent coupé en
   // plein mot (« opment of a mineral strategy »). 29 des 35 votes lus sont dans ce cas. Mieux vaut
   // l'étape et la date seules qu'un charabia anglais dans un courriel français.
-// Le « n° » est optionnel dans le nettoyage du préfixe : le Nouveau-Brunswick écrit « Projet de
+// Le « n° » est optionnel dans le nettoyage du préfixe : le Yukon écrit « Projet de
 // loi 15, » là où le Québec écrit « Projet de loi n° 15, ». Sans cela le titre se répétait.
   const fiche = (v) => ({ num: v.num, date: v.date, stage: v.stage, billNum: v.billNum ?? null, sujet: v.billNum ? String(v.subject || v.title || '').replace(/^Projet de loi (n° ?)?\d+,\s*/, '') : '', url: v.url, ...tot(v) });
 
   // Une lecture ou une adoption PEUT ÊTRE BATTUE : 16 deuxièmes lectures rejetées en Alberta, une au
-  // Nouveau-Brunswick. Comme le tri ci-dessous prend d'abord le vote qui a le plus de « contre », un
+  // Yukon. Comme le tri ci-dessous prend d'abord le vote qui a le plus de « contre », un
   // projet battu gagnait à tout coup et le courriel l'annonçait sous le titre « L'adoption à
   // retenir ». Deux gardes, parce que les dépôts ne portent pas les mêmes champs : le « resultat »
   // quand il existe (l'Alberta), le décompte partout ailleurs. Ici on exige une adoption POSITIVE,
@@ -179,7 +179,7 @@ function entete(mois) {
     <td style="${POLICE};font-size:21px;font-weight:800;color:${ENCRE};padding:0 10px 0 0">Pour les abonné·e·s</td>
     <td style="${POLICE};font-size:12px;font-weight:700;color:${ENCRE};background:${OR};border-radius:999px;padding:3px 10px;white-space:nowrap">Abonné·e</td>
   </tr></table></td></tr>
-  ${phrase(`<span style="color:${GRIS}">Ce que ${e(nomMois(mois))} a apporté à l'Assemblée législative, en chiffres et en liens. Source : Assemblée législative du Nouveau-Brunswick.</span>`)}`;
+  ${phrase(`<span style="color:${GRIS}">Ce que ${e(nomMois(mois))} a apporté à l'Assemblée législative, en chiffres et en liens. Source : Assemblée législative du Yukon.</span>`)}`;
 }
 // Un tableau autonome (pas une rangée) : il se glisse aussi bien dans une cellule que dans un div.
 const enveloppe = (contenu) => `<table role="presentation" cellpadding="0" cellspacing="0" border="0" width="100%" style="max-width:660px;margin:8px 0 18px;text-align:left">${contenu}</table>`;

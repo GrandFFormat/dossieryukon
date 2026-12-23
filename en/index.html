@@ -1,20 +1,5 @@
 <!DOCTYPE html><html lang="en"><head>
-<!-- Consentement (Loi 25) : par défaut, Google Analytics n'a PAS le droit de déposer de témoins.
-     La bannière (commun/consentement.js) passe analytics_storage à « granted » après « Accepter ». -->
-<script>
-  window.dataLayer = window.dataLayer || [];
-  function gtag(){dataLayer.push(arguments);}
-  gtag('consent', 'default', { analytics_storage: (function(){ try { return localStorage.getItem('dq:temoins') === 'oui' ? 'granted' : 'denied'; } catch (e) { return 'denied'; } })(), ad_storage: 'denied', ad_user_data: 'denied', ad_personalization: 'denied' });
-</script>
-<!-- Google tag (gtag.js) -->
-<script async="" src="https://www.googletagmanager.com/gtag/js?id=G-6CZX26581K"></script>
-<script>
-  window.dataLayer = window.dataLayer || [];
-  function gtag(){dataLayer.push(arguments);}
-  gtag('js', new Date());
-  gtag('config', 'G-6CZX26581K', { content_group: 'Assemblée' });
-</script>
-<script src="/commun/consentement.js" defer=""></script>
+<!-- Aucun outil de mesure tiers : le site ne dépose aucun témoin publicitaire ni statistique. -->
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <script>
@@ -42,44 +27,44 @@
   }catch(e){}
 })();
 </script>
-<title>New Brunswick’s Legislative Assembly in plain language — DossierNBrunswick</title>
-<meta name="description" content="Follow New Brunswick’s Legislative Assembly in plain language: bills and their stages, how each MLA voted on recorded divisions, and the Executive Council.">
-<link rel="canonical" href="https://dossiernbrunswick.ca/en/">
-<link rel="alternate" hreflang="fr-CA" href="https://dossiernbrunswick.ca/">
-<link rel="alternate" hreflang="en-CA" href="https://dossiernbrunswick.ca/en/">
-<link rel="alternate" hreflang="x-default" href="https://dossiernbrunswick.ca/">
+<title>Yukon’s Legislative Assembly in plain language — DossierYukon</title>
+<meta name="description" content="Who sits in Yukon’s Legislative Assembly: the 21 MLAs, the Executive Council and the vocabulary of parliament, explained in plain language.">
+<link rel="canonical" href="https://dossieryukon.ca/en/">
+<link rel="alternate" hreflang="fr-CA" href="https://dossieryukon.ca/">
+<link rel="alternate" hreflang="en-CA" href="https://dossieryukon.ca/en/">
+<link rel="alternate" hreflang="x-default" href="https://dossieryukon.ca/">
 
 
 
 <!-- Plus de <link rel="alternate"> vers /feed.xml : le flux RSS est réservé aux abonné·e·s depuis le
      21 oct. 2026 (api/feed.js), chacun avec son adresse personnelle dans Mon dossier. -->
 <meta name="robots" content="index, follow">
-<meta name="theme-color" content="#0E4FC1">
+<meta name="theme-color" content="#00693E">
 
 <!-- Open Graph (aperçu au partage : Facebook, LinkedIn, iMessage…) -->
 <meta property="og:type" content="website">
-<meta property="og:site_name" content="DossierNBrunswick">
+<meta property="og:site_name" content="DossierYukon">
 <meta property="og:locale" content="en_CA">
 <meta property="og:locale:alternate" content="fr_CA">
-<meta property="og:title" content="New Brunswick’s Legislative Assembly in plain language — DossierNBrunswick">
-<meta property="og:description" content="Follow New Brunswick’s Legislative Assembly in plain language: bills and their stages, how each MLA voted on recorded divisions, and the Executive Council.">
-<meta property="og:url" content="https://dossiernbrunswick.ca/en/">
-<meta property="og:image" content="https://dossiernbrunswick.ca/dossiernbrunswick-partage.png">
+<meta property="og:title" content="Yukon’s Legislative Assembly in plain language — DossierYukon">
+<meta property="og:description" content="Who sits in Yukon’s Legislative Assembly: the 21 MLAs, the Executive Council and the vocabulary of parliament, explained in plain language.">
+<meta property="og:url" content="https://dossieryukon.ca/en/">
+<meta property="og:image" content="https://dossieryukon.ca/dossieryukon-partage.png">
 <meta property="og:image:width" content="1200">
 <meta property="og:image:height" content="630">
-<meta property="og:image:alt" content="DossierNBrunswick — veille citoyenne de l'Assemblée législative du Nouveau-Brunswick">
+<meta property="og:image:alt" content="DossierYukon — veille citoyenne de l'Assemblée législative du Yukon">
 
 <!-- Twitter Card -->
 <meta name="twitter:card" content="summary_large_image">
-<meta name="twitter:title" content="New Brunswick’s Legislative Assembly in plain language — DossierNBrunswick">
-<meta name="twitter:description" content="Follow New Brunswick’s Legislative Assembly in plain language: bills and their stages, how each MLA voted on recorded divisions, and the Executive Council.">
-<meta name="twitter:image" content="https://dossiernbrunswick.ca/dossiernbrunswick-partage.png">
+<meta name="twitter:title" content="Yukon’s Legislative Assembly in plain language — DossierYukon">
+<meta name="twitter:description" content="Who sits in Yukon’s Legislative Assembly: the 21 MLAs, the Executive Council and the vocabulary of parliament, explained in plain language.">
+<meta name="twitter:image" content="https://dossieryukon.ca/dossieryukon-partage.png">
 
-<link rel="icon" type="image/svg+xml" href="/commun/nb.svg">
+<link rel="icon" type="image/svg+xml" href="/commun/yt.svg">
 <link rel="icon" href="/favicon.ico" sizes="48x48">
-<link rel="icon" type="image/png" sizes="48x48" href="/commun/nb-48.png">
-<link rel="icon" type="image/png" sizes="512x512" href="/commun/nb-512.png">
-<link rel="apple-touch-icon" href="/commun/nb-512.png">
+<link rel="icon" type="image/png" sizes="48x48" href="/commun/yt-48.png">
+<link rel="icon" type="image/png" sizes="512x512" href="/commun/yt-512.png">
+<link rel="apple-touch-icon" href="/commun/yt-512.png">
 
 <!-- Données structurées (aide Google à comprendre le site) -->
 <script type="application/ld+json">
@@ -88,37 +73,37 @@
   "@graph": [
     {
       "@type": "WebSite",
-      "@id": "https://dossiernbrunswick.ca/#site",
-      "name": "DossierNBrunswick",
-      "url": "https://dossiernbrunswick.ca/en/",
-      "description": "Follow New Brunswick’s Legislative Assembly in plain language: bills and their stages, how each MLA voted on recorded divisions, and the Executive Council.",
+      "@id": "https://dossieryukon.ca/#site",
+      "name": "DossierYukon",
+      "url": "https://dossieryukon.ca/en/",
+      "description": "Who sits in Yukon’s Legislative Assembly: the 21 MLAs, the Executive Council and the vocabulary of parliament, explained in plain language.",
       "inLanguage": "en-CA",
       "publisher": {
-        "@id": "https://dossiernbrunswick.ca/#organisation"
+        "@id": "https://dossieryukon.ca/#organisation"
       }
     },
     {
       "@type": "Organization",
-      "@id": "https://dossiernbrunswick.ca/#organisation",
-      "name": "DossierNBrunswick",
-      "url": "https://dossiernbrunswick.ca/en/",
+      "@id": "https://dossieryukon.ca/#organisation",
+      "name": "DossierYukon",
+      "url": "https://dossieryukon.ca/en/",
       "logo": {
         "@type": "ImageObject",
-        "url": "https://dossiernbrunswick.ca/commun/nb-512.png",
+        "url": "https://dossieryukon.ca/commun/yt-512.png",
         "width": 512,
         "height": 512
       },
       "sameAs": [
-        "https://github.com/GrandFFormat/dossiernbrunswick"
+        "https://github.com/GrandFFormat/dossieryukon"
       ]
     }
   ]
 }
 </script>
 <link rel="stylesheet" href="/commun/dq.css">
-<!-- Le design du Nouveau-Brunswick, posé par-dessus dq.css. Il apporte ses polices (Barlow,
+<!-- Le design du Yukon, posé par-dessus dq.css. Il apporte ses polices (Barlow,
      servies par le site, commun/polices/) : plus rien n'est chargé chez Google Fonts. -->
-<link rel="stylesheet" href="/commun/nb.css">
+<link rel="stylesheet" href="/commun/yt.css">
 </head>
 <body data-page="apercu" data-donnees="newsItems,petitions,apercuBills,deputesRaw,stats" class="lang-en">
 <a class="saut-contenu" href="#contenu" data-i18n="saut.contenu">Skip to content</a>
@@ -127,8 +112,8 @@
      données par renderTicker() (appelé une fois les datasets chargés). -->
 <div class="ticker" aria-hidden="true">
   <div class="ticker-track">
-    <span class="ticker-text" id="tickerA">● DossierNBrunswick — site citoyen indépendant · vraies données publiques&nbsp;&nbsp;&nbsp;</span>
-    <span class="ticker-text" id="tickerB">● DossierNBrunswick — site citoyen indépendant · vraies données publiques&nbsp;&nbsp;&nbsp;</span>
+    <span class="ticker-text" id="tickerA">● DossierYukon — site citoyen indépendant · non officiel&nbsp;&nbsp;&nbsp;</span>
+    <span class="ticker-text" id="tickerB">● DossierYukon — site citoyen indépendant · non officiel&nbsp;&nbsp;&nbsp;</span>
   </div>
 </div>
 
@@ -143,7 +128,7 @@
            (Pas de balise écrite en toutes lettres dans ce commentaire : elle
            fausserait les outils qui comptent les titres à l'expression
            régulière.) -->
-      <div class="brand-title">Dossier<span class="brand-blue">NBrunswick</span></div>
+      <div class="brand-title">Dossier<span class="brand-blue">Yukon</span></div>
       <p>Qui siège, qui légifère, qui vote quoi</p>
     </div>
     <!-- Feuille d'érable : passerelle vers le site fédéral DossierCanada.
@@ -163,8 +148,7 @@
         <span data-i18n="nav.villes">Cities</span>
       </summary>
       <ul>
-        <!-- Les volets de ville (N.-B.) : Fredericton depuis le 19 nov. 2026. Barre oblique finale obligatoire. -->
-        <li><a href="/fredericton/?lang=en">Fredericton</a></li>
+        <!-- Aucun volet de ville au Yukon pour l'instant. -->
         <li class="villes-rtv"><a id="lienRtv" href="/en/represente-ta-ville">+ <span data-i18n="nav.rtv">Represent your city</span></a></li>
       </ul>
     </details>
@@ -188,11 +172,8 @@
     <a href="/en/projets-de-loi" data-view="projets"><span class="n">03</span><span data-i18n="nav.projets">Bills</span></a>
     <!-- Votes a quitté la barre le 30 oct. 2026 : les votes vivent dans les cartes des projets de
          loi, et /votes reste lié du pied de page et de la page des projets. -->
-    <!-- N.-B. : l'onglet Archives, comme chez DQ (Martin, 9 nov. 2026), même avant la première
-         législature terminée. Toujours pas de page Promesses : aucune promesse du N.-B. -->
-    <a href="/en/nouvelles-lois" data-view="nouvelles-lois"><span class="n">04</span><span data-i18n="nav.nouvelleslois">Law +</span></a>
-    <a href="/en/archives" data-view="archives"><span class="n">05</span><span data-i18n="nav.archives">Archives</span></a>
-    <a href="/en/lexique" data-view="lexique"><span class="n">06</span><span data-i18n="nav.lexique">Glossary</span></a>
+    <!-- Loi + et Archives n'apparaissent que s'il y a quelque chose dedans (SI, scripts/build-section-pages.js). -->
+    <a href="/en/lexique" data-view="lexique"><span class="n">04</span><span data-i18n="nav.lexique">Glossary</span></a>
     <a href="/mon-dossier?lang=en" data-view="mondossier" class="nav-mondossier"><span class="n">★</span><span data-i18n="nav.mondossier">My file</span></a>
     <!-- Le menu des villes a quitté la barre d'onglets le 9 novembre 2026 : il est redevenu la
          pastille à côté du nom du site, comme chez DossierQuébec. Voir .brand plus haut. -->
@@ -266,38 +247,39 @@ function goToFederal(evt){
     <!-- Hero poster brutaliste : la devise du site devient l'affiche.
          (La ligne du header .brand-text p est masquée en échange.) -->
     <div class="hero-poster">
-      <!-- N.-B. : la législature et la session en cours, posées par poserSessionAffiche(). -->
+      <!-- la législature et la session en cours, posées par poserSessionAffiche(). -->
       <p class="hero-session" id="heroSession" hidden=""></p>
       <h1 class="hero-h1">
-        <span class="hero-sujet" data-i18n="sujet.apercu">New Brunswick's Legislative Assembly in plain language</span>
+        <span class="hero-sujet" data-i18n="sujet.apercu">Yukon's Legislative Assembly in plain language</span>
         <span data-i18n="hero.l1">Who sits,</span>
         <span class="hero-outline" data-i18n="hero.l2">who legislates,</span>
         <span class="hero-blue" data-i18n="hero.l3">who votes what.</span>
       </h1>
       <div class="hero-row">
         <div class="hero-manifesto">
-          <p data-i18n="hero.manifesto">New Brunswick's Legislative Assembly, reorganized <b>by person</b> and translated into <b>plain language</b> — <b>no judgment, no verdict</b>. Independent citizen site, real public data.</p>
+          <p data-i18n="hero.manifesto">Yukon's Legislative Assembly, reorganized <b>by person</b> and explained in <b>plain language</b>, with <b>no judgment and no verdict</b>. Independent, unofficial citizen site.</p>
         </div>
-        <a class="hero-cta" href="/en/projets-de-loi" data-i18n="hero.cta">Explore →</a>
-        <a class="hero-cta hero-cta-ligne" href="/en/ministres" data-i18n="hero.cta2">The members</a>
+        <a class="hero-cta" href="/en/ministres" data-i18n="hero.cta2">The members</a>
+        <a class="hero-cta hero-cta-ligne" href="/en/lexique" data-i18n="hero.cta3">The glossary →</a>
       </div>
     </div>
 
+    <div class="info-box" id="avisIncomplet" role="note" data-i18n="apercu.incomplet"><b>This site is incomplete for now.</b> The Legislative Assembly's website refuses automated reading. Bills and votes could not be collected, so they are missing here. Names and roles come from Wikipedia, an unofficial source.</div>
+
     <!-- Bande de stats (vraies données — mêmes ids qu'avant, peuplés par le JS) -->
     <div class="stat-band bleed">
-      <div class="stat-cell"><b id="statMinistres">19</b><span data-i18n="stat.ministres">Ministers</span></div>
-      <div class="stat-cell"><b id="statProjets">108</b><span data-i18n="stat.projets">Bills</span></div>
-      <div class="stat-cell"><b id="statVotes">39</b><span data-i18n="stat.votes">Votes recorded</span></div>
+      <div class="stat-cell"><b id="statMinistres">9</b><span data-i18n="stat.ministres">Ministers</span></div>
+      <div class="stat-cell"><b id="statDeputes">21</b><span data-i18n="stat.deputes">Members of the Assembly</span></div>
     </div>
 
-    <!-- N.-B. (maquette, Martin, 7 nov. 2026) : l'état de l'Assemblée, sous l'affiche. renderTicker()
+    <!-- (maquette, Martin, 7 nov. 2026) : l'état de l'Assemblée, sous l'affiche. renderTicker()
          lit .calendar-box .status : la classe reste. -->
     <div class="calendar-box nb-etat">
-      <div class="status" data-i18n="cal.status">● Legislative Assembly of New Brunswick</div>
+      <div class="status" data-i18n="cal.status">● Legislative Assembly of Yukon</div>
     </div>
 
-    <!-- Les projets signalés (le palmarès « challengés » de DQ, renderChallenged), avec ce qu'il faut
-         savoir au N.-B. : pas de pétition en ligne, et les chemins qui ont une valeur officielle. -->
+    <!-- Les projets signalés (le palmarès « challengés » de DQ, renderChallenged), selon les
+         visites (mesure maison). -->
     <div class="nb-signales" id="band-challenged" hidden="">
     <div class="section-head" id="sec-challenged">
       <div>
@@ -312,7 +294,7 @@ function goToFederal(evt){
     </div>
 
 
-    <!-- N.-B. (Martin, 7 nov. 2026, d'après la maquette) : les projets récents sur la moitié gauche,
+    <!-- (Martin, 7 nov. 2026, d'après la maquette) : les projets récents sur la moitié gauche,
          sans la colonne de droite de leur carte, et deux boîtes à droite : le compte gratuit (la bande
          « Compte gratuit » de DQ, mêmes identifiants, remplie par renderPromoCompte) et la commandite
          d'une ville. -->
@@ -320,102 +302,47 @@ function goToFederal(evt){
     <div class="nb-recents-projets">
     <div class="section-head" id="sec-projets-recents">
       <div>
-        <h2 data-i18n="h.billsrecent">Recently active bills</h2>
+<h2 data-i18n="nav.projets">Bills</h2>
       </div>
-      <a class="nb-voir-tout" href="/en/projets-de-loi" data-i18n="apercu.voirtout">See all →</a>
     </div>
-    <div class="nb-recents-sub" data-i18n="apercu.recent.sub">Click a bill to read its plain-language summary, its stage and the votes.</div>
     <div id="body-projets-recents">
     <div id="apercuBills"></div>
     <div class="prerendu" data-prerendu="apercuBills">
-      <ul aria-label="Recently active bills">
-        <li><span class="sur-titre-officiel"><b><a href="/en/projets-de-loi/19-61-3">Bill 19</a></b> — Supplementary Appropriations Act 2026-2027 (1)</span> <span class="enbref-tag">In short · </span>The government would release an extra $285,000,000 for 2026-2027, mostly for Social Development and Health, to cover unbudgeted expenses. <span class="pr-meta">· Received Royal Assent on 2026-12-11</span></li>
-        <li><span class="sur-titre-officiel"><b><a href="/en/projets-de-loi/18-61-3">Bill 18</a></b> — An Act to Amend the Political Process Financing Act</span> <span class="enbref-tag">In short · </span>Only individuals living in New Brunswick could make political contributions and the annual donation limit would rise from $3,000 to $3,500 in 2027, then to $4,000 in 2030. <span class="pr-meta">· Received Royal Assent on 2026-12-11</span></li>
-        <li><span class="sur-titre-officiel"><b><a href="/en/projets-de-loi/17-61-3">Bill 17</a></b> — An Act Respecting the Judicature Act and the Probate Court Act</span> <span class="enbref-tag">In short · </span>Deputy registrars and court clerks would now be appointed under the Civil Service Act instead of by the Lieutenant-Governor in Council. <span class="pr-meta">· Received Royal Assent on 2026-12-11</span></li>
-        <li><span class="sur-titre-officiel"><b><a href="/en/projets-de-loi/15-61-3">Bill 15</a></b> — An Act to Amend the Electricity Act</span> <span class="enbref-tag">In short · </span>Electricity distributors would need approval before signing a contract with a data centre, with no cost increase for current customers. <span class="pr-meta">· Received Royal Assent on 2026-12-11</span></li>
-      </ul>
-      <p class="pr-note">Official source: <a href="https://www.legnb.ca/" rel="noopener">legnb.ca</a>.</p>
+      <p class="no-results">No bills here yet. The Legislative Assembly’s website refuses automated reading, so nothing could be collected. Bills can be read on <a href="https://yukonassembly.ca/" rel="noopener">yukonassembly.ca</a>.</p>
     </div>
     </div>
-    <p class="nb-recents-source" data-i18n="apercu.source">Official source: <a href="https://www.legnb.ca/en" target="_blank" rel="noopener">legnb.ca</a></p>
     </div>
 
     <aside class="nb-recents-cote">
-    <div class="nb-boite promo-alertes promo-accueil" id="band-alertes-accueil" role="region" aria-labelledby="promoAccueilTitre">
-      <p class="promo-sur" data-i18n="promo.sur">Free account</p>
-      <h2 id="promoAccueilTitre" data-i18n="promo.h">Follow the bills that matter to you</h2>
-      <p class="promo-texte" data-i18n="promo.p">No password: a link arrives by email. Up to 3 bills followed in My file.</p>
-      <div class="promo-compte">
-        <div id="promoCompte">
-          <div class="promo-compte-ligne">
-            <input type="email" id="promoEmail" placeholder="Votre courriel" aria-label="Votre courriel" disabled="">
-            <button class="account-btn" id="promoLienBtn" onclick="handlePromoLink()" disabled="">Recevoir le lien</button>
-          </div>
-          
-        </div>
-        <a class="promo-mes-dossiers" href="/mon-dossier?lang=en" data-i18n="promo.mesdossiers">My file →</a>
-      </div>
-    </div>
-
     <div class="nb-boite nb-commandite" role="region" aria-labelledby="commanditeTitre">
       <p class="promo-sur" data-i18n="commandite.sur">Sponsorship</p>
       <h2 id="commanditeTitre" data-i18n="commandite.h">Sponsor your city</h2>
       <p class="promo-texte" data-i18n="commandite.p">Open the follow-up of your city's council: agendas, votes and resolutions in plain language. A local sponsorship funds a city's coverage.</p>
       <a class="hero-cta lienRtv" href="/en/represente-ta-ville" data-i18n="commandite.cta">Sponsor →</a>
-      <p class="nb-commandite-villes" data-i18n="commandite.villes">Edmundston, Miramichi, Campbellton… still without coverage</p>
+      <p class="nb-commandite-villes" data-i18n="commandite.villes">Whitehorse, Dawson, Watson Lake… still without coverage</p>
     </div>
     </aside>
     </div>
-
-    <!-- Bande blanche : Quoi de neuf + Pétitions côte à côte (maquette) -->
-    <div class="band band-white bleed" id="band-actu">
-    <div class="actu-grid">
-    <div>
-    <!-- Le flux RSS (api/feed-data.xml) reprend exactement ces événements ; il est réservé aux
-         abonné·e·s depuis le 21 oct. 2026 (adresse personnelle dans Mon dossier). -->
-    <div class="section-head" id="sec-quoideneuf"><div><h2 data-i18n="h.quoideneuf">What's new</h2><div class="sub" data-i18n="h.quoideneuf.sub">The latest motions in the Assembly</div><p class="nb-fil" data-i18n="quoideneuf.fil">The last 2 weeks, newest first. Click a motion to see its official source.</p></div></div>
-
-    <div id="body-quoideneuf">
-    <div id="newsList"></div>
-    <div class="prerendu" data-prerendu="newsItems">
-      <ul aria-label="What’s new at the Legislative Assembly">
-        <li><span class="pr-meta">December 11, 2026 —</span> Motion 26 (Opposition), to be debated: an address be presented to Her Honour the Lieutenant-Governor, praying that she cause to be laid upon the table of the House copies of all documents and correspondence, since November 2024, held by or exchanged between the Office of the Premier, the Executive Council Office, and the Department of Health, relating to a) any meetings between the Regional Health Authorities and ophthalmologists b) any requests for meetings made by the Regional Health Authorities or ophthalmologists, or both, to the Department of Health, the Minister of Health, the Executive Council Office, the Premier, or the Premier’s Office</li>
-        <li><span class="pr-meta">December 11, 2026 —</span> Motion 27 (Opposition), to be debated: an address be presented to Her Honour the Lieutenant-Governor, praying that she cause to be laid upon the table of the House copies of all documents, since August 2025, held by or exchanged between the Office of the Premier, the Executive Council Office, and the Department of Natural Resources, relating to the development of the Sisson Mine, including: a. correspondence between any of the above-mentioned entities and the Office of the Honourable Dominic LeBlanc, President of the King’s Privy Council for Canada, Minister of Internal Trade, and Minister responsible for Canada-U.S. Trade, Intergovernmental Affairs and One Canadian Economy; b. correspondence between any of the above-mentioned entities and the Office of the Right Honourable Mark Carney, Prime Minister of Canada; and c. correspondence between any of the above-mentioned entities and the Major Projects Office</li>
-        <li><span class="pr-meta">December 11, 2026 —</span> Motion 28 (Opposition), to be debated: an address be presented to Her Honour the Lieutenant-Governor, praying that she cause to be laid upon the table of the House copies of all documents, including correspondence, memos, and emails, since October 31, 2024, held by or exchanged between the Office of the Premier, the Executive Council Office, the Department of Transportation and Infrastructure, and the Department of Environment and Local Government, relating to the former UPM mill property on Curtis Road, Miramichi, New Brunswick, including documents a) relating to the use, transfer, sale, lease, or disposal of the property, or b) exchanged between any of the above-noted entities and the City of Miramichi, the Government of Canada, or any other party</li>
-        <li><span class="pr-meta">December 11, 2026 —</span> Motion 29 (Opposition), to be debated: the Legislature urge the government to give the New Brunswick Police Commission the power and mandate to research and investigate systemic issues and to make recommendations aimed at preventing police misconduct, improving police forces, and strengthening public trust in police oversight and accountability</li>
-        <li><span class="pr-meta">December 11, 2026 —</span> Motion 30 (Opposition), to be debated: create the position of Chief Medical Examiner, who would be charged with investigating and recording deaths, appointing medical examiners and investigators, and the supervision of medical examiners and investigators in addition to the responsibilities currently assigned to the Chief Coroner under the Coroners Act</li>
-        <li><span class="pr-meta">December 11, 2026 —</span> Motion 31 (Opposition), to be debated: implement a zero-interest loan program to remove upfont financial barriers for solar retrofits BE IT FURTHER RESOLVED that the Legislative Assembly urge the government to expedite the approval of balcony solar systems to expand access to solar energy for all New Brunswickers. Motions for Returns</li>
-        <li><span class="pr-meta">December 11, 2026 —</span> Motion 32 (Opposition), to be debated: an address be presented to Her Honour the Lieutenant-Governor, praying that she cause to be laid upon the table of the House the 2027–2031 forest management plans submitted to the Department of Natural Resources by Crown timber license holders</li>
-        <li><span class="pr-meta">December 10, 2026 —</span> Motion 3 (Opposition), carried as amended: develop the NB Active Families Benefit to provide families in New Brunswick earning less than $80,000 a year with a benefit of $200 per child to cover registration costs for sports, cultural, and recreational activities</li>
-      </ul>
-      <p class="pr-note">Official source: <a href="https://www.legnb.ca/" rel="noopener">legnb.ca</a>.</p>
-    </div>
-    </div>
-    </div>
-
-    <!-- N.-B. (Martin, 7 nov. 2026) : pas de bloc Pétitions ; il n'y a pas de pétition en ligne au N.-B. -->
-    </div><!-- /actu-grid -->
-    </div><!-- /band-actu -->
 
     <!-- Mission : bande BLEUE pleine largeur en pied de page (maquette) -->
     <div class="band band-blue bleed" id="band-mission">
     <div id="introBlock">
       <div class="mission-box" id="sec-mission">
         <div class="mission-eyebrow" data-i18n="mission.eyebrow">Our mission</div>
-        <p class="mission-statement"><span data-i18n="mission.st1">The official site is the most reliable source. This one just makes it </span><span class="hl" data-i18n="mission.st2">easier to follow.</span></p>
+        <p class="mission-statement"><span data-i18n="mission.st1">The official site remains the most reliable source. This one aims to make it </span><span class="hl" data-i18n="mission.st2">easier to follow.</span></p>
         <div class="compare">
           <div class="compare-col">
-            <span class="tag" data-i18n="mission.assnat.tag">What legnb.ca does</span>
+            <span class="tag" data-i18n="mission.assnat.tag">The Assembly's website</span>
             <ul>
-              <li data-i18n="mission.assnat.1">Organizes everything by official document</li>
-              <li data-i18n="mission.assnat.2">The complete, legally authoritative source for everything</li>
-              <li data-i18n="mission.assnat.3">Neutral — never compares or summarizes</li>
+              <li data-i18n="mission.assnat.1">It is the official source</li>
+              <li data-i18n="mission.assnat.2">If it differs from this site, it is the one that counts</li>
+              <li data-i18n="mission.assnat.3">It refuses automated reading, which is why some things are missing here</li>
             </ul>
           </div>
           <div class="compare-col">
             <span class="tag" data-i18n="mission.site.tag">What this site tries to do</span>
             <ul>
-              <li data-i18n="mission.site.1">Organizes everything by person: one profile, all their files</li>
+              <li data-i18n="mission.site.1">Organizes everything by person: one profile per minister</li>
               <li data-i18n="mission.site.2">Translates the jargon into plain language (see the Glossary)</li>
               <li data-i18n="mission.site.3">Lets you follow what affects you, with no judgment or verdict</li>
             </ul>
@@ -440,12 +367,11 @@ function goToFederal(evt){
        le suivi restent gratuits ; l'abonnement vend des outils en plus, aucun municipal. Chaque outil
        porte son état : « Disponible » seulement s'il est réellement livré. La zone #abEtat (s'abonner,
        gérer, annuler) est remplie par renderAbonnement (commun/dq.js) depuis /api/abonnement. -->
-  <!-- N.-B. (Martin, 7 nov. 2026) : vue de l'abonnement retirée pour l'instant (à reprendre de DossierQuébec). -->
+  <!-- (Martin, 7 nov. 2026) : vue de l'abonnement retirée pour l'instant (à reprendre de DossierQuébec). -->
 
   <!-- REPRÉSENTEZ VOTRE VILLE (Martin, 9 novembre 2026). Jusqu'ici la pastille « Villes »
        envoyait vers le formulaire de DossierQuébec, avec une liste de villes québécoises :
-       quelqu'un de Bathurst n'y trouvait rien. DossierNBrunswick a maintenant la sienne, avec les
-       quinze villes de la province et l'état de chacune, relevé le 8 novembre 2026.
+       DossierYukon a maintenant la sienne. Aucune ville du Yukon n'a encore été relevée.
        Les textes vivent en double (.fr-txt / .en-txt) : c'est une page à part, qui ne sert
        qu'ici, et scripts/build-en.js en tire la version anglaise. Le formulaire poste sur
        /api/represente, qui envoie le tout par courriel. -->
@@ -475,7 +401,7 @@ function goToFederal(evt){
        tout ce que les encadrés de méthode disent page par page, réuni. Lien dans le pied de page. -->
   
 
-  <!-- N.-B. (Martin, 23 nov. 2026) : la page des bénévoles, ouverte par l'icône V de l'en-tête. -->
+  <!-- (Martin, 23 nov. 2026) : la page des bénévoles, ouverte par l'icône V de l'en-tête. -->
   
 
   <!-- LA PAGE 404 (Martin, 6 oct. 2026 : « faut une page drôle 404 », puis : avec le jaune et tout
@@ -505,9 +431,6 @@ function goToFederal(evt){
     <a href="/en/" data-i18n="nav.apercu">Overview</a>
     <a href="/en/ministres" data-i18n="nav.ministres">Ministers</a>
     <a href="/en/projets-de-loi" data-i18n="nav.projets">Bills</a>
-    <a href="/en/votes" data-i18n="nav.votes">Votes</a>
-    <a href="/en/archives" data-i18n="nav.archives">Archives</a>
-    <a href="/en/nouvelles-lois" data-i18n="fil.nouvelleslois">New laws</a>
     <a href="/en/lexique" data-i18n="nav.lexique">Glossary</a>
     <a href="/en/sources" data-i18n="fil.bd">Site updates</a>
     <a href="/mon-dossier?lang=en" data-i18n="nav.mondossier">My file</a>
@@ -516,11 +439,11 @@ function goToFederal(evt){
     </span>
   </nav>
   <div class="footer-inner">
-  <span class="footer-left-line"><span id="footerLeft">Unofficial site — public data from New Brunswick's Legislative Assembly ·</span> <span id="footerRight">A project by</span> <a class="footer-etmoi" id="footerDafr" href="https://www.dafrsolution.com/en" target="_blank" rel="noopener">DAFR Solution</a></span>
+  <span class="footer-left-line"><span id="footerLeft">Independent, unofficial citizen site ·</span> <span id="footerRight">A project by</span> <a class="footer-etmoi" id="footerDafr" href="https://www.dafrsolution.com/en" target="_blank" rel="noopener">DAFR Solution</a></span>
   <span class="footer-right-group">
     <a class="footer-gh" href="/en/regles" data-i18n="footer.regles">The rules</a>
-    <!-- N.-B. (Martin, 7 nov. 2026) : abonnement, café, flux RSS des abonné·e·s et crédit Flaticon retirés pour l'instant. -->
-    <a class="footer-gh" href="https://github.com/GrandFFormat/dossiernbrunswick" target="_blank" rel="noopener" data-i18n="footer.source">Source code</a>
+    <!-- (Martin, 7 nov. 2026) : abonnement, café, flux RSS des abonné·e·s et crédit Flaticon retirés pour l'instant. -->
+    <a class="footer-gh" href="https://github.com/GrandFFormat/dossieryukon" target="_blank" rel="noopener" data-i18n="footer.source">Source code</a>
   </span>
   </div>
 </footer>
