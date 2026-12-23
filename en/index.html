@@ -264,19 +264,13 @@ function goToFederal(evt){
       </div>
     </div>
 
-    <div class="info-box" id="avisIncomplet" role="note" data-i18n="apercu.incomplet"><b>This site is incomplete for now.</b> The Legislative Assembly's website refuses automated reading. Bills and votes could not be collected, so they are missing here. Names and roles come from Wikipedia, an unofficial source.</div>
-
     <!-- Bande de stats (vraies données — mêmes ids qu'avant, peuplés par le JS) -->
     <div class="stat-band bleed">
       <div class="stat-cell"><b id="statMinistres">9</b><span data-i18n="stat.ministres">Ministers</span></div>
       <div class="stat-cell"><b id="statDeputes">21</b><span data-i18n="stat.deputes">Members of the Assembly</span></div>
     </div>
 
-    <!-- (maquette, Martin, 7 nov. 2026) : l'état de l'Assemblée, sous l'affiche. renderTicker()
-         lit .calendar-box .status : la classe reste. -->
-    <div class="calendar-box nb-etat">
-      <div class="status" data-i18n="cal.status">● Legislative Assembly of Yukon</div>
-    </div>
+    <div class="info-box" id="avisIncomplet" role="note" data-i18n="apercu.incomplet"><b>This site is incomplete for now.</b> The Legislative Assembly's website refuses automated reading. Bills and votes could not be collected, so they are missing here. Names and roles come from Wikipedia, an unofficial source.</div>
 
     <!-- Les projets signalés (le palmarès « challengés » de DQ, renderChallenged), selon les
          visites (mesure maison). -->
@@ -377,9 +371,9 @@ function goToFederal(evt){
        /api/represente, qui envoie le tout par courriel. -->
   
 
-  <!-- ARCHIVES (N.-B., Martin, 9 nov. 2026) : copiée de DQ. Les législatures terminées, une carte
+  <!-- ARCHIVES (Martin, 9 nov. 2026) : copiée de DQ. Les législatures terminées, une carte
        chacune (projets de loi, votes), dessinées par commun/dq.js (renderArchives) depuis
-       data/archives/index.json. La 61e y entrera seule à l'ouverture de la 62e ; d'ici là, la
+       data/archives/index.json. La 36e y entrera seule à l’ouverture de la 37e ; d'ici là, la
        page le dit. Pas de promesses ni d'anciens ministres, contrairement à DQ. -->
   <!-- LES NOUVELLES LOIS (14 déc. 2026, repris de DossierQuébec) : scripts/build-nouvelles-lois.js. -->
   

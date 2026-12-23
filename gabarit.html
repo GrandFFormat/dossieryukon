@@ -249,8 +249,6 @@ function goToFederal(evt){
 <!--/SANS:bills-->      </div>
     </div>
 
-    <div class="info-box" id="avisIncomplet" role="note" data-i18n="apercu.incomplet"><b>Site incomplet pour l'instant.</b> Le site de l'Assemblée législative refuse la lecture automatique. Les projets de loi et les votes n'ont pas pu être relevés : ils manquent ici. Les noms et les fonctions viennent de Wikipédia, une source non officielle.</div>
-
     <!-- Bande de stats (vraies données — mêmes ids qu'avant, peuplés par le JS) -->
     <div class="stat-band bleed">
       <div class="stat-cell"><b id="statMinistres">—</b><span data-i18n="stat.ministres">Ministres au Conseil</span></div>
@@ -259,12 +257,14 @@ function goToFederal(evt){
 <!--/SI:bills--><!--SI:votes-->      <div class="stat-cell"><b id="statVotes">—</b><span data-i18n="stat.votes">Votes nominatifs</span></div>
 <!--/SI:votes-->    </div>
 
-    <!-- (maquette, Martin, 7 nov. 2026) : l'état de l'Assemblée, sous l'affiche. renderTicker()
+    <div class="info-box" id="avisIncomplet" role="note" data-i18n="apercu.incomplet"><b>Site incomplet pour l'instant.</b> Le site de l'Assemblée législative refuse la lecture automatique. Les projets de loi et les votes n'ont pas pu être relevés : ils manquent ici. Les noms et les fonctions viennent de Wikipédia, une source non officielle.</div>
+
+<!--SI:bills-->    <!-- (maquette, Martin, 7 nov. 2026) : l'état de l'Assemblée, sous l'affiche. renderTicker()
          lit .calendar-box .status : la classe reste. -->
     <div class="calendar-box nb-etat">
       <div class="status" data-i18n="cal.status">● Assemblée législative du Yukon</div>
     </div>
-
+<!--/SI:bills-->
     <!-- Les projets signalés (le palmarès « challengés » de DQ, renderChallenged), selon les
          visites (mesure maison). -->
     <div class="nb-signales" id="band-challenged" hidden>
@@ -643,9 +643,9 @@ function goToFederal(evt){
     </div></div>
   </section>
 
-  <!-- ARCHIVES (N.-B., Martin, 9 nov. 2026) : copiée de DQ. Les législatures terminées, une carte
+  <!-- ARCHIVES (Martin, 9 nov. 2026) : copiée de DQ. Les législatures terminées, une carte
        chacune (projets de loi, votes), dessinées par commun/dq.js (renderArchives) depuis
-       data/archives/index.json. La 61e y entrera seule à l'ouverture de la 62e ; d'ici là, la
+       data/archives/index.json. La 36e y entrera seule à l’ouverture de la 37e ; d'ici là, la
        page le dit. Pas de promesses ni d'anciens ministres, contrairement à DQ. -->
   <!-- LES NOUVELLES LOIS (14 déc. 2026, repris de DossierQuébec) : scripts/build-nouvelles-lois.js. -->
   <section class="view" id="view-nouvelles-lois">
@@ -733,7 +733,7 @@ function goToFederal(evt){
       </div>
     </div>
 
-    <div class="info-box" data-i18n="pers.info">Ces noms viennent de Wikipédia (en anglais), sous licence <a href="https://creativecommons.org/licenses/by-sa/4.0/" target="_blank" rel="noopener license">CC BY-SA 4.0</a>. Les personnes à la tête des bureaux indépendants du Yukon ne sont pas nommées ici : leurs sites officiels refusent la lecture automatique et rien n'a pu être vérifié.</div>
+    <div class="info-box" data-i18n="pers.info">Ces noms viennent de Wikipédia (en anglais), sous licence <a href="https://creativecommons.org/licenses/by-sa/4.0/" target="_blank" rel="noopener license">CC BY-SA 4.0</a>. Les personnes à la tête des bureaux indépendants du Yukon ne sont pas nommées ici : aucune source officielle lisible automatiquement n'a permis de les vérifier.</div>
     </div>
 
     <div class="band band-yellow bleed" id="band-suggest">
@@ -1158,7 +1158,7 @@ const ministers = [
    ce bloc à la main : relancer `node scrapers/build-frontend-data.js` à la place.
    Les résumés ne sont PAS ici : ils vivent dans data/bills-resumes-{fr,en}.json et se chargent
    au premier dépliement de carte ou à la première recherche.
-   Généré le 2026-12-23T20:40:41.390Z */
+   Généré le 2026-12-23T20:46:46.506Z */
 const bills = [];
 /* BILLS_DATA_END */
 
@@ -1177,7 +1177,7 @@ const historiqueLeg = {"courante":36,"presences":{},"pl":{}};
    L'identifiant de DossierYukon (5e valeur) sert à rapprocher chaque député·e du détail nominatif des
    votes (voir scrapers/votes.js) sans dépendre du nom, qui peut être ambigu.
    [Nom complet, Circonscription, Région, Parti, ID de fiche, mandats, Wikipédia, rôle]. Ne pas éditer ce bloc à la main.
-   Généré le 2026-12-23T20:40:41.445Z */
+   Généré le 2026-12-23T20:46:46.547Z */
 const deputesRaw = [
 ["Doris Anderson","Porter Creek North","","YP",1,1,"https://en.wikipedia.org/wiki/Doris_Anderson_(politician)",null],["Cory Bellmore","Mayo-Tatchun","","YP",2,1,"https://en.wikipedia.org/wiki/Cory_Bellmore",null],["Linda Benoit","Whistle Bend South","","YP",3,1,"https://en.wikipedia.org/wiki/Linda_Benoit",null],["Brad Cathers","Lake Laberge","","YP",4,6,"https://en.wikipedia.org/wiki/Brad_Cathers",null],["Yvonne Clarke","Whistle Bend North","","YP",5,2,"https://en.wikipedia.org/wiki/Yvonne_Clarke","speaker"],["Currie Dixon","Copperbelt North","","YP",6,3,"https://en.wikipedia.org/wiki/Currie_Dixon",null],["Jen Gehmair","Marsh Lake-Mount Lorne-Golden Horn","","YP",7,1,"https://en.wikipedia.org/wiki/Jen_Gehmair",null],["Adam Gerle","Porter Creek South","","YP",8,1,"https://en.wikipedia.org/wiki/Adam_Gerle",null],["Carmen Gustafson","Riverdale North","","NPD",9,1,"https://en.wikipedia.org/wiki/Carmen_Gustafson",null],["Wade Istchenko","Kluane","","YP",10,4,"https://en.wikipedia.org/wiki/Wade_Istchenko",null],["Scott Kent","Copperbelt South","","YP",11,5,"https://en.wikipedia.org/wiki/Scott_Kent",null],["Ted Laking","Porter Creek Centre","","YP",12,1,"https://en.wikipedia.org/wiki/Ted_Laking",null],["Laura Lang","Whitehorse West","","YP",13,1,"https://en.wikipedia.org/wiki/Laura_Lang_(politician)",null],["Brent McDonald","Klondike","","NPD",14,1,"https://en.wikipedia.org/wiki/Brent_McDonald",null],["Patti McLeod","Watson Lake-Ross River-Faro","","YP",15,4,"https://en.wikipedia.org/wiki/Patti_McLeod",null],["Linda Moen","Mountainview","","NPD",16,1,"https://en.wikipedia.org/wiki/Linda_Moen",null],["Tyler Porter","Southern Lakes","","YP",17,1,"https://en.wikipedia.org/wiki/Tyler_Porter",null],["Debra-Leigh Reti","Vuntut Gwitchin","","LIB",18,1,"https://en.wikipedia.org/wiki/Debra-Leigh_Reti",null],["Lane Tredger","Whitehorse Centre","","NPD",19,2,"https://en.wikipedia.org/wiki/Lane_Tredger",null],["Kate White","Takhini","","NPD",20,4,"https://en.wikipedia.org/wiki/Kate_White_(politician)",null],["Justin Ziegler","Riverdale South","","NPD",21,1,"https://en.wikipedia.org/wiki/Justin_Ziegler",null]
 ];
@@ -1186,13 +1186,13 @@ const deputesRaw = [
 /* DEPUTE_EMAILS_START — généré automatiquement par scrapers/build-depute-emails-data.js
    à partir de data/deputes-contacts.json (absent pour l'instant :
    le site de l'Assemblée refuse les robots, aucun courriel n'a été relevé), jamais de réseaux sociaux. Ne pas éditer ce bloc à la main.
-   Généré le 2026-12-23T20:40:41.500Z */
+   Généré le 2026-12-23T20:46:46.586Z */
 const deputeEmails = {};
 /* DEPUTE_EMAILS_END */
 
 /* NEWS_DATA_START — généré par scrapers/build-news-data.js à partir de
    data/evenements.json. Ne pas éditer à la main : relancer le build.
-   Généré le 2026-12-23T20:40:41.678Z */
+   Généré le 2026-12-23T20:46:46.716Z */
 const newsItems = [];
 /* NEWS_DATA_END */
 

@@ -63,6 +63,11 @@ export const PARTIS = { YP: ['Parti du Yukon', 'Yukon Party'], NPD: ['Nouveau Pa
 // Le sigle du parti dans la langue de la page : NPD en français, NDP en anglais.
 export const sigleEn = (p) => (p === 'NPD' ? 'NDP' : p);
 // Les coordonnées : aucune n'a pu être relevée. On le dit, et on mène à la page d'accueil officielle.
+// « Aucun » n'est vrai que si le site a relevé quelque chose ; sinon on dit que rien n'a pu l'être.
+const releve = (fichier, cle) => existsSync(fichier) && JSON.parse(readFileSync(fichier, 'utf8'))[cle].length > 0;
+const REFUS = ['Le site de l’Assemblée refuse la lecture automatique : rien n’a pu être relevé.', 'The Assembly’s website refuses automated reading, so nothing could be collected.'];
+export const sansProjet = () => (releve('data/bills.json', 'bills') ? deux('Aucun projet de loi parrainé dans les données du site pour l’instant.', 'No bill sponsored in the site’s data so far.') : deux(...REFUS));
+export const sansVote = () => (releve('data/votes.json', 'votes') ? deux('Aucun vote nominal encore pour cette personne.', 'No recorded division yet for this person.') : deux(...REFUS));
 export const SANS_COORDONNEES = ['Ce site n’a pas pu relever de coordonnées : le site de l’Assemblée refuse la lecture automatique. Elles se trouvent sur <a href="https://yukonassembly.ca/" rel="noopener">yukonassembly.ca</a>.', 'This site could not collect contact details: the Assembly’s website refuses automated reading. You can find them on <a href="https://yukonassembly.ca/" rel="noopener">yukonassembly.ca</a>.'];
 // La source des noms, des circonscriptions et des fonctions, sur chaque fiche.
 export const sourceWiki = (url) => `<p class="min-source">${deux('Source non officielle :', 'Unofficial source:')} <a href="${esc(url || 'https://en.wikipedia.org/wiki/36th_Legislature_of_Yukon')}" rel="noopener">${deux('Wikipédia (en anglais)', 'Wikipedia')}</a>, <a href="https://creativecommons.org/licenses/by-sa/4.0/" rel="noopener license">CC BY-SA 4.0</a>. ${deux('Les titres français sont traduits par DossierYukon.', '')}</p>`;
@@ -195,11 +200,11 @@ export function construirePagesMinistres() {
 
       <h2>${deux('Projets de loi parrainés', 'Bills sponsored')}</h2>
       ${projets.length ? `<ul class="min-liste">${projets.map((b) => { const s = slugProjet(b); return `<li><a href="${s ? `/projets-de-loi/${s}` : `/projets-de-loi?pl=${b.num}`}">${deux(`Projet de loi ${esc(b.num)} — ${esc(b.title)}`, `Bill ${esc(b.num)} — ${esc(b.titleEn || b.title)}`)}</a> <span class="pr-meta">· ${b.legislature ? deux(`${b.legislature}e législature`, `${b.legislature}${({ 1: 'st', 2: 'nd', 3: 'rd' }[(b.legislature % 100 >= 11 && b.legislature % 100 <= 13) ? 0 : b.legislature % 10] || 'th')} Legislature`) + ' · ' : ''}${deux(esc(b.note ?? ''), esc(b.noteEn ?? b.note ?? ''))}</span></li>`; }).join('')}</ul>`
-        : `<p>${deux('Aucun projet de loi parrainé dans les données du site pour l’instant.', 'No bill sponsored in the site’s data so far.')}</p>`}
+        : `<p>${sansProjet()}</p>`}
 
       <h2>${deux('Présence aux votes', 'Vote attendance')}</h2>
       ${att ? `<p>${deux(`<b class="presence-pastille ${classePresence(att.rate)}">${att.rate} %</b> des votes nominaux depuis le ${dateFr(att.depuis)} : ${att.participated} sur ${att.total}, soit ${att.total - att.participated} votes manqués (${LEG}e législature).`, `<b class="presence-pastille ${classePresence(att.rate)}">${att.rate}%</b> of recorded divisions since ${dateEn(att.depuis)}: ${att.participated} of ${att.total}, i.e. ${att.total - att.participated} votes missed (${LEG_EN} Legislature).`)}</p><p class="pr-meta">${deux('Un vote manqué peut être une mission officielle, une maladie ou un conflit d’horaire : le registre n’en donne pas la raison.', 'A missed vote can be an official mission, an illness or a scheduling conflict: the register does not give the reason.')}</p>`
-        : `<p><b class="presence-pastille presence-avenir">${deux('À venir', 'Coming')}</b> ${deux('Aucun vote nominal encore pour cette personne.', 'No recorded division yet for this person.')}</p>`}
+        : `<p>${sansVote()}</p>`}
 
       ${mandats || passees ? `<h2>${deux('Historique', 'History')}</h2>` : ''}
       <p>${mandats ? deux(mandats === 1 ? 'Premier mandat à l’Assemblée législative.' : `${mandats}e mandat à l’Assemblée législative.`, mandats === 1 ? 'First term in the Legislative Assembly.' : `Term no. ${mandats} in the Legislative Assembly.`) : ''}${passees ? ` ${deux(`Présence aux votes de la ${historique.courante - 1}e législature : ${esc(passees.rate ?? '')} %.`, `Attendance in the previous Legislature: ${esc(passees.rate ?? '')}%.`)}` : ''}</p>

@@ -25,17 +25,6 @@
 import { spawnSync, execFileSync } from 'node:child_process';
 import { existsSync, readFileSync, appendFileSync } from 'node:fs';
 
-// ======================================================================================
-// DossierYukon : ce script REFUSE de tourner. Les scrapers copiés lisent legnb.ca : les lancer
-// publierait les données du Yukon sous le nom du Yukon.
-// Pour lever le garde-fou : écrire les scrapers du Yukon, puis mettre SCRAPERS_PRETS à true.
-// ======================================================================================
-const SCRAPERS_PRETS = false;
-if (!SCRAPERS_PRETS) {
-  console.error('ARRÊT : les scrapers de DossierYukon ne sont pas écrits (voir scripts/refresh.js et README.md).');
-  process.exit(1);
-}
-
 // Lance un script node. Lève une erreur si le code de sortie n'est pas 0.
 function runOrThrow(label, nodeArgs) {
   console.log(`\n=== ${label} ===`);
@@ -44,35 +33,30 @@ function runOrThrow(label, nodeArgs) {
 }
 
 
-// Yukon : pas de pétitions en ligne ni de promesses (étapes
-// à venir, comme en Saskatchewan à ses débuts).
-const doPetitions = false;
-
-// 1) Scrapers (source -> data/*.json) — TOLÉRANT. L'ordre compte : les projets de loi rattachent
-// leur parrain à la liste des député·e·s, les ministres aussi, et les votes ont besoin des deux.
-// legnb.ca demande 10 secondes entre deux requêtes (robots.txt) : un passage complet prend du temps.
+// 1) Scrapers (source -> data/*.json) — TOLÉRANT. L'ordre compte : les ministres et les projets de loi
+// se rattachent à la liste des député·e·s.
+// Sources lisibles par un robot au 23 déc. 2026 : Wikipédia seulement. Le site de l'Assemblée et ceux
+// du gouvernement du Yukon répondent 403. Les projets de loi viennent d'une saisie à la main
+// (data/saisie/projets-de-loi.csv) et les votes attendent une source.
 const SCRAPERS = [
-  ['Scrape : député·e·s (legnb.ca)', ['scrapers/deputes.js']],
-  ['Courriels des député·e·s (masqués par legnb.ca : aucun)', ['scrapers/depute-emails.js']],
-  ['Scrape : Conseil exécutif (legnb.ca)', ['scrapers/ministers.js']],
-  // Résumés en langage clair (Martin, 3 déc. 2026) : seulement ceux qui manquent, environ 0,03 $ par
-  // projet (FR + EN). Avant bills.js, qui les verse dans les projets le même matin ; un projet déposé
-  // la veille a donc le sien le lendemain. Doux : une panne de l'API ne bloque pas le reste.
+  ['Scrape : député·e·s (Wikipédia)', ['scrapers/deputes.js']],
+  ['Scrape : Conseil exécutif (Wikipédia)', ['scrapers/ministers.js']],
+  // Avant les résumés, qui ne travaillent que sur les projets saisis.
+  ['Projets de loi (saisie à la main)', ['scrapers/bills.js']],
+  // Résumés en langage clair : seulement les projets dont le texte officiel a été déposé dans
+  // data/textes/ et qui n'ont pas de résumé. Doux : une panne de l'API ne bloque pas le reste.
   ['Résumés IA des projets qui n’en ont pas', ['scrapers/yt-resumes.js'], { soft: true }],
   // « En bref » (19 déc. 2026) : la phrase claire qui remplace le titre officiel sur la carte.
   // Après les résumés, puisqu’elle en est le récap, et en doux : une panne du modèle ne doit pas
   // empêcher la publication du reste. Un projet qui a déjà sa phrase n’est pas refait, alors un
   // passage quotidien ne coûte que les nouveaux projets.
   ['« En bref » des projets qui n’en ont pas', ['scrapers/yt-enbref.js'], { soft: true }],
-  ['Scrape : projets de loi (legnb.ca)', ['scrapers/bills.js']],
-  ['Scrape : votes nominatifs (Journaux, legnb.ca)', ['scrapers/votes.js']],
-  ['Scrape : calendrier de la Chambre (legnb.ca)', ['scrapers/calendrier.js'], { soft: true }],
-  // Rapports de comité (27 nov. 2026) : nom du comité et lien du rapport sur chaque projet.
-  ['Scrape : rapports de comité (legnb.ca)', ['scrapers/comites.js'], { soft: true }],
+  // Un second passage verse les résumés et les phrases du jour dans les projets.
+  ['Projets de loi, avec leurs résumés', ['scrapers/bills.js']],
 ];
 
 const failed = [];      // sources critiques → déclenchent l'alerte (run rouge)
-const softFailed = [];  // sources « douces » (pétitions) → juste un log, run vert
+const softFailed = [];  // sources « douces » (résumés IA) → juste un log, run vert
 for (const [label, args, opts = {}] of SCRAPERS) {
   try {
     runOrThrow(label, args);
@@ -93,27 +77,20 @@ function sanityCheck() {
     catch { return []; }
   };
   const deputes = arr('data/deputes.json', 'deputes');
-  // Projets de loi : scrapers/bills.js ne garde que la législature la plus récente. Au premier
-  // projet de la 44e (après le 17 nov. 2026), la liste passe de ~143 à 1, puis grandit : un
-  // plancher fixe de 50 bloquerait TOUT le rafraîchissement pendant des semaines. Le plancher
-  // suit donc la veille (git HEAD) : 1 le jour où la législature change, sinon min(50, veille).
-  // Une législature qui recule, ou absente, reste suspecte.
+  // Projets de loi : la saisie part de zéro et grandit. Elle ne doit pas fondre d'un coup : le plancher
+  // est la moitié de la veille (git HEAD).
   const bills = arr('data/bills.json', 'bills');
-  let plancherBills = 50;
+  let plancherBills = 0;
   try {
     const veille = JSON.parse(execFileSync('git', ['show', 'HEAD:data/bills.json'], { encoding: 'utf-8', maxBuffer: 64 * 1024 * 1024 })).bills || [];
-    const leg = bills[0]?.legislature, legVeille = veille[0]?.legislature;
-    if (!leg || (legVeille && leg < legVeille)) plancherBills = Infinity;
-    else if (legVeille && leg > legVeille) plancherBills = 1;
-    else plancherBills = Math.max(1, Math.min(50, veille.length));
-  } catch { /* pas de veille lisible : on garde 50 */ }
+    plancherBills = Math.floor(veille.length / 2);
+  } catch { /* pas de veille lisible : aucun plancher */ }
   const checks = [
     ['projets de loi', bills.length, plancherBills],
-    // Yukon : 49 sièges (quelques-uns peuvent être vacants), pas de régions, peu de
-    // votes nominatifs (la plupart des projets passent de vive voix).
-    ['député·e·s', deputes.length, 40],
-    ['député·e·s avec parti', deputes.filter((d) => d.party).length, 40],
-    ['ministres', arr('data/ministers.json', 'ministers').length, 10],
+    // 21 sièges, dont un ou deux peuvent être vacants.
+    ['député·e·s', deputes.length, 19],
+    ['député·e·s avec parti', deputes.filter((d) => d.party).length, 19],
+    ['ministres', arr('data/ministers.json', 'ministers').length, 7],
   ];
   const failures = checks.filter(([, n, min]) => n < min);
   if (failures.length) {
@@ -134,17 +111,11 @@ try {
     ['Build : courriels -> gabarit.html', ['scrapers/build-depute-emails-data.js']],
     ['Build : votes -> gabarit.html', ['scrapers/build-votes-data.js']],
     ['Build : ministres -> gabarit.html', ['scrapers/build-ministers-data.js']],
-    ...(doPetitions ? [['Build : pétitions -> gabarit.html (hebdo)', ['scrapers/build-petitions-data.js']]] : []),
-    // Promesses électorales : données saisies à la main (data/promises.json),
-    // pas scrapées. Le build tourne quand même chaque jour pour que toute
-    // édition du JSON se retrouve dans la page sans étape manuelle.
-    ['Build : promesses -> gabarit.html', ['scrapers/build-promises-data.js']],
     // « Quoi de neuf » dérivé des projets de loi et des votes déjà scrapés —
     // APRÈS eux, donc, pour refléter les données du jour.
-    ['Scrape : motions (Feuilleton, legnb.ca)', ['scrapers/motions.js'], { soft: true }],   // (3 déc. 2026) « Quoi de neuf » montre les motions
     ['Build : quoi de neuf -> gabarit.html', ['scrapers/build-news-data.js']],
     // Pages de section pré-rendues (SEO) : APRÈS toutes les injections ci-dessus.
-    ['Build : les 7 pages, depuis gabarit.html', ['scripts/build-section-pages.js']],
+    ['Build : toutes les pages, depuis gabarit.html', ['scripts/build-section-pages.js']],
   ];
   for (const [label, args] of BUILDS) runOrThrow(label, args);
 } catch (e) {

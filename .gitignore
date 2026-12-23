@@ -23,13 +23,8 @@ levis/data/details.json
 longueuil/data/details.json
 laval/data/details.json
 
-# N.-B. : textes officiels des projets de loi, cache de scrapers/yt-resumes.js (relus sur legnb.ca au besoin).
+# Textes officiels des projets de loi, déposés à la main pour scrapers/yt-resumes.js.
 data/textes/
 
 # Fichiers de travail privés (retirés du site le 19 nov. 2026)
 /CHARTE-DOSSIER.md
-
-# Volet Fredericton : les PDF de la Ville, téléchargés à la main, restent en local (pas de licence ouverte).
-fredericton/pv-a-la-main/
-fredericton/budget-pdf/
-fredericton/odj-a-la-main/

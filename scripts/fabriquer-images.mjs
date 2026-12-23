@@ -3,11 +3,10 @@
 //   commun/yt.svg                        l'icône vectorielle (onglet du navigateur)
 //   commun/yt-48.png, yt-180.png, yt-512.png
 //   favicon.ico                          un .ico qui contient le PNG de 48 px
-//   dossieryukon-partage.png        l'image de partage, 1200 × 630 (format exact de Facebook, Reddit, X ;
-//                                        l'ancienne dossieryukon-cover.png de 1702 px reste en place)
+//   dossieryukon-partage.png        l'image de partage, 1200 × 630 (format exact de Facebook, Reddit, X)
 //
-// Même mise en page que l'image de partage de DossierQuébec ; l'étoile jaune du drapeau
-// remplace la feuille d'érable, comme dans l'en-tête (commun/yt.css).
+// Même mise en page que l'image de partage de DossierQuébec ; la ligne de montagnes
+// remplace la feuille d'érable, comme sur l'affiche de l'accueil (commun/yt.css).
 //
 // Usage : node scripts/fabriquer-images.mjs
 
@@ -15,14 +14,15 @@ import { writeFileSync, readFileSync } from 'node:fs';
 import { pathToFileURL } from 'node:url';
 import { chromium } from 'playwright';
 
-const BLEU = '#0033a0', ROUGE = '#e4002b', JAUNE = '#ffd100', ENCRE = '#131313', PAPIER = '#f2f0ea';
-const ETOILE = '50,0 61,35 98,35 68,57 79,91 50,70 21,91 32,57 2,35 39,35';
+const VERT = '#00693e', BLEU = '#1d4f9e', JAUNE = '#ffd100', ENCRE = '#131313', PAPIER = '#f2f0ea';
+const MONTAGNES = '0,100 0,72 17,46 27,60 52,8 70,48 79,36 100,74 100,100';
 
-// L'icône : l'étoile jaune sur la tuile bleue, coins carrés comme le monogramme de DQ.
+// L'icône : les lettres YT en blanc sur la tuile verte, coins carrés comme le monogramme de DQ. Les
+// lettres sont des tracés : aucune police à charger dans un onglet de navigateur.
 const ICONE = `<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64" role="img" aria-label="DossierYukon">
-  <rect width="64" height="64" fill="${BLEU}"/>
-  <rect y="52" width="64" height="12" fill="${ROUGE}"/>
-  <polygon transform="translate(10 4) scale(.44)" points="${ETOILE}" fill="${JAUNE}"/>
+  <rect width="64" height="64" fill="${VERT}"/>
+  <path fill="#fff" d="M5 12h9l6 14 6-14h9L24 34v14h-8V34zM36 12h23v8h-7.5v28h-8V20H36z"/>
+  <rect y="55" width="64" height="9" fill="${JAUNE}"/>
 </svg>
 `;
 
@@ -35,20 +35,21 @@ const COUVERTURE = `<!doctype html><html><head><meta charset="utf-8"><style>
   body{width:1200px;height:630px;background:${ENCRE};padding:16px;font-family:Barlow,sans-serif}
   .carte{position:relative;width:100%;height:100%;background:${PAPIER};padding:58px 60px}
   h1{font-family:'Barlow Condensed',sans-serif;font-weight:700;font-size:124px;line-height:.9;letter-spacing:-.01em;color:${ENCRE};display:flex;align-items:center;gap:22px}
-  h1 b{color:${BLEU};font-weight:700}
-  h1 svg{width:56px;height:56px;flex:none}
+  h1 b{color:${VERT};font-weight:700}
+  .monts{position:absolute;right:0;bottom:0;width:560px;height:250px}
   .filet{width:360px;height:7px;background:${ENCRE};margin:32px 0 30px}
   h2{font-weight:700;font-size:52px;letter-spacing:-.01em;color:${ENCRE};text-transform:uppercase}
   h2 span{color:transparent;-webkit-text-stroke:2px ${ENCRE}}
   .bas{position:absolute;left:60px;bottom:54px;max-width:470px;line-height:1.35;font-weight:600;font-size:22px;letter-spacing:.06em;color:#555;text-transform:uppercase}
   .adresse{position:absolute;right:60px;bottom:48px;background:${JAUNE};border:4px solid ${ENCRE};box-shadow:10px 10px 0 ${ENCRE};padding:12px 24px;font-weight:700;font-size:30px;letter-spacing:.06em;color:${ENCRE}}
-  .drapeau{position:absolute;left:0;right:0;top:0;height:10px;background:linear-gradient(90deg,${BLEU} 0 40%,${JAUNE} 40% 60%,${ROUGE} 60%)}
+  .drapeau{position:absolute;left:0;right:0;top:0;height:10px;background:linear-gradient(90deg,${VERT} 0 40%,${JAUNE} 40% 60%,${BLEU} 60%)}
 </style></head><body><div class="carte">
   <div class="drapeau"></div>
-  <h1><span>DOSSIER<b>NBRUNSWICK</b></span><svg viewBox="0 0 100 100"><polygon points="${ETOILE}" fill="${JAUNE}"/></svg></h1>
+  <svg class="monts" viewBox="0 0 100 100" preserveAspectRatio="none"><polygon points="${MONTAGNES}" fill="${VERT}" opacity=".16"/></svg>
+  <h1><span>DOSSIER<b>YUKON</b></span></h1>
   <div class="filet"></div>
   <h2>Qui siège, <span>qui légifère,</span> qui vote quoi.</h2>
-  <p class="bas">Site citoyen indépendant<br>Vraies données publiques</p>
+  <p class="bas">Site citoyen indépendant<br>Non officiel</p>
   <p class="adresse">DOSSIERYUKON.CA</p>
 </div></body></html>`;
 
@@ -69,7 +70,7 @@ try {
   for (const taille of [48, 180, 512]) {
     await page.setViewportSize({ width: taille, height: taille });
     await page.setContent(`<html><body style="margin:0">${ICONE.replace('<svg ', `<svg width="${taille}" height="${taille}" `)}</body></html>`);
-    await page.screenshot({ path: `commun/nb-${taille}.png` });
+    await page.screenshot({ path: `commun/yt-${taille}.png` });
   }
   writeFileSync('favicon.ico', ico(readFileSync('commun/yt-48.png'), 48));
 
@@ -78,7 +79,7 @@ try {
   await page.setContent(COUVERTURE, { waitUntil: 'load' });
   await page.evaluate(() => document.fonts.ready);
   await page.screenshot({ path: 'dossieryukon-partage.png' });
-  console.log('images faites : commun/yt.svg, nb-48/180/512.png, favicon.ico, dossieryukon-partage.png');
+  console.log('images faites : commun/yt.svg, yt-48/180/512.png, favicon.ico, dossieryukon-partage.png');
 } finally {
   await navigateur.close();
 }

@@ -3,6 +3,8 @@
 **Code** : PolyForm Noncommercial 1.0.0 (texte complet ci-dessous / full text below).
 **Textes et données publiés** (résumés, lexiques, fichiers /data) : Creative Commons BY-NC 4.0, <https://creativecommons.org/licenses/by-nc/4.0/deed.fr>.
 
+**Exception / Exception** : les noms, partis, circonscriptions, fonctions et photos tirés de Wikipédia et de Wikimedia Commons (`data/deputes.json`, `data/ministers.json`, `data/wikipedia.json` et ce qui en découle) restent sous leur licence d'origine, Creative Commons BY-SA 4.0 pour les textes de Wikipédia, celle de chaque photo pour les images. / Names, parties, ridings, roles and photos taken from Wikipedia and Wikimedia Commons keep their original licence (CC BY-SA 4.0 for Wikipedia text, each photo's own licence for images).
+
 Usage personnel, éducatif, citoyen ou par un organisme sans but lucratif : permis, avec mention de la source.
 Toute utilisation commerciale, y compris la vente de commandites ou de publicité sur une copie du site : interdite sans entente écrite avec DAFR Solution.
 

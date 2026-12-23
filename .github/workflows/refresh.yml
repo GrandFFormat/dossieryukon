@@ -1,25 +1,25 @@
 # Rafraîchissement automatique des données de DossierYukon.
 #
-# Une fois par jour au plus, en un seul lot : relance tous les scrapers + builds (npm run refresh), puis, s'il
+# Une fois par semaine, en un seul lot : relance tous les scrapers + builds (npm run refresh), puis, s'il
 # y a un changement, committe et pousse. Le push sur `master` déclenche le
 # redéploiement automatique du site sur Vercel — donc un nouveau projet de loi ou
 # un nouveau vote apparu la veille se retrouve en ligne sans intervention.
 #
-# legnb.ca demande 10 s entre deux pages (robots.txt, crawl-delay) : le passage est long.
+# Sources : Wikipédia (député·e·s, Conseil exécutif). Le site de l'Assemblée refuse les robots (403) :
+# les projets de loi viennent de data/saisie/, remplie à la main.
 #
 # Clé API des résumés IA (ajoutée le 1er oct. 2026) : elle vit dans le dépôt sous
 #   Settings > Secrets and variables > Actions > New repository secret
 #   Nom : ANTHROPIC_API_KEY
 # Sans ce secret, tout tourne quand même, sauf les nouveaux résumés.
 
-name: Rafraîchissement des données (une fois par jour)
+name: Rafraîchissement des données (une fois par semaine)
 
 on:
-  # DossierYukon : EN PAUSE. Ces scrapers sont ceux du Yukon (legnb.ca). Remettre
-  # l'horaire seulement quand ceux du Yukon existent (voir README.md).
+  # EN PAUSE tant que le site n'est pas en ligne : chaque poussée coûte une construction chez Vercel.
+  # À rallumer le jour de la mise en ligne. Le mercredi à 15:00 UTC, 8 h à Whitehorse (UTC−7 toute l'année).
   # schedule:
-    # Le Yukon est à UTC−4 (UTC−3 l'été). 12:00 UTC = 8 h ou 9 h à Fredericton.
-    # - cron: '0 12 * * *'
+    # - cron: '0 15 * * 3'
   workflow_dispatch: {} # permet aussi de lancer à la main (bouton « Run workflow »)
 
 # Nécessaire pour que le job puisse committer et pousser les données mises à jour.
@@ -37,9 +37,8 @@ jobs:
   refresh:
     runs-on: ubuntu-latest
     # Filet de sécurité : un job ne doit jamais s'emballer (par défaut GitHub le
-    # laisserait tourner jusqu'à 6 h). Le rafraîchissement incrémental prend
-    # longtemps (10 s entre deux pages de legnb.ca) ; 90 min laisse de la marge.
-    timeout-minutes: 90
+    # laisserait tourner jusqu'à 6 h).
+    timeout-minutes: 30
     steps:
       - name: Récupérer le dépôt
         uses: actions/checkout@v5
@@ -100,34 +99,9 @@ jobs:
           sleep 120   # le temps que Vercel mette la nouvelle version en ligne
           node scripts/indexnow.js --du-jour
 
-      # L'infolettre de l'Assemblée (scripts/infolettre-assemblee.js), portée de DossierQuébec le
-      # 18 déc. 2026, deuxième province après l'Alberta : chaque matin, le numéro du mois précédent
-      # est fabriqué et publié s'il n'existe pas déjà (--si-nouveau). Le cron du site
-      # (api/infolettre-envoi.js, 15 h UTC) l'envoie ensuite aux inscrits.
-      # Les essais du module passent AVANT la publication. Un échec la saute : mieux vaut pas de
-      # numéro qu'un numéro cassé envoyé à tout le monde.
-      - name: Essais du module « L'abonnement »
-        id: essais_abonnement
-        if: ${{ !cancelled() && steps.refresh.outcome == 'success' }}
-        continue-on-error: true
-        run: npm run test:abonnement:robot
-
-      - name: Publier l'infolettre de l'Assemblée du mois précédent
-        if: ${{ !cancelled() && steps.refresh.outcome == 'success' && steps.essais_abonnement.outcome == 'success' }}
-        continue-on-error: true
-        env:
-          SUPABASE_URL: ${{ secrets.SUPABASE_URL }}
-          SUPABASE_SERVICE_ROLE_KEY: ${{ secrets.SUPABASE_SERVICE_ROLE_KEY }}
-        run: node scripts/infolettre-assemblee.js --publier --si-nouveau
-
-      # Les deux étapes ci-dessus sont continue-on-error : sans cette alerte, un essai cassé
-      # sauterait la publication en silence et le run resterait vert.
-      - name: Alerter si l'infolettre n'a pas pu être publiée
-        if: ${{ !cancelled() && steps.essais_abonnement.outcome == 'failure' }}
-        run: |
-          echo "::error::Les essais du module « L'abonnement » ont échoué : l'infolettre de l'Assemblée N'A PAS été publiée ce matin."
-          echo "Lancer « npm run test:abonnement » en local pour voir lequel casse."
-          exit 1
+      # L'infolettre de l'Assemblée n'est PAS branchée ici : sans projets de loi ni votes, elle n'aurait
+      # rien à dire. Le script existe (scripts/infolettre-assemblee.js) ; reprendre les étapes de
+      # DossierNBrunswick quand il y aura une source.
 
       # Après le commit : si un ou des scrapers ont échoué, on marque quand même le run en
       # échec pour être alerté qu'une source est tombée. Le !cancelled() fait que l'étape parle

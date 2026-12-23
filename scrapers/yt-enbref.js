@@ -6,21 +6,13 @@
 // « 20 lignes d’IA c’est trop, personne va lire ça. Un récap du récap, en langage clair. »
 // La liste détaillée reste dans la carte, au clic.
 //
-// Deux écarts avec les autres sites, voulus.
-//
-//  1. LES DEUX TITRES SONT OFFICIELS. L’Assemblée législative du Yukon publie ses lois
-//     en français ET en anglais : le champ titleFrOfficiel vaut true pour les 108 projets. Chaque
-//     langue affiche donc son propre titre officiel, et le modèle reçoit le français.
-//
-//  2. LE RÉSUMÉ EST DANS bills.json, pas dans data/resumes.json : ce dernier ne couvre que 39
-//     projets, le champ summary en couvre 101. Il porte les puces, une par ligne.
+// Le résumé et les titres viennent de data/bills.json (scrapers/bills.js). Un projet sans résumé est sauté.
 //
 // Écrit data/bills-enbref.json : { id: { en, fr } }. Un projet qui a déjà sa phrase n’est pas
 // refait, donc un passage ne refacture jamais ce qui existe.
 // Nécessite ANTHROPIC_API_KEY (api.env ou l’environnement, jamais écrite dans le code).
 //
-// Usage : node scrapers/yt-enbref.js [--dry-run] [--limit 10] [--ids 61-3-19,61-3-20]
-// Le Yukon n’a qu’une législature en ligne, la 61e : pas d’archives à rattraper.
+// Usage : node scrapers/yt-enbref.js [--dry-run] [--limit 10] [--ids 36-1-3,36-1-4]
 
 import { readFileSync, writeFileSync, existsSync } from 'node:fs';
 import Anthropic from '@anthropic-ai/sdk';
@@ -44,7 +36,7 @@ Rules:
 - Say what would change and for whom. Keep the one key number if there is one (an amount, an age, a date).
 - Use the conditional ("permettrait", "obligerait", "créerait"): it is a proposal, not a law. Start with who is affected or what changes, never with "Ce projet de loi" or "Le projet".
 - Only facts from the official title and the summary. Never invent, never judge, no loaded verbs ("attaquer", "protéger", "sévir") unless the official text uses them.
-- In French the legislature is ALWAYS « Assemblée législative ». Never « Assemblée nationale », never « Chambre d'assemblée »: those are other provinces.
+- In French the legislature is ALWAYS « Assemblée législative ». Never « Assemblée nationale », never « Chambre d'assemblée »: those are elsewhere in Canada.
 - Then the same sentence in English, ${MAX_EN} characters at most, same meaning. Use "would".
 - French punctuation: never a semicolon. Never an em dash. Never a comma before « et ». Same in English: never a comma before "and", never an em dash.
 - Amounts in French are written « 6 000 $ », with a space and the sign after. In English, "$6,000".

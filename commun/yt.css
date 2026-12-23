@@ -1,11 +1,13 @@
 /* La feuille du Yukon, posée PAR-DESSUS commun/dq.css.
  *
  * dq.css est la copie conforme de DossierQuébec et ne se modifie jamais ici : un correctif de
- * DQ se recopie tel quel. Ce fichier ne fait que redéfinir ce que le design du N.-B. montre
- * (cahier du 7 nov. 2026, design-dossieryukon.zip) : la palette du drapeau, les polices
- * Barlow, des filets fins et des ombres douces au lieu des traits noirs et des ombres dures,
- * l'affiche tricolore de l'accueil et le filet tricolore du pied. Tout ce qu'il ne redéfinit
- * pas reste celui de DQ.
+ * DQ se recopie tel quel. Ce fichier ne redéfinit que ce que le design du Yukon change : la palette
+ * (le vert, le bleu et le jaune, aux couleurs du drapeau), les polices Barlow, des filets fins et des
+ * ombres douces. Tout ce qu'il ne redéfinit pas reste celui de DQ. Ni drapeau ni armoiries : seulement
+ * des couleurs et une ligne de montagnes. Un seul design pour les deux langues.
+ *
+ * Les noms --nb-* viennent de DossierNBrunswick, dont ce site est la copie. Ils sont gardés pour pouvoir
+ * recopier un correctif d'un site à l'autre. Ici : --nb-bleu porte le VERT, --nb-rouge porte le BLEU.
  *
  * Quatre blocs, dans cet ordre :
  *   1. les polices (Barlow prend la place d'Archivo, sans toucher aux règles de dq.css) ;
@@ -17,7 +19,7 @@
 /* ---------- 1. LES POLICES ----------
    dq.css nomme 'Archivo' et 'Archivo Narrow' dans plus de deux cents règles. Plutôt que de
    les réécrire, on donne ces deux noms aux fichiers Barlow : chaque règle de DQ tombe alors
-   sur la police du N.-B., y compris celles qu'un futur correctif ajoutera. Le gabarit ne
+   sur la police du site, y compris celles qu'un futur correctif ajoutera. Le gabarit ne
    charge plus Archivo chez Google, sinon les deux définitions se disputeraient le nom.
    Fichiers servis par le site (commun/polices/), licence SIL Open Font License. */
 @font-face{font-family:'Archivo'; font-weight:400; font-style:normal; font-display:swap; src:url(/commun/polices/barlow-400.woff2) format('woff2');}
@@ -36,13 +38,13 @@
 @font-face{font-family:'Barlow Condensed'; font-weight:600 900; font-style:normal; font-display:swap; src:url(/commun/polices/barlow-condensed-600.woff2) format('woff2');}
 
 /* ---------- 2. LA PALETTE ----------
-   Le drapeau : le bleu porte, le rouge signale, le jaune appelle à l'action. Mêmes jetons
+   Le vert porte, le bleu signale, le jaune appelle à l'action. Mêmes jetons
    que dq.css, nouvelles valeurs ; --nb-* pour ce que DQ n'a pas. */
 :root{
-  --nb-bleu:#0033a0;
-  --nb-bleu-fonce:#00226b;
-  --nb-bleu-nuit:#001a52;
-  --nb-rouge:#e4002b;
+  --nb-bleu:#00693e;
+  --nb-bleu-fonce:#004d2d;
+  --nb-bleu-nuit:#00321d;
+  --nb-rouge:#1d4f9e;
   /* Le rouge quand il sert d’ENCRE (un lien, un chiffre, un filet) et non de fond plein : les
      deux usages ne peuvent pas partager un jeton, puisqu’en thème sombre l’encre doit
      s’éclaircir et le fond rester profond. */
@@ -51,7 +53,7 @@
      replis #5B6570 et #fff, les mêmes dans les deux thèmes. */
   --muted:var(--slate);
   --bg:var(--card);
-  --nb-rouge-fonce:#9a001c;
+  --nb-rouge-fonce:#143a78;
   --nb-jaune:#ffd100;
   --nb-filet:rgba(29,31,32,.16);
   --nb-titre:'Barlow Condensed', system-ui, sans-serif;
@@ -64,15 +66,15 @@
   --line:#1d1f20;
   --line-soft:#e1e1e4;
   --slate:#5d5d60;
-  --sur-clair:#001a52;   /* le texte sur le jaune : bleu nuit */
+  --sur-clair:#00321d;   /* le texte sur le jaune : vert nuit */
   --sur-fonce:#ffffff;
-  --gold:#0033a0;
-  --gold-soft:#e8eefb;
-  --gold-bg:#0033a0;
-  --gold-hover:#00226b;
-  --gold-pale:#b9c8ee;
-  --gold-paler:#e8eefb;
-  --ink-bg:#001a52;
+  --gold:#00693e;
+  --gold-soft:#e3f1ea;
+  --gold-bg:#00693e;
+  --gold-hover:#004d2d;
+  --gold-pale:#b5d9c6;
+  --gold-paler:#e3f1ea;
+  --ink-bg:#00321d;
   --yellow:#ffd100;
   --green:#1f7a3f;
   --green-soft:#d3ecdc;
@@ -82,25 +84,25 @@
   --shadow-sm:0 1px 2px rgba(43,43,45,.14);
   --shadow-lg:0 3px 10px rgba(43,43,45,.16);
 }
-/* Le sombre du cahier : un bleu nuit, pas un gris. */
+/* Le sombre : un vert nuit, pas un gris. */
 html[data-theme="dark"]{
-  --nb-rouge-encre:#ff8a9b;
+  --nb-rouge-encre:#9cc3ff;
   --nb-filet:rgba(255,255,255,.18);
   --ink:#f1f1f3;
   --ink-2:#c9cbd1;
-  --paper:#071233;
-  --paper-2:#0b1840;
-  --card:#0e1c4a;
+  --paper:#06180f;
+  --paper-2:#0a2117;
+  --card:#0d2a1d;
   --line:#f1f1f3;
-  --line-soft:#1d2d63;
+  --line-soft:#1f4532;
   --slate:#9a9ea8;
-  --gold:#a9c0ff;
-  --gold-soft:#132a6b;
-  --gold-bg:#0033a0;
-  --gold-hover:#00226b;
-  --gold-pale:#b9c8ee;
-  --gold-paler:#e8eefb;
-  --ink-bg:#001a52;
+  --gold:#7fdcae;
+  --gold-soft:#14402b;
+  --gold-bg:#00693e;
+  --gold-hover:#004d2d;
+  --gold-pale:#b5d9c6;
+  --gold-paler:#e3f1ea;
+  --ink-bg:#00321d;
   --yellow:#ffd100;
   --green:#5fcb8a;
   --green-soft:#123a26;
@@ -111,15 +113,15 @@ html[data-theme="dark"]{
   --shadow-lg:0 3px 10px rgba(0,0,0,.6);
 }
 /* dq.css rétablit, dans ses bandes jaune et bleue en sombre, les couleurs CLAIRES de DQ en
-   dur : on y remet celles du N.-B. */
+   dur : on y remet celles du site. */
 html[data-theme="dark"] .band-yellow{
   --ink:#1d1f20; --ink-2:#424244; --line:#1d1f20; --line-soft:#e1e1e4;
   --slate:#5d5d60; --card:#ffffff; --paper:#f2f2f3; --paper-2:#f8f8f9;
-  --gold:#0033a0; --gold-soft:#e8eefb;
+  --gold:#00693e; --gold-soft:#e3f1ea; --nb-rouge-encre:#1d4f9e;
   --green:#1f7a3f; --green-soft:#d3ecdc; --red:#e4002b; --red-soft:#fde6ea;
   --nb-filet:rgba(29,31,32,.16);
 }
-html[data-theme="dark"] .band-blue{ --slate:#c9d5f2; --gold:#b9c8ee; }
+html[data-theme="dark"] .band-blue{ --slate:#cfe6da; --gold:#b5d9c6; }
 
 /* ---------- 3. LES FILETS ---------- */
 /* ==== FILETS : début (généré par scripts/yt-filets.js, ne pas modifier à la main) ==== */
@@ -325,16 +327,12 @@ h1, h2, h3, .hero-h1, .section-head h2, .view h2, .stat-cell b{
 .ticker{background:var(--nb-bleu-fonce); color:#fff; border-bottom:0;}
 .ticker-text{font-family:var(--nb-titre); font-size:12px; letter-spacing:.06em; padding:8px 0;}
 
-/* L'en-tête : un filet sous lui, la marque en Barlow Condensed avec le nom de la province
-   en rouge. */
+/* L'en-tête : un filet sous lui, la marque en Barlow Condensed avec le nom du territoire
+   en vert. */
 #dq-topbar{border-bottom:1px solid var(--nb-filet);}
 .brand-text .brand-title{font-family:var(--nb-titre); font-weight:600; font-size:22px; letter-spacing:.02em; text-transform:none; white-space:nowrap;}
-.brand-blue{color:var(--nb-rouge-encre);}
-html[data-theme="dark"] .brand-blue{color:#ff8a9b;}
-/* L'étoile jaune du drapeau devant le nom, à la place de la feuille d'érable de DQ (Martin,
-   7 nov. 2026). Décor seulement. La feuille d'érable reste après le nom : c'est la passerelle
-   vers DossierCanada (Martin, 8 nov. 2026). */
-.brand-text .brand-title::before{content:'★'; color:var(--nb-jaune); margin-right:8px;}
+.brand-blue{color:var(--gold);}
+/* La feuille d'érable reste après le nom : c'est la passerelle vers DossierCanada. */
 
 /* Les onglets : numérotés, le numéro en rouge ; l'onglet courant en bleu, sans pastille. */
 nav.tabs a{font-family:var(--nb-titre); font-weight:600; font-size:14px; padding:6px 6px; border-color:transparent;}
@@ -379,7 +377,7 @@ nav.tabs a, .nav-villes{padding:6px 5px;}
 .theme-toggle{width:30px; height:30px;}
 .lang-toggle{border:0; padding:5px 4px; font-size:14px; letter-spacing:.04em;}
 
-/* L'affiche de l'accueil : trois colonnes — bleu (titre et étoile), papier (chapô et
+/* L'affiche de l'accueil : trois colonnes — vert (titre et montagnes), papier (chapô et
    bouton), rouge (les trois chiffres). Les blocs sont ceux de DQ ; seule leur disposition
    change. Sur ordinateur, l'affiche reste dans la largeur du contenu (Martin, 7 nov. 2026 : pas
    pleine largeur) ; sur téléphone, elle touche les bords. */
@@ -394,7 +392,7 @@ nav.tabs a, .nav-villes{padding:6px 5px;}
   display:grid; grid-template-columns:1fr 1fr; grid-template-rows:auto 1fr; padding:0; min-height:680px;
   /* Martin (3 déc. 2026) : même hauteur en français et en anglais. Puis « plus haut » (740), puis « moins haut » : 680 px dans les deux langues. */
 }
-/* Le surtitre (législature · session), en haut du bloc bleu. */
+/* Le surtitre (législature · session), en haut du bloc vert. */
 #view-apercu .hero-session{
   grid-column:1; grid-row:1; margin:0; padding:56px 44px 12px; background:var(--nb-bleu); color:#fff;
   font-family:var(--nb-titre); font-weight:600; font-size:12px; letter-spacing:.1em; text-transform:uppercase; opacity:1;
@@ -406,11 +404,11 @@ nav.tabs a, .nav-villes{padding:6px 5px;}
   padding:0 44px 56px; font-size:clamp(38px, 5vw, 64px); line-height:.98; letter-spacing:.01em;
 }
 #view-apercu .hero-session[hidden] + .hero-h1{grid-row:1 / 3; padding-top:56px;}
-/* L'étoile du drapeau, en bas à droite du bloc bleu : décor seulement. */
+/* Une ligne de montagnes, en bas à droite du bloc vert : décor seulement. */
 #view-apercu .hero-h1::after{
-  content:''; position:absolute; right:-60px; bottom:-60px; width:300px; height:300px;
-  background:var(--nb-jaune); opacity:.9; pointer-events:none;
-  clip-path:polygon(50% 0%, 61% 35%, 98% 35%, 68% 57%, 79% 91%, 50% 70%, 21% 91%, 32% 57%, 2% 35%, 39% 35%);
+  content:''; position:absolute; left:0; right:0; bottom:0; height:min(27%, 170px);
+  background:var(--nb-jaune); opacity:.92; pointer-events:none;
+  clip-path:polygon(0% 100%, 0% 72%, 17% 46%, 27% 60%, 52% 8%, 70% 48%, 79% 36%, 100% 74%, 100% 100%);
 }
 #view-apercu .hero-h1 > span{position:relative; z-index:1;}
 #view-apercu .hero-h1 .hero-sujet{
@@ -509,7 +507,7 @@ footer::before{
   color:var(--nb-rouge-encre); background:transparent; border:0; padding:0; margin:0 0 10px;
   font-family:var(--nb-titre); font-weight:600; font-size:13px; letter-spacing:.1em;
 }
-html[data-theme="dark"] .hero-h1 .hero-sujet{color:#ff8a9b;}
+html[data-theme="dark"] .hero-h1 .hero-sujet{color:var(--nb-rouge-encre);}
 .hero-outline{-webkit-text-stroke:0; color:inherit;}
 .hero-blue{color:var(--gold);}
 .hero-h1-md{
@@ -517,9 +515,9 @@ html[data-theme="dark"] .hero-h1 .hero-sujet{color:#ff8a9b;}
   border-bottom:2px solid var(--nb-bleu); padding-bottom:10px;
 }
 
-/* Le sombre : le rouge du drapeau passe sous le seuil de lecture sur le bleu nuit, on prend
+/* Le sombre : le bleu passe sous le seuil de lecture sur le vert nuit, on prend
    sa version claire pour les petits textes (numéros d'onglet)  */
-html[data-theme="dark"] nav.tabs a .n{color:#ff8a9b;}
+html[data-theme="dark"] nav.tabs a .n{color:var(--nb-rouge-encre);}
 html[data-theme="dark"] .hero-h1-md, html[data-theme="dark"] .section-head{border-bottom-color:var(--gold);}
 
 /* dq.css fait défiler la barre d'onglets à l'horizontale ; la liste des villes, qui s'ouvre
@@ -544,8 +542,8 @@ html[data-theme="dark"] .hero-h1-md, html[data-theme="dark"] .section-head{borde
 #view-apercu .calendar-box.nb-etat{display:flex; align-items:center; gap:16px; background:var(--gold-soft); color:var(--nb-bleu-fonce); border:0; border-radius:0; box-shadow:none; padding:14px 20px; margin:36px 0 0;}
 #view-apercu .calendar-box.nb-etat::before{content:''; flex:none; width:10px; height:10px; background:var(--nb-rouge);}
 #view-apercu .calendar-box.nb-etat .status{font-family:'Barlow',system-ui,sans-serif; font-size:14px; font-weight:400; line-height:1.55; color:var(--nb-bleu-fonce); margin:0;}
-html[data-theme="dark"] #view-apercu .calendar-box.nb-etat{background:#13286a; color:#dbe4ff;}
-html[data-theme="dark"] #view-apercu .calendar-box.nb-etat .status{color:#dbe4ff;}
+html[data-theme="dark"] #view-apercu .calendar-box.nb-etat{background:#14402b; color:#dff3e8;}
+html[data-theme="dark"] #view-apercu .calendar-box.nb-etat .status{color:#dff3e8;}
 
 /* 2. Les projets signalés par les citoyen·ne·s. */
 #view-apercu .nb-signales{margin:40px 0 0;}
@@ -563,12 +561,12 @@ html[data-theme="dark"] #view-apercu .calendar-box.nb-etat .status{color:#dbe4ff
 #view-apercu .nb-agir{display:flex; flex-wrap:wrap; gap:6px; margin:14px 0 0; font-size:13px; color:var(--slate);}
 #view-apercu .nb-agir a{color:var(--nb-bleu-fonce); text-decoration:underline;}
 html[data-theme="dark"] #view-apercu .nb-agir a{color:var(--gold);}
-/* Thème sombre : le bleu et le rouge foncés du drapeau disparaissaient sur la carte sombre (Martin, 8 nov. 2026). */
+/* Thème sombre : les couleurs foncées disparaissaient sur la carte sombre (Martin, 8 nov. 2026). */
 html[data-theme="dark"] #view-apercu .ch-card{box-shadow:0 0 0 1px rgba(255,255,255,.14);}
 html[data-theme="dark"] #view-apercu .ch-num,
 html[data-theme="dark"] #view-apercu .ch-demand{color:var(--gold);}
-html[data-theme="dark"] #view-apercu .ch-badge{color:#ff6b80;}
-html[data-theme="dark"] #view-apercu .ch-stage{background:#5a1420; color:#ffd0d7;}
+html[data-theme="dark"] #view-apercu .ch-badge{color:var(--nb-rouge-encre);}
+html[data-theme="dark"] #view-apercu .ch-stage{background:#1a3866; color:#dbe8ff;}
 
 /* 3. Projets récents (2/3) et les deux boîtes (1/3). Les cartes n'ont pas de colonne de droite. */
 .nb-recents{display:grid; grid-template-columns:minmax(0,2fr) minmax(0,1fr); gap:48px; align-items:start; padding:48px 0 56px;}
@@ -579,8 +577,8 @@ html[data-theme="dark"] #view-apercu .ch-stage{background:#5a1420; color:#ffd0d7
 .nb-boite{position:relative; overflow:hidden; padding:24px; color:#fff; border:0; box-shadow:none;}
 .nb-boite.promo-accueil{background:var(--nb-bleu);}
 .nb-boite.nb-commandite{background:var(--nb-rouge);}
-/* L'étoile jaune de la maquette, coupée par le coin de la boîte bleue. */
-.nb-boite.promo-accueil::after{content:''; position:absolute; top:-30px; right:-30px; width:120px; height:120px; background:var(--nb-jaune); clip-path:polygon(50% 0%, 61% 35%, 98% 35%, 68% 57%, 79% 91%, 50% 70%, 21% 91%, 32% 57%, 2% 35%, 39% 35%);}
+/* La même ligne de montagnes, en bas de la boîte. */
+.nb-boite.promo-accueil::after{content:''; position:absolute; bottom:0; right:0; width:130px; height:44px; background:var(--nb-jaune); clip-path:polygon(0% 100%, 0% 72%, 17% 46%, 27% 60%, 52% 8%, 70% 48%, 79% 36%, 100% 74%, 100% 100%);}
 .nb-boite .promo-sur{position:relative; z-index:1; margin:0 0 6px; font-family:'Barlow',system-ui,sans-serif; font-weight:600; font-size:12px; letter-spacing:.1em; text-transform:uppercase; color:var(--nb-jaune);}
 .nb-boite h2{position:relative; z-index:1; margin:0 0 8px; max-width:none; font-family:var(--nb-titre); font-weight:600; font-size:24px; line-height:1; letter-spacing:-.015em; text-transform:uppercase; color:#fff;}
 .nb-boite.promo-accueil h2{max-width:220px;}
@@ -647,7 +645,7 @@ html[data-theme="dark"] #band-mission .compare-col:last-child .tag{color:var(--g
 .nb-ligne > summary::-webkit-details-marker{display:none;}
 .nb-ligne-num{font-family:var(--nb-titre); font-weight:600; font-size:24px; color:var(--nb-bleu); white-space:nowrap;}
 .nb-ligne-titre{font-size:16px; font-weight:500; line-height:1.45; color:var(--ink);}
-.nb-ligne-etape{font-size:11px; padding:3px 10px; letter-spacing:.04em; text-transform:uppercase; white-space:nowrap; background:#e8eefb; color:#00226b;}
+.nb-ligne-etape{font-size:11px; padding:3px 10px; letter-spacing:.04em; text-transform:uppercase; white-space:nowrap; background:#e3f1ea; color:#004d2d;}
 .nb-ligne-etape sup{font-size:.75em; line-height:0; text-transform:none;}
 .nb-ligne-sanctionne{background:#1d1f20; color:#fff;}
 .nb-ligne-arret{background:#fde6ea; color:#9a001c;}
@@ -670,10 +668,10 @@ html[data-theme="dark"] .nb-ligne-num, html[data-theme="dark"] .nb-ligne-fleche,
   .nb-ligne-meta{white-space:normal;}
 }
 
-/* Mon dossier, « Pour commencer » : deux cartes (pas de projet de ville au N.-B.). */
+/* Mon dossier, « Pour commencer » : deux cartes (pas de projet de ville au Yukon). */
 @media (min-width:761px){ .mdr-cartes{grid-template-columns:repeat(2, minmax(0,1fr));} }
 
-/* La feuille d'érable collée au nom, à la même distance que l'étoile (Martin, 8 nov. 2026). */
+/* La feuille d'érable collée au nom, comme chez DossierQuébec (Martin, 8 nov. 2026). */
 #dq-topbar .brand .maple-flip{margin-left:-6px;}
 html.entete-etroite #dq-topbar .brand .maple-flip,
 html.etroit #dq-topbar .brand .maple-flip{margin-left:0;}
@@ -686,150 +684,19 @@ html.etroit #dq-topbar .brand .maple-flip{margin-left:0;}
    overflow-x:auto force overflow-y:auto, donc le panneau qui descend sous la barre était découpé.
    Il ne s'ouvrait pas : on ne voyait qu'une barre de défilement grise en travers des onglets.
 
-   La pastille de dq.css prend var(--gold), qui vaut le bleu du drapeau ici : on la laisse bleue et
-   on la fait virer au rouge au survol. Les règles de .nav-villes (texte encre, rouge au survol)
-   restent pour la version en onglet, d'où la portée .brand qui les bat sans les effacer. */
+   Verte, elle vire au bleu au survol. */
 .brand .city-flip{background:var(--nb-bleu); color:#fff;}
 .brand .city-flip:hover,
 .brand .villes-menu[open] .city-flip{background:var(--nb-rouge); color:#fff;}
 .brand .villes-menu ul{left:0; right:auto;}
 
 
-/* ---------- « REPRÉSENTEZ VOTRE VILLE » (9 novembre 2026) ----------
-   Le tableau des quinze villes et les quatre états relevés le 8 novembre : permission écrite
-   exigée, accès bloqué, rien de publié depuis 2023, procès-verbaux numérisés. Une ville sans
-   marque se livre telle quelle — on ne décore pas ce qui va bien. */
+/* ---------- « REPRÉSENTEZ VOTRE VILLE » ---------- */
 .rtv-menu{border-top:1px solid var(--line-soft); padding:12px 0 4px;}
 .rtv-menu-titre{cursor:pointer; font-weight:700; font-family:var(--nb-titre); font-size:17px; color:var(--ink);}
-.rtv-villes{width:100%; border-collapse:collapse; font-size:13.5px; margin-top:10px;}
-.rtv-villes th{
-  text-align:left; padding:6px 8px; font-size:11px; font-weight:700;
-  letter-spacing:.08em; text-transform:uppercase; color:var(--slate);
-  border-bottom:1px solid var(--line-soft);
-}
-.rtv-villes td{padding:7px 8px; border-bottom:1px solid var(--line-soft);}
-.rtv-villes th:first-child, .rtv-villes td:first-child{width:34px; color:var(--slate);}
-.rtv-villes th:last-child, .rtv-villes td:last-child{text-align:right; white-space:nowrap;}
-.rtv-villes-titre{margin:16px 0 0; font-size:14px;}
-.rtv-archaique-legende{display:block; margin-top:4px; font-weight:400; font-size:12px; color:var(--slate);}
-
-/* Les étiquettes d'état. */
-.rtv-etat{
-  display:inline-block; padding:1px 6px; border:1px solid currentColor;
-  font-size:10px; font-weight:700; letter-spacing:.08em; text-transform:uppercase;
-  white-space:nowrap; text-decoration:none;
-}
-.rtv-permission .rtv-etat{background:var(--nb-jaune); color:var(--sur-clair); border-color:var(--sur-clair);}
-.rtv-bloquee .rtv-etat{color:var(--nb-rouge-encre); border-color:var(--nb-rouge-encre);}
-.rtv-bloquee td{color:var(--slate);}
-.rtv-barree td{color:var(--slate); text-decoration:line-through;}
-.rtv-barree .rtv-etat{color:var(--slate); border-color:var(--slate);}
-.rtv-archaique td{background:var(--paper);}
-.rtv-archaique-puce{display:inline-block; width:12px; height:12px; background:var(--paper); border:1px solid var(--line-soft); vertical-align:-2px;}
-.rtv-legende{list-style:none; margin:14px 0 0; padding:0; display:grid; gap:7px; font-size:12.5px; color:var(--slate);}
-.rtv-legende .rtv-etat{margin-right:7px;}
-.rtv-legende li{text-decoration:none;}
 
 
-/* ---------- LA BASCULE DE LANGUE EN DRAPEAUX (Martin, 9 nov. 2026) ----------
-   Une case, celle de l'autre langue (posée par commun/dq.js) : FR = drapeau acadien, EN = drapeau
-   du N.-B. */
-.lang-toggle.lang-drapeaux{display:inline-flex; align-items:stretch; gap:0; padding:0; border:1px solid var(--nb-filet); background:transparent;}
-.lang-toggle.lang-drapeaux:hover{background:transparent;}
-.lang-drapeaux .lg{display:inline-flex; align-items:center; gap:4px; padding:4px 8px; color:var(--ink);}
-.lang-drapeaux .lg b{font-family:var(--nb-titre); font-weight:600; font-size:13px; letter-spacing:.04em; margin-left:2px;}
-.lang-drapeaux .lg-drapeau{display:block; height:14px; width:auto; box-shadow:0 0 0 1px rgba(0,0,0,.15);}
-.lang-drapeaux:hover{border-color:var(--gold);}
-.lang-drapeaux:hover .lg{color:var(--gold);}
-
-
-/* ---------- LE DESIGN ANGLAIS : LE DRAPEAU DU YUKON (Martin, 9 nov. 2026) ----------
-   Le français garde le drapeau acadien (bleu, étoile) ; l'anglais prend le rouge et l'or du
-   drapeau du N.-B., d'après la maquette du design. Tout passe par html[lang="en"], que dq.js
-   tient à jour. Les jetons --nb-bleu* gardent leur nom : ici, ils portent le rouge. */
-html[lang="en"]{
-  --nb-rouge-encre:#cf142b;
-  --nb-bleu:#cf142b;
-  --nb-bleu-fonce:#a50f22;
-  --nb-bleu-nuit:#3d0a10;
-  --nb-rouge:#cf142b;
-  --nb-rouge-fonce:#a50f22;
-  --nb-jaune:#ffd200;
-  --yellow:#ffd200;
-  --sur-clair:#1d1f20;
-  --gold:#cf142b;
-  --gold-soft:#fff4c2;
-  --gold-bg:#cf142b;
-  --gold-hover:#a50f22;
-  --gold-pale:#f3bab4;
-  --gold-paler:#fdeaec;
-  --ink-bg:#3d0a10;
-  --nb-vagues:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 200 90'%3E%3Cg fill='none' stroke='%23ffd200' stroke-width='9' stroke-linecap='round'%3E%3Cpath d='M6 15q22-13 44 0t44 0 44 0 44 0'/%3E%3Cpath d='M6 45q22-13 44 0t44 0 44 0 44 0'/%3E%3Cpath d='M6 75q22-13 44 0t44 0 44 0 44 0'/%3E%3C/g%3E%3C/svg%3E");
-}
-html[lang="en"][data-theme="dark"]{
-  --nb-rouge-encre:#ff7a8a;
-  --paper:#232425;
-  --paper-2:#2a2b2d;
-  --card:#323336;
-  --line-soft:#46484b;
-  --slate:#a6a8ab;
-  --nb-filet:rgba(255,255,255,.18);
-  --gold:#ff7a8a;
-  --gold-soft:#44464a;
-  --gold-bg:#cf142b;
-  --gold-hover:#a50f22;
-  --ink-bg:#1c1d1f;
-  --nb-bleu-nuit:#1c1d1f;
-  --red-soft:#5a1420;
-}
-html[lang="en"][data-theme="dark"] .band-yellow{--gold:#cf142b; --gold-soft:#fff4c2;}
-html[lang="en"][data-theme="dark"] .band-blue{--gold:#ffd200;}
-
-/* L'en-tête : pas d'étoile acadienne devant le nom. */
-html[lang="en"] .brand-text .brand-title::before{content:none;}
-
-/* L'affiche : bloc rouge aux vagues dorées, chiffres sur le jaune, chapô sans surligneur. */
-html[lang="en"] #view-apercu .hero-h1::after{
-  right:-12px; bottom:-18px; width:250px; height:112px; opacity:1; clip-path:none;
-  background:var(--nb-vagues) no-repeat center / contain;
-}
-html[lang="en"] #view-apercu .hero-manifesto p b{background:none; padding:0; color:var(--ink);}
-html[lang="en"] #view-apercu .stat-band{background:var(--nb-jaune); color:#1d1f20;}
-html[lang="en"] #view-apercu .stat-cell + .stat-cell{border-color:rgba(29,31,32,.22);}
-html[lang="en"] #view-apercu .stat-cell b,
-html[lang="en"] #view-apercu .stat-cell span{color:#1d1f20;}
-@media (max-width:900px){ html[lang="en"] #view-apercu .hero-h1::after{width:170px; height:76px; right:-8px; bottom:-12px;} }
-
-/* Le bandeau d'état : jaune pâle, texte rouge foncé. */
-html[lang="en"] #view-apercu .calendar-box.nb-etat,
-html[lang="en"] #view-apercu .calendar-box.nb-etat .status{color:#8a0d1d;}
-html[lang="en"][data-theme="dark"] #view-apercu .calendar-box.nb-etat{background:#44464a;}
-html[lang="en"][data-theme="dark"] #view-apercu .calendar-box.nb-etat,
-html[lang="en"][data-theme="dark"] #view-apercu .calendar-box.nb-etat .status{color:#f0f0f1;}
-
-/* Les étapes des projets récents : pastille jaune pâle. */
-html[lang="en"] .nb-ligne-etape{background:#fff1b8; color:#6b4f00;}
-html[lang="en"] .nb-ligne-sanctionne{background:#1d1f20; color:#fff;}
-
-/* Les deux boîtes : « Follow » en rouge aux vagues, la commandite en jaune. */
-html[lang="en"] .nb-boite.promo-accueil::after{
-  top:-14px; right:-16px; width:140px; height:63px; clip-path:none;
-  background:var(--nb-vagues) no-repeat center / contain;
-}
-html[lang="en"] .nb-boite.promo-accueil .promo-compte .account-btn{background:transparent;}
-html[lang="en"] .nb-boite.nb-commandite{background:var(--nb-jaune); color:#1d1f20;}
-html[lang="en"] .nb-boite.nb-commandite .promo-sur{color:#a50f22;}
-html[lang="en"] .nb-boite.nb-commandite h2,
-html[lang="en"] .nb-boite.nb-commandite .promo-texte,
-html[lang="en"] .nb-commandite-villes{color:#1d1f20;}
-html[lang="en"] #view-apercu .nb-boite.nb-commandite .hero-cta{background:var(--nb-rouge); color:#fff;}
-html[lang="en"] #view-apercu .nb-boite.nb-commandite .hero-cta:hover{background:var(--nb-rouge-fonce); color:#fff;}
-
-/* Le pied : filet rouge à gauche, jaune à droite. */
-html[lang="en"] footer::before{background:linear-gradient(90deg, var(--nb-rouge) 0 33.333%, transparent 33.333% 66.666%, var(--nb-jaune) 66.666%);}
-html[lang="en"][data-theme="dark"] .nb-ligne-sur{color:#ff7a8a;}
-
-/* « Cities » à côté du nom, en anglais : la pastille rouge, plus grosse (Martin). */
+/* « Cities » à côté du nom, en anglais : la pastille, plus grosse (Martin). */
 html[lang="en"] .brand .city-flip{height:32px; padding:0 16px; border-radius:16px !important; font-size:13px; gap:7px;}
 html[lang="en"] .brand .city-flip::after{border-left-width:5px; border-right-width:5px; border-top-width:6px;}
 /* « Villes », en français : un peu plus d'air à gauche du mot (Martin). */
@@ -890,16 +757,16 @@ html[data-theme="dark"] #view-apercu .ch-badge.ch-rang{color:var(--gold);}
 #band-actu .nb-motion-corps p{font-size:14px; color:#fff;}
 #band-actu .nb-motion-corps p.nb-motion-source{font-size:12.5px;}
 .nb-motion-source a{color:inherit; text-decoration:underline;}
-/* Sur la bande bleue, --gold vaut le bleu du N.-B. : le jaune des dates du fil. */
+/* Sur la bande verte, --gold vaut le vert : le jaune des dates du fil. */
 #band-actu .nb-motion summary::before{color:var(--nb-jaune);}
 #band-actu .nb-motion summary:focus-visible{outline-color:var(--nb-jaune);}
 /* Martin (3 déc. 2026) : la source surlignée en jaune, texte bleu foncé. */
 #band-actu .nb-motion-corps p.nb-motion-source{display:inline-block; background:var(--nb-jaune); color:var(--nb-bleu); padding:2px 6px; font-size:13px;}
 #band-actu .nb-motion-source a{color:var(--nb-bleu);}
 
-/* (Martin, 3 déc. 2026) : le lien vers le drapeau, à droite dans l'encadré sous l'affiche. */
-#view-apercu .calendar-box.nb-etat .nb-drapeau-lien{margin-left:auto; flex:none; font-family:'Barlow',system-ui,sans-serif; font-size:14px; color:inherit; text-decoration:underline; text-underline-offset:3px;}
-#view-apercu .calendar-box.nb-etat .nb-drapeau-lien:hover{color:var(--nb-rouge);}
+/* L'avis « site incomplet », tout de suite sous l'affiche. */
+#view-apercu #avisIncomplet{font-size:16px; line-height:1.5; color:var(--ink); border-left:6px solid var(--nb-rouge); margin:20px 0;}
+#lienTousVotes[hidden], .prerendu[hidden], .legende-presence[hidden], .sort-toggle[hidden], .tri-vote:empty{display:none !important;}
 
 /* ===== 5 déc. 2026 : audit de Clara, repris de l'Alberta (lui-même repris des corrections de DQ du 4 déc.) ===== */
 /* Lien « Aller au contenu » : caché jusqu'à la première touche Tab. */
@@ -967,7 +834,9 @@ html.etroit .city-flip{padding:0 6px;}
 /* Accueil, téléphone : les chiffres clés montent juste sous le grand titre. L'affiche se « dissout »
    (display:contents) pour que ses blocs et la bande de chiffres s'ordonnent ensemble ; chacun reprend
    la pleine largeur que l'affiche lui donnait. Le hero sur ordinateur ne change pas. */
+/* Au téléphone, le bloc est bas : la ligne se tasse à droite, à côté du sous-titre. */
 @media (max-width:900px){
+  #view-apercu .hero-h1::after{left:auto; width:38%; height:34%;}
   #view-apercu{display:flex; flex-direction:column;}
   #view-apercu > *{order:10;}
   #view-apercu > .hero-poster{display:contents;}
@@ -976,6 +845,7 @@ html.etroit .city-flip{padding:0 6px;}
   #view-apercu .hero-h1{order:2;}
   #view-apercu > .stat-band{order:3;}
   #view-apercu .hero-row{order:4;}
+  #view-apercu > #avisIncomplet{order:5;}
 }
 
 /* Fiche de projet de loi : à l'arrivée, le numéro et le titre ne glissent plus sous l'en-tête collant. */

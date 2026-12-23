@@ -25,13 +25,8 @@ export const NOM_SITE = 'DossierYukon';
 // Le code du site dans les deux tables d'infolettre, partagées par les 8 sites Dossier sur un seul
 // projet Supabase (supabase-schema-infolettre-site.sql). Sans lui, chaque site lit et écrit la file
 // des autres. Deux lettres, vérifiées par un check en base.
-export const CODE_SITE = 'nb';
-// DossierYukon a un volet de ville (Fredericton), mais RIEN ne produit encore de
-// numéro pour lui : aucun script, aucune étape dans le workflow. Il s'ajoutera ici le jour où
-// son volet en produira, comme le dit la règle ci-dessus.
-// La liste copiée de DossierQuébec contenait « Québec » et « Montréal », et api/infolettre.js
-// la sert telle quelle au formulaire d'inscription : deux villes du Québec s'offraient en
-// courriel sur un site du Yukon. Vidées le 17 déc. 2026.
+export const CODE_SITE = 'yt';
+// Aucun volet de ville au Yukon : seule l'infolettre de l'Assemblée est offerte.
 export const VILLES_INFOLETTRE = { [ASSEMBLEE]: "Assemblée législative du Yukon" };
 // Une ligne propre à une ville, affichée sous son nom partout où on s'inscrit. Vide ici : la
 // légende qui s'y trouvait parlait des procès-verbaux de Montréal.
@@ -93,8 +88,7 @@ export const TYPES_INFOLETTRE = {
 // Les arrondissements de chaque ville : la clé sert à l'inscription, `instance` à retrouver leurs
 // décisions dans les données du volet. Une ville sans arrondissements n'offre pas cette sorte.
 export const ARRONDISSEMENTS = {
-  // Vidé le 17 déc. 2026 : ce bloc listait les 6 arrondissements de Québec et les 19 de
-  // Montréal, repris de DossierQuébec. Fredericton n'a pas d'arrondissement.
+  // Aucune ville, donc aucun arrondissement.
 };
 
 // Ce qu'une ville offre : les sortes valides, et ses arrondissements s'il y en a.

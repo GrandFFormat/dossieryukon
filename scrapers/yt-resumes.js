@@ -1,10 +1,11 @@
 // Scraper — les résumés en langage clair des projets de loi.
 //
-// CE QUE FAIT CE SCRIPT. Pour chaque projet de loi, il lit le TEXTE OFFICIEL publié par
-// l'Assemblée et demande à Claude d'en tirer trois à sept puces en langage courant. Une
-// fois PAR LANGUE, à partir du texte officiel DE CETTE LANGUE — le Yukon
-// publie ses lois en français et en anglais, les deux font également foi, et traduire une
-// traduction ajouterait une couche d'erreur pour rien.
+// CE QUE FAIT CE SCRIPT. Pour chaque projet de loi, il lit le TEXTE OFFICIEL et demande à Claude d'en tirer trois à sept puces en langage courant. Une
+// fois PAR LANGUE, à partir du texte officiel DE CETTE langue.
+//
+// D'OÙ VIENT LE TEXTE. Le site de l'Assemblée refuse les robots (403) : ce script ne va RIEN chercher
+// sur le web. Une personne dépose le texte dans data/textes/<législature>-<session>-<numéro>-<langue>.txt
+// (dossier ignoré par git). Pas de fichier, pas de résumé.
 //
 // CE QUE LE RÉSUMÉ N'EST PAS : une donnée officielle. Il est marqué, daté, le modèle est
 // nommé, et la fiche renvoie toujours au texte de l'Assemblée. La consigne interdit
@@ -18,7 +19,7 @@
 //   2. dire quand le texte a été tronqué, et le dire SUR LA FICHE ;
 //   3. relire dix résumés à la main avant de publier les autres ;
 //   4. un omnibus se résume section par section, depuis son sommaire — jamais depuis un
-//      texte tronqué. Au N.-B., aucun projet n'est publié comme omnibus : si un texte
+//      texte tronqué. Si un texte
 //      dépasse le plafond, on le dit plutôt que de faire semblant.
 //
 // L'ARGENT. Rien n'est jamais repayé : l'empreinte d'un résumé porte le numéro du projet,
@@ -34,20 +35,16 @@
 //   node scrapers/yt-resumes.js                 tout ce qui manque
 //   node scrapers/yt-resumes.js --langue fr     une seule langue
 
-import { readFileSync, writeFileSync, existsSync, mkdirSync } from 'node:fs';
+import { readFileSync, writeFileSync, existsSync } from 'node:fs';
 import { createHash } from 'node:crypto';
-import { load } from 'cheerio';
 import Anthropic from '@anthropic-ai/sdk';
-import { lire } from './yt-commun.js';
 
 const ecrireJson = (chemin, donnees) => writeFileSync(chemin, `${JSON.stringify(donnees, null, 1)}\n`, 'utf8');
 
-// (8 nov. 2026) repris de la version précédente du site (étiquette sauvegarde-avant-copie-dq-
-// 2026-11-07) et branché sur data/bills.json, toutes sessions. Clé d'un résumé : « 61-2-45-fr ».
-// Les résumés de la 3e session faits le 7 nov. gardent leur ancienne clé (« 14-fr ») : bills.js lit les deux.
+// Clé d'un résumé : « 36-1-3-fr » (législature, session, numéro, langue). scrapers/bills.js la relit.
 const SOURCE = 'data/bills.json';
 const SORTIE = 'data/resumes.json';
-const CACHE_TEXTES = 'data/textes';
+const DOSSIER_TEXTES = 'data/textes';
 
 const MODELE = 'claude-sonnet-5';
 const VERSION_CONSIGNE = 1;        // à incrémenter quand la consigne change
@@ -79,7 +76,7 @@ Format :
 Sur le fond :
 - Résume UNIQUEMENT ce que le texte fourni dit vraiment. N'invente rien, ne déduis rien, n'ajoute rien qui vienne de tes connaissances.
 - Reste neutre : aucun jugement de valeur (bon/mauvais, attendu/controversé), aucune opinion, aucun verdict sur quiconque.
-- Ne décris pas le processus législatif (lectures, comité, sanction royale) — le site le montre déjà ailleurs. Dis ce que le projet FAIT.
+- Ne décris pas le processus législatif (lectures, comité, sanction) — le site le montre déjà ailleurs. Dis ce que le projet FAIT.
 - Privilégie les changements concrets qui touchent les gens — montants, obligations, interdictions, nouveaux organismes, dates — plutôt que la mécanique juridique.
 - Ne recalcule et n'arrondis jamais un chiffre : recopie-le tel que le texte le donne.
 - Si le texte est procédural, trop court ou trop technique pour être résumé honnêtement, mets sansContenu à vrai et ne renvoie aucune puce. C'est une réponse valable, et meilleure qu'un remplissage.`,
@@ -96,7 +93,7 @@ Format:
 Substance:
 - Summarise ONLY what the supplied text actually says. Never invent, never infer, never add context from your own knowledge.
 - Stay neutral: no value judgement (good/bad, welcome/controversial), no opinion, no verdict on anyone.
-- Do not describe the legislative process (readings, committee, royal assent) — the site already shows that elsewhere. Say what the bill DOES.
+- Do not describe the legislative process (readings, committee, assent) — the site already shows that elsewhere. Say what the bill DOES.
 - Prefer concrete changes that reach people — amounts, obligations, prohibitions, new bodies, dates — over legal machinery.
 - Never recompute or round a figure: copy it as the text gives it.
 - If the text is procedural, too short or too technical to summarise honestly, set sansContenu to true and return no bullets. That is a valid answer, and a better one than padding.`,
@@ -134,28 +131,10 @@ const outil = (langue) => {
 
 const empreinte = (s) => createHash('sha256').update(s).digest('hex').slice(0, 16);
 
-/**
- * Le texte officiel d'un projet, dans une langue. Gardé en cache sur disque : on ne
- * redemande jamais deux fois le même document à l'Assemblée.
- */
-async function texteOfficiel(projet, langue) {
-  const url = langue === 'fr' ? projet.texteHtmlFr : projet.texteHtmlEn;
-  if (!url) return null;
-
-  mkdirSync(CACHE_TEXTES, { recursive: true });
-  const chemin = `${CACHE_TEXTES}/${projet.legislature}-${projet.introSession}-${projet.num}-${langue}.txt`;
-  if (existsSync(chemin)) return readFileSync(chemin, 'utf8');
-
-  const html = await lire(url);
-  const $ = load(html);
-  $('script, style, nav, header, footer').remove();
-  const brut = ($('body').text() || '')
-    .replace(/ /g, ' ')
-    .replace(/[ \t]+/g, ' ')
-    .replace(/\n{3,}/g, '\n\n')
-    .trim();
-  writeFileSync(chemin, brut, 'utf8');
-  return brut;
+/** Le texte officiel d'un projet, dans une langue : le fichier déposé à la main, sinon rien. */
+function texteOfficiel(projet, langue) {
+  const chemin = `${DOSSIER_TEXTES}/${projet.legislature}-${projet.introSession}-${projet.num}-${langue}.txt`;
+  return existsSync(chemin) ? readFileSync(chemin, 'utf8').trim() || null : null;
 }
 
 /* ─── Le travail ──────────────────────────────────────────────────────────── */
@@ -182,17 +161,17 @@ async function main() {
   const aFaire = [];
   for (const projet of projetsFichier.bills) {
     projet.numero = `${projet.legislature}-${projet.introSession}-${projet.num}`;
-    // Déjà résumé (la 3e session, faite le 7 nov. sous l'ancienne clé) : rien à repayer.
+    // Déjà résumé : rien à repayer.
     if (projet.summary && projet.summaryEn) continue;
     for (const langue of langues) {
-      const texte = await texteOfficiel(projet, langue);
+      const texte = texteOfficiel(projet, langue);
       if (!texte) {
-        console.log(`  projet ${projet.numero} (${langue}) — aucun texte officiel publié`);
+        console.log(`  projet ${projet.numero} (${langue}) — aucun texte déposé dans data/textes/`);
         continue;
       }
       const tronque = texte.length > MAX_SIGNES;
       const envoye = tronque ? texte.slice(0, MAX_SIGNES) : texte;
-      const cle = `${projet.numero}-${langue}`;   // « 61-2-45-fr »
+      const cle = `${projet.numero}-${langue}`;   // « 36-1-3-fr »
       const signature = `${MODELE}|v${VERSION_CONSIGNE}|${empreinte(envoye)}`;
       if (resumes[cle]?.signature === signature) continue;   // déjà fait, rien à repayer
       // (3 déc. 2026) un résumé relu et corrigé à la main ne se refait jamais tout seul.
@@ -231,8 +210,6 @@ async function main() {
     luLe: new Date().toISOString(),
     modele: MODELE,
     versionConsigne: VERSION_CONSIGNE,
-    legislature: deja.legislature ?? 61,   // ceux de l'ancienne clé (« 14-fr ») : cette législature et cette session
-    session: deja.session ?? 3,
     avis: 'Résumés écrits par un modèle de langage à partir du texte officiel de l\'Assemblée. Ils ne sont pas officiels.',
     resumes,
   });

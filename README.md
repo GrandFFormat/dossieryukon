@@ -1,22 +1,37 @@
-# DossierYukon — état du chantier
+# DossierYukon
 
-Futur site citoyen **non officiel** sur l'Assemblée législative du Yukon (dossieryukon.ca).
+Site citoyen **non officiel** sur l'Assemblée législative du Yukon (dossieryukon.ca). Pas encore en ligne.
 
-## 23 décembre 2026 : la copie
+## D'où viennent les données
 
-Copie de DossierNBrunswick (décision de Martin). **Le contenu est encore celui du
-Nouveau-Brunswick** : textes, données, couleurs, icônes, scrapers. Ne pas mettre en ligne.
+| Quoi | Source | Comment |
+|---|---|---|
+| Député·e·s, ministres, présidence, commissaire | Wikipédia en anglais, CC BY-SA 4.0 (non officielle) | `scrapers/deputes.js`, `scrapers/ministers.js` |
+| Projets de loi | saisie à la main, `data/saisie/projets-de-loi.csv` | `scrapers/bills.js` (mode d'emploi en tête du fichier) |
+| Nouvelles lois | saisie à la main, `data/nouvelles-lois.json` | `scripts/build-nouvelles-lois.js` |
+| Votes, courriels, calendrier, motions | aucune source lisible | rien |
 
-Pas copiés : le volet Fredericton, la clé IndexNow du N.-B., le cache `data/textes/`, `api.env`.
+Le 23 décembre 2026, yukonassembly.ca, laws.yukon.ca, open.yukon.ca, yukon.ca, electionsyukon.ca et
+gazette.gov.yk.ca répondent 403 à un robot qui se nomme, même pour leur robots.txt. Un 403 est une
+réponse : on ne contourne pas.
 
-Éteints exprès, à rallumer seulement quand le Yukon a ses propres données :
+## Pages vides
+
+Une page sans données (projets de loi, votes, Loi +, archives) dit pourquoi elle est vide, sort de
+Google (noindex, hors sitemap) et n'a pas d'onglet, sauf « Projets de loi ». Tout revient de soi-même
+quand les données arrivent : dans `gabarit.html`, `<!--SI:bills-->` et `<!--SANS:bills-->`
+(voir `scripts/build-section-pages.js`).
+
+## Commandes
+
+- `npm run refresh` : tout relire et tout reconstruire
+- `npm run build:pages` : reconstruire les pages
+- `npm run test:abonnement` : les essais de l'infolettre
+
+## Éteint, à rallumer à la mise en ligne
+
 - l'horaire du robot (`.github/workflows/refresh.yml`) ;
-- `scripts/refresh.js`, qui refuse de tourner (`SCRAPERS_PRETS = false`) ;
-- le cron d'envoi de l'infolettre (`vercel.json`), qui lit la base commune aux sites Dossier.
+- le cron d'envoi de l'infolettre (`vercel.json`) et sa fabrication (workflow).
 
-## Les sources
-
-Le 23 décembre 2026, cinq domaines répondent 403 (contrôle Cloudflare) à un robot qui se nomme :
-yukonassembly.ca, laws.yukon.ca, open.yukon.ca, yukon.ca et electionsyukon.ca. Même leur
-robots.txt est refusé.
-Un 403 est une réponse : on ne contourne pas. Aucun scraper n'est écrit.
+SQL à exécuter avant l'ouverture des comptes : `scripts/supabase-yukon.sql`, puis
+`scripts/supabase-yt-vues-projets.sql`.

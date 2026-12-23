@@ -14,7 +14,7 @@
 import { readFileSync } from 'node:fs';
 
 const HOTE = 'dossieryukon.ca';
-const CLE = '8a48b683e2bc1511d24e28602cc5efc6';   // clé propre au site (8 nov. 2026), fichier 8a48b683e2bc1511d24e28602cc5efc6.txt à la racine
+const CLE = 'a1ed04e584869e637683de096b9cde11';   // clé propre à dossieryukon.ca ; fichier a1ed04e584869e637683de096b9cde11.txt à la racine
 
 const sitemap = readFileSync('sitemap.xml', 'utf8');
 if (!/<loc>/.test(sitemap)) throw new Error('sitemap.xml ne contient aucune adresse');

@@ -355,7 +355,7 @@ const translations = {
     "pers.1.desc": "She has presided over the Assembly's debates since December 8, 2025. The Speaker runs the proceedings and stays neutral. The role is not the same as that of the Premier, who leads the government.",
     "pers.2.role": "Commissioner of Yukon",
     "pers.2.desc": "In office since May 31, 2023. Yukon is a territory, not a province, so it has no lieutenant governor. The commissioner, appointed by the federal government, plays a similar role. MLAs are sworn in by her.",
-    "pers.info": "These names come from Wikipedia, under the <a href=\"https://creativecommons.org/licenses/by-sa/4.0/\" target=\"_blank\" rel=\"noopener license\">CC BY-SA 4.0</a> licence. The heads of Yukon's independent offices are not named here: official websites refuse automated reading, so nothing could be verified.",
+    "pers.info": "These names come from Wikipedia, under the <a href=\"https://creativecommons.org/licenses/by-sa/4.0/\" target=\"_blank\" rel=\"noopener license\">CC BY-SA 4.0</a> licence. The heads of Yukon's independent offices are not named here: we found no official source that can be read automatically to verify them.",
     "h.lobby": "The lobbyist registry",
     "lobby.sub": "Who's paid to influence public decisions — and how to look it up",
     "lobby.body": "In Yukon, registration has been mandatory since October 15, 2020, when the <i>Lobbyists Registration Act</i> came into force. Anyone paid to communicate with <b>public office holders</b> (ministers, MLAs, political staff, public servants) to influence a decision may have to register in the <b>lobbyist registry</b>, kept by the <b>Conflict of Interest Commissioner</b>.",
@@ -1727,8 +1727,8 @@ async function mdRefonte(isEn, quota){
       <span class="mdr-carte-action">${liens.map(([h, t]) => `<a href="${h}${L}">${t}</a>`).join(' · ')}</span></div>`;
     debut.innerHTML = `<h2 class="mdr-h2">${isEn ? 'Getting started' : 'Pour commencer'}</h2>
       <div class="mdr-cartes">
-        ${carte(1, isEn ? 'A bill' : 'Un projet de loi', isEn ? 'An alert at every stage' : 'Une alerte à chaque étape', [['/projets-de-loi', isEn ? 'Choose a bill →' : 'Choisir un projet →']])}
-        ${carte(2, isEn ? 'A member' : 'Un·e élu·e', isEn ? 'Their votes and bills' : 'Ses votes et ses projets', [['/ministres', isEn ? 'Find my MLA →' : 'Trouver mon député →']])}
+        ${stats && !stats.projets ? '' : carte(1, isEn ? 'A bill' : 'Un projet de loi', isEn ? 'An alert at every stage' : 'Une alerte à chaque étape', [['/projets-de-loi', isEn ? 'Choose a bill →' : 'Choisir un projet →']])}
+        ${carte(stats && !stats.projets ? 1 : 2, isEn ? 'A member' : 'Un·e élu·e', stats && !stats.projets ? (isEn ? 'Their role and riding' : 'Ses fonctions et sa circonscription') : isEn ? 'Their votes and bills' : 'Ses votes et ses projets', [['/ministres', isEn ? 'Find my MLA →' : 'Trouver mon député →']])}
         ${''/* (Martin) : pas de carte « Un projet de ville » (Québec ou Montréal) */}
       </div>`;
   }
@@ -3824,7 +3824,7 @@ function renderHemicycle(){
     `<div class="compo-seg" title="${(isEn ? (s.labelEn||s.label) : s.label)} — ${s.n}" style="width:${(s.n/total*100).toFixed(2)}%; background:${partyColors[s.party] || '#999'};${i>0 ? ' border-left:3px solid var(--ink);' : ''}"></div>`
   ).join('');
   // Légende en ACRONYMES (le nom complet reste au survol des segments).
-  legend.innerHTML = seatsAff.map(s=>`
+  legend.innerHTML = seatsAff.filter(s=>s.n).map(s=>`
     <div class="compo-row" title="${isEn ? (s.labelEn||s.label) : s.label}"><span class="compo-swatch" style="background:${partyColors[s.party]}"></span>${sigleParti(s.party)} — <b>${s.n}</b></div>
   `).join('');
 }
@@ -4679,6 +4679,7 @@ function renderBillsQuickFilters(){
 function renderBills(keyword){
   if(!document.getElementById('billsList')) return;   // vue absente de cette page
   renderArchivesNote();
+  if(!bills.length){ document.getElementById('billsList').innerHTML = listeVide('bills'); return; }
   keyword = keyword !== undefined ? keyword : (document.getElementById('searchBills')?.value || '');
   const kw = norm(keyword);
   const isEn = currentLang === 'en';
