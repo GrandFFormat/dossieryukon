@@ -811,13 +811,13 @@ function applyAssemblyState(){
     : 'L\'Assemblée a été dissoute le 27 août 2026 : ces 125 personnes ne sont plus députées — ce sont les sortant·e·s de la 43e législature. Les personnes élues le 5 octobre paraîtront ici à l\'ouverture de la nouvelle Assemblée, le 17 novembre. Leur bilan de votes ci-dessous reste celui de cette législature.';
 }
 
-/* LA BASCULE DE LANGUE : le mot de l'AUTRE langue, en toutes lettres. Aucun drapeau. */
+/* LA BASCULE DE LANGUE : le drapeau de l'AUTRE langue, seul. Son nom reste dans aria-label et title. */
 function poserBasculeLangue(b){
   const fr = currentLang !== 'en';
-  // Le bouton montre la langue où il mène, avec son drapeau (Martin, 23 déc. 2026) : le drapeau du Yukon
+  // Le bouton montre la langue où il mène, par son drapeau seul, sans « EN » ni « FR » (Martin, 23 déc. 2026) : le drapeau du Yukon
   // (Wikimedia Commons, domaine public) pour l'anglais, le franco-yukonnais pour le français.
   b.classList.add('lang-drapeau');
-  b.innerHTML = `<img src="/commun/drapeau-${fr ? 'yukon' : 'franco-yukonnais'}.svg" alt="" width="28" height="14"><b>${fr ? 'EN' : 'FR'}</b>`;
+  b.innerHTML = `<img src="/commun/drapeau-${fr ? 'yukon' : 'franco-yukonnais'}.svg" alt="" width="36" height="18">`;
   b.setAttribute('lang', fr ? 'en' : 'fr');
   b.setAttribute('aria-label', fr ? 'English version' : 'Version française');
   b.setAttribute('title', fr ? 'English version' : 'Version française');

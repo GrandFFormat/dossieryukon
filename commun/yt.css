@@ -1010,5 +1010,4 @@ html:not([lang="en"]) #view-apercu .hero-session{color:#04222e;}   /* petit text
   html[lang="en"] #view-apercu > .stat-band{background:#0738ac;}
 }
 .lang-toggle.lang-drapeau{display:inline-flex; align-items:center; gap:6px; padding:4px 8px; border:1px solid var(--nb-filet);}
-.lang-drapeau img{display:block; width:28px; height:14px; box-shadow:0 0 0 1px rgba(0,0,0,.15);}
-.lang-drapeau b{font-weight:600; font-size:13px;}
+.lang-drapeau img{display:block; width:36px; height:18px; box-shadow:0 0 0 1px rgba(0,0,0,.15);}
