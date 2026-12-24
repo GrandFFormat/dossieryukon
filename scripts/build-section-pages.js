@@ -20,6 +20,9 @@ import { nouvellesLois } from './build-nouvelles-lois.js';
 import { slugMinistre, sigleEn } from './build-minister-pages.js';
 import { PAGES_EN } from './pages-en.js';
 
+// La date affichée est celle de la LECTURE des données (heure locale), jamais celle de la fabrication des pages.
+const LU_LE = new Intl.DateTimeFormat('en-CA', { timeZone: 'America/Whitehorse' }).format(new Date((existsSync('data/ministers.json') ? JSON.parse(readFileSync('data/ministers.json', 'utf8')) : {}).scrapedAt || Date.now()));
+
 const BASE = 'https://dossieryukon.ca';
 const SRC = 'gabarit.html';
 const CSS_PATH = 'commun/dq.css';
@@ -435,8 +438,8 @@ function prerendus(valeurs, en = false) {
     ministresGrid: bloc('ministers', en ? 'Executive Council' : 'Conseil exécutif',
       valeurs.ministers.map((m) => `<b><a href="${prefixe}/ministres/${slugMinistre(m.name)}">${ht(m.name)}</a></b> — ${ht(en ? (m.roleEn || m.role) : m.role)} <span class="pr-meta">(${ht(sigle(m.party, en))})</span>`),
       en
-        ? `Yukon’s Executive Council has ${valeurs.ministers.length} members, including ${ht(valeurs.ministers[0].name)}, ${ht(String(valeurs.ministers[0].roleEn || valeurs.ministers[0].role || '').split(' · ')[0])} (as of ${dateEn(new Date().toISOString().slice(0, 10))}). Unofficial source: ${WIKI('Executive_Council_of_Yukon', true)}.`
-        : `Le Conseil exécutif du Yukon compte ${valeurs.ministers.length} membres, dont ${ht(valeurs.ministers[0].name)}, ${ht(String(valeurs.ministers[0].role || '').split(' · ')[0].replace(/^./, (c) => c.toLowerCase()))} (au ${dateFr(new Date().toISOString().slice(0, 10))}). Source non officielle : ${WIKI('Executive_Council_of_Yukon', false)}. Les titres français sont traduits par DossierYukon.`, !en),
+        ? `Yukon’s Executive Council has ${valeurs.ministers.length} members, including ${ht(valeurs.ministers[0].name)}, ${ht(String(valeurs.ministers[0].roleEn || valeurs.ministers[0].role || '').split(' · ')[0])} (as of ${dateEn(LU_LE)}). Unofficial source: ${WIKI('Executive_Council_of_Yukon', true)}.`
+        : `Le Conseil exécutif du Yukon compte ${valeurs.ministers.length} membres, dont ${ht(valeurs.ministers[0].name)}, ${ht(String(valeurs.ministers[0].role || '').split(' · ')[0].replace(/^./, (c) => c.toLowerCase()))} (au ${dateFr(LU_LE)}). Source non officielle : ${WIKI('Executive_Council_of_Yukon', false)}. Les titres français sont traduits par DossierYukon.`, !en),
     deputesList: bloc('deputesRaw', en ? 'The rest of the Assembly' : 'Le reste de l’Assemblée',
       deputes.map((x) => `${ht(x[0])} — ${ht(x[1])} <span class="pr-meta">(${ht(sigle(x[3], en))})</span>`),
       en ? `The other ${deputes.length} MLAs. Unofficial source: ${WIKI('36th_Legislature_of_Yukon', true)}.` : `Les ${deputes.length} autres député·e·s. Source non officielle : ${WIKI('36th_Legislature_of_Yukon', false)}.`, !en),
